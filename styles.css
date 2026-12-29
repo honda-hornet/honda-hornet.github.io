@@ -85,6 +85,11 @@ button { font: inherit; color: inherit; }
 .hit .pn-text, .hit .main .code { font-size: 1rem; font-weight: 600; }
 .hit .where { display: block; color: var(--steel); font-size: 0.75rem; }
 .hit[aria-selected="true"] .where { color: var(--ink); }
+/* 靠備註找到的結果：備註最多兩行，長的（例如套件內容物）截掉 */
+.hit .why {
+  display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden;
+  margin-top: 0.15rem; font-size: 0.75rem;
+}
 .hits .none, .hits .more { margin: 0; padding: 0.6rem 0.75rem; color: var(--steel); font-size: 0.8125rem; }
 .hits .more { border-top: 1px solid var(--rule); }
 
