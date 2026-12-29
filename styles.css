@@ -292,6 +292,8 @@ body.doc { display: block; height: auto; overflow: visible; }
 .lead { max-width: 42rem; margin: 0.9rem 0 1.5rem; }
 
 .lead .nb { white-space: nowrap; }
+/* 後半（保養數據）的開頭再放一張標籤當分隔。從連結跳過來時，留出頂端那一條的高度 */
+.sheet .tag.part { margin-top: 2.25rem; scroll-margin-top: 4.5rem; }
 
 /* 寬畫面排兩欄。欄底的下邊界會被分欄吃掉，所以間隔由 .cols 自己留，最後一段不再加 */
 .cols { columns: 22rem 2; column-gap: 1.5rem; margin-bottom: 1.5rem; }
