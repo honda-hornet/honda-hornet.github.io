@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Hornet 250 零件料號</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="bar">
+    <div class="brand">
+      <h1>Hornet 250 零件料號</h1>
+      <p>MC31 CB250F3，車架號碼 MC31-130 開頭</p>
+    </div>
+
+    <div class="search" role="search">
+      <label class="sr" for="q">搜尋料號、品名或分組</label>
+      <input id="q" type="search" placeholder="搜尋料號、品名或分組，例如 12310kea、火星塞"
+             autocomplete="off" spellcheck="false" role="combobox"
+             aria-expanded="false" aria-controls="hits" aria-autocomplete="list">
+      <div class="hits" id="hits" role="listbox" aria-label="搜尋結果" hidden></div>
+    </div>
+
+    <button class="plain" id="showIndex" type="button">分組清單</button>
+
+    <div class="explode">
+      <label for="explode">炸開</label>
+      <input id="explode" type="range" min="0" max="100" step="1" value="0">
+      <output id="explodeOut" for="explode">0%</output>
+    </div>
+  </header>
+
+  <main class="stage">
+    <canvas id="stage" aria-label="可旋轉的 3D Hornet 250，點選部位可以看料號"></canvas>
+    <p class="no3d-msg" id="no3d" hidden>這個瀏覽器無法顯示 3D，請用分組清單或搜尋查料號</p>
+    <button class="plain reset" id="reset" type="button">回到預設視角</button>
+    <p class="hint" id="hint">拖曳旋轉，滾輪縮放，點一下部位看料號</p>
+  </main>
+
+  <aside class="panel" id="panel" aria-label="料號" tabindex="-1"></aside>
+
+  <footer class="foot">料號由型錄掃描判讀整理，訂料前請以原廠資料為準。</footer>
+
+  <div class="tip" id="tip" hidden></div>
+  <div class="sr" id="live" aria-live="polite"></div>
+
+  <script src="dist/app.js"></script>
+</body>
+</html>
