@@ -26,16 +26,18 @@
 
     <div class="explode">
       <label for="explode">炸開</label>
-      <input id="explode" type="range" min="0" max="100" step="1" value="0">
+      <input id="explode" type="range" min="0" max="100" step="1" value="0" disabled>
       <output id="explodeOut" for="explode">0%</output>
     </div>
   </header>
 
+  <!-- 3D 在背景載入：一開始只有「載入中」，好了之後由程式打開滑桿、按鈕與操作提示 -->
   <main class="stage">
     <canvas id="stage" aria-label="可旋轉的 3D Hornet 250，點選部位可以看料號"></canvas>
+    <p class="loading-msg" id="loading3d">3D 模型載入中，清單和搜尋可以先用</p>
     <p class="no3d-msg" id="no3d" hidden>這個瀏覽器無法顯示 3D，請用分組清單或搜尋查料號</p>
-    <button class="plain reset" id="reset" type="button">回到預設視角</button>
-    <p class="hint" id="hint">拖曳旋轉，滾輪縮放，點一下部位看料號</p>
+    <button class="plain reset" id="reset" type="button" hidden>回到預設視角</button>
+    <p class="hint" id="hint" hidden>拖曳旋轉，滾輪縮放，點一下部位看料號</p>
   </main>
 
   <aside class="panel" id="panel" aria-label="料號" tabindex="-1"></aside>

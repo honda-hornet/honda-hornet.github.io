@@ -113,6 +113,20 @@ button { font: inherit; color: inherit; }
   color: var(--steel); font-size: 0.8125rem; pointer-events: none;
 }
 
+/* 3D 還在背景載入時，疊在空畫布中央的一行字 */
+.loading-msg {
+  position: absolute; inset: 0; margin: auto;
+  width: fit-content; max-width: calc(100% - 2rem); height: fit-content;
+  padding: 0.3rem 0.8rem 0.3rem 1rem;
+  color: var(--steel); font-size: 0.875rem;
+  pointer-events: none;
+}
+/* 左邊一道劃線筆的黃，載入時明暗閃動；字本身不閃，隨時看得清楚 */
+.loading-msg::before {
+  content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 4px;
+  background: var(--marker);
+}
+
 .no3d-msg {
   position: absolute; inset: 0; margin: auto;
   width: min(24rem, calc(100% - 2rem)); height: fit-content;
@@ -272,6 +286,9 @@ button { font: inherit; color: inherit; }
 }
 
 @media (prefers-reduced-motion: no-preference) {
+  /* 載入中的黃色標記明暗閃動，看得出還在跑。只動透明度，主執行緒在忙時這個動畫也不會停 */
+  .loading-msg::before { animation: loading-pulse 0.9s ease-in-out infinite alternate; }
+  @keyframes loading-pulse { from { opacity: 1; } to { opacity: 0.25; } }
   .parts tr.found { transition: background-color 0.3s; }
 }
 
