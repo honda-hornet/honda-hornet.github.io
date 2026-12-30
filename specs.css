@@ -1,0 +1,649 @@
+/* 車輛規格頁（specs.html）
+   方向：車庫牆上的規格海報。照車主那張規格圖的樣子：深色底、細白框、黃色重點、斜體大標題。
+   顏色與字體都用 styles.css 的共用變數，這裡不另外定義。
+   這裡不放任何規格數字，數字都在 specs.html 的表格裡。 */
+
+.specs {
+  --edge: max(1rem, calc((100% - 64rem) / 2));
+}
+.specs .bar {
+  position: static; /* 這一頁釘在上面的是搜尋列 */
+}
+
+/* ---------- 海報 ---------- */
+.poster {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+}
+.poster::after {
+  content: "";
+  display: block;
+  height: 6px;
+  background: repeating-linear-gradient(
+    -45deg,
+    var(--marker) 0 9px,
+    transparent 9px 18px
+  );
+}
+.shot {
+  position: relative;
+  overflow: hidden;
+}
+.shot img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.shot::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(transparent 82%, var(--paper));
+}
+/* #131 柔邊遮罩揭示：--p 由程式從 -25% 推到 100%，沒在播的時候是 100%（整張都看得到） */
+.anim .shot {
+  -webkit-mask-image: linear-gradient(
+    90deg,
+    #000 var(--p, 100%),
+    transparent calc(var(--p, 100%) + 25%)
+  );
+  mask-image: linear-gradient(
+    90deg,
+    #000 var(--p, 100%),
+    transparent calc(var(--p, 100%) + 25%)
+  );
+}
+.pre .shot,
+.pre .title > *,
+.pre .tiles li,
+.pre .rev {
+  opacity: 0;
+}
+
+.poster-in {
+  display: grid;
+  gap: 1.1rem;
+  padding: 0.25rem var(--edge) 1.5rem;
+}
+.eyebrow {
+  margin: 0 0 0.55rem;
+  color: var(--marker);
+  font: 600 0.9375rem/1 var(--num);
+  letter-spacing: 0.22em;
+}
+.title h2 {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.35rem 0.9rem;
+  margin: 0;
+  font: italic 800 clamp(3.4rem, 15vw, 5.4rem) / 0.86 var(--num);
+}
+.title em {
+  color: var(--marker);
+  font-style: inherit;
+}
+.run {
+  position: relative;
+  display: inline-block;
+  padding-right: 0.06em;
+  white-space: nowrap;
+}
+.ghost {
+  position: absolute;
+  top: 0;
+  left: 0;
+  pointer-events: none;
+}
+.streak {
+  position: absolute;
+  left: 0;
+  width: 45%;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--ink));
+  pointer-events: none;
+}
+.badge {
+  position: relative;
+  z-index: 0;
+  padding: 0.16em 0.6em 0.12em;
+  color: var(--on-marker);
+  font-size: 0.36em;
+  line-height: 1;
+  letter-spacing: 0.04em;
+}
+.badge::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: var(--marker);
+  transform: skewX(-12deg);
+}
+.say {
+  margin: 0.75rem 0 0;
+  color: var(--steel);
+  font-size: 0.8125rem;
+}
+
+.tiles {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.5rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.tiles li {
+  position: relative;
+  display: grid;
+  gap: 0.15rem;
+  padding: 0.55rem 0.6rem 0.65rem;
+  background: var(--veil);
+  border: 1px solid var(--line);
+}
+.tiles li::after {
+  content: "";
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  height: 2px;
+  background: var(--marker);
+  transform: scaleX(var(--bar, 1));
+  transform-origin: 0 50%;
+}
+.tiles .k {
+  color: var(--steel);
+  font-size: 0.75rem;
+}
+.tiles .v {
+  color: var(--marker);
+  font: 600 0.9375rem/1 var(--num);
+  letter-spacing: 0.03em;
+  white-space: nowrap;
+}
+.tiles b {
+  color: var(--ink);
+  font-size: clamp(2rem, 9vw, 2.75rem);
+  font-variant-numeric: tabular-nums;
+}
+.tiles .at {
+  color: var(--steel);
+  font-size: 0.6875rem;
+  white-space: nowrap;
+}
+
+/* 轉速條：一格 1,000 rpm，只標出最大扭力和最大馬力的轉速 */
+.rev {
+  padding: 2.7rem 3.75rem 0 0;
+}
+.track {
+  position: relative;
+  height: 12px;
+  background: repeating-linear-gradient(
+    90deg,
+    var(--line) 0 1px,
+    transparent 1px 6.25%
+  );
+  border: solid var(--line);
+  border-width: 0 1px 1px 0;
+}
+.sweep {
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 87.5%;
+  background: linear-gradient(90deg, transparent, var(--marker));
+  opacity: 0.8;
+  transform-origin: 0 50%;
+}
+.mk {
+  position: absolute;
+  bottom: 0;
+  left: calc(var(--at) / 16 * 100%);
+  height: calc(100% + 2.5rem);
+  padding-left: 0.35rem;
+  border-left: 2px solid var(--marker);
+  color: var(--steel);
+  font-size: 0.6875rem;
+  line-height: 1.2;
+  white-space: nowrap;
+}
+.mk.l {
+  padding: 0 0.35rem 0 0;
+  border-left: 0;
+  border-right: 2px solid var(--marker);
+  text-align: right;
+  translate: -100% 0;
+}
+.mk b {
+  color: var(--ink);
+  font: 600 1.0625rem/1 var(--num);
+}
+.nums {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 0.25rem;
+  color: var(--steel);
+  font: 600 0.8125rem/1 var(--num);
+}
+.nums i {
+  display: flex;
+  justify-content: center;
+  width: 0;
+  font-style: normal;
+}
+.unit {
+  display: block;
+  margin: 0.3rem -3.75rem 0 0;
+  color: var(--steel);
+  font: 600 0.75rem/1 var(--num);
+  letter-spacing: 0.08em;
+  text-align: right;
+}
+
+/* ---------- 搜尋列：釘在上面 ---------- */
+.rail {
+  position: sticky;
+  top: 0;
+  z-index: 5;
+  background: var(--paper);
+  border-bottom: 1px solid var(--line);
+}
+.rail-in {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.35rem 1rem;
+  padding: 0.6rem var(--edge) 0;
+}
+.find {
+  flex: 1 1 12rem;
+}
+.find input {
+  width: 100%;
+  padding: 0.5rem 0.75rem;
+  background: transparent;
+  color: inherit;
+  border: 1px solid var(--steel);
+  border-radius: 2px;
+  font: inherit;
+}
+.find input::placeholder {
+  color: var(--steel);
+}
+.find input:focus-visible {
+  outline: 3px solid var(--marker);
+  border-color: transparent;
+}
+.meter {
+  margin: 0;
+  color: var(--steel);
+  font-size: 0.75rem;
+  white-space: nowrap;
+}
+.meter b {
+  color: var(--ink);
+  font: 600 1.9rem/1 var(--num);
+  font-variant-numeric: tabular-nums;
+}
+.chips {
+  position: relative;
+  display: flex;
+  flex: 1 1 100%;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+.chips a {
+  flex: none;
+  padding: 0.4rem 0.7rem 0.6rem;
+  color: var(--steel);
+  font-size: 0.875rem;
+  text-decoration: none;
+  white-space: nowrap;
+}
+.chips a:hover,
+.chips .on {
+  color: var(--ink);
+}
+.chips .ink {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 0;
+  height: 3px;
+  background: var(--marker);
+}
+
+/* ---------- 內容：每一段是海報上的一個細框 ---------- */
+.specs .sheet {
+  min-height: 100vh; /* 搜尋結果很少時，頁面也夠長，搜尋列才捲得到最上面 */
+}
+.owner {
+  max-width: 42rem;
+  margin: -0.9rem 0 1.5rem;
+  color: var(--steel);
+  font-size: 0.8125rem;
+}
+.sheet .gone,
+.q .fig,
+.q .gears,
+.q .banner,
+.q .lead,
+.q .owner {
+  display: none;
+}
+.specs .sheet section {
+  position: relative;
+  scroll-margin-top: 6.5rem;
+}
+.specs .sheet section::before {
+  content: "";
+  position: absolute;
+  top: -1px;
+  left: -1px;
+  width: 0.8rem;
+  height: 0.8rem;
+  border: solid var(--marker);
+  border-width: 2px 0 0 2px;
+  pointer-events: none;
+}
+.specs .sheet h2 {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.2rem 0.7rem;
+  padding: 0.6rem 0.9rem 0.5rem;
+  background: none;
+  color: var(--ink);
+  border-bottom: 1px solid var(--line);
+  font-size: 0.9375rem;
+}
+.sheet h2 .en {
+  color: var(--marker);
+  font: 600 0.875rem/1 var(--num);
+  letter-spacing: 0.18em;
+}
+.specs .spec tr:first-child > *,
+.specs .years thead th {
+  border-top: 0;
+}
+.none {
+  margin: 0 0 1.5rem;
+  padding: 1.5rem 1rem;
+  border: 1px dashed var(--line);
+  text-align: center;
+}
+.none p {
+  margin: 0 0 0.8rem;
+}
+
+.split {
+  display: grid;
+}
+.fig {
+  margin: 0;
+  border-bottom: 1px solid var(--rule);
+}
+.fig img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.fig figcaption {
+  position: relative;
+  z-index: 1;
+  padding: 0.45rem 0.9rem;
+  background: var(--sheet);
+  color: var(--steel);
+  font-size: 0.75rem;
+}
+#engine .fig img {
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  object-position: 50% 40%;
+}
+.frame {
+  position: relative;
+  overflow: hidden;
+}
+
+/* 尺寸標註：線畫在 1360 × 965 的座標上，和照片同一個比例；標籤用百分比定位 */
+.dimfig svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  fill: none;
+  stroke: var(--marker);
+  stroke-width: 4;
+}
+.dimfig .x {
+  stroke: var(--ink);
+  stroke-width: 2;
+  opacity: 0.4;
+}
+.pin {
+  position: absolute;
+  top: var(--y);
+  left: var(--x);
+  padding: 0 0.4rem;
+  background: var(--veil);
+  border: 1px solid var(--marker);
+  font-size: 0.75rem;
+  line-height: 1.45;
+  white-space: nowrap;
+  translate: -50% -50%;
+}
+.pin.l {
+  translate: 0 -50%;
+}
+.pin b {
+  color: var(--marker);
+  font: 600 1.0625rem/1 var(--num);
+}
+/* 只在螢幕上藏：列印不會捲動，藏起來的話印出來是空白 */
+@media screen {
+  .anim .dimfig:not(.in) svg,
+  .anim .dimfig:not(.in) .pin,
+  .anim .gears:not(.in) {
+    visibility: hidden;
+  }
+  .anim .sheet section:not(.in),
+  .anim .banner:not(.in) {
+    opacity: 0; /* 還沒捲到的先不顯示，捲到再浮上來 */
+  }
+}
+
+/* 變速比：長條的高度是「這一檔 ÷ 1 檔」，數字由程式讀表格 */
+.gears {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 0.5rem;
+  height: 10rem;
+  padding: 0.9rem 0.9rem 0.6rem;
+  border-top: 1px solid var(--rule);
+  text-align: center;
+}
+.gears div {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  height: 100%;
+}
+.gears b {
+  font: 600 0.9375rem/1.4 var(--num);
+  font-variant-numeric: tabular-nums;
+}
+.gears i {
+  height: calc(var(--h) * (100% - 2.9rem));
+  background: linear-gradient(var(--marker), var(--marker-wash));
+}
+.gears span {
+  margin-top: 0.3rem;
+  color: var(--steel);
+  font-size: 0.6875rem;
+}
+
+/* #261 滑過放大檢視 */
+.pair {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+}
+.pair .fig + .fig {
+  border-left: 1px solid var(--rule);
+}
+.zoom {
+  position: relative;
+  overflow: hidden;
+}
+.zoom img {
+  transition: transform 0.5s;
+}
+@media (hover: hover) {
+  .zoom {
+    cursor: zoom-in;
+  }
+  .zoom:hover img {
+    transform: scale(2.2);
+  }
+  .zoom::after {
+    content: "滑過看細節";
+    position: absolute;
+    top: 0.5rem;
+    right: 0.5rem;
+    padding: 0.1rem 0.4rem;
+    background: var(--veil);
+    font-size: 0.6875rem;
+    transition: opacity 0.3s;
+  }
+  .zoom:hover::after {
+    opacity: 0;
+  }
+}
+
+/* #289 表格十字高亮 */
+.years th,
+.years td {
+  transition:
+    background-color 0.25s,
+    color 0.25s,
+    transform 0.25s;
+}
+.years .row > *,
+.years .col {
+  background-color: var(--rule);
+}
+.years td.hit {
+  background-color: var(--marker);
+  color: var(--on-marker);
+  transform: scale(1.08);
+}
+
+/* 保養數據的開頭：一張橫幅照片，標籤壓在左下角 */
+.part {
+  scroll-margin-top: 6.5rem;
+}
+.banner {
+  position: relative;
+  margin-top: 2.25rem;
+  border: 1px solid var(--line);
+}
+.banner .frame {
+  height: clamp(14rem, 50vw, 32rem);
+}
+.banner img {
+  /* #158 圖框內視差：圖比外框高 28%，捲動時在框裡慢慢移動。
+     top 和移動範圍是配這張照片算的：整台車都要在框裡，左下角的浮水印要在框外 */
+  position: absolute;
+  top: -7%;
+  left: 0;
+  width: 100%;
+  height: 128%;
+  object-fit: cover;
+  object-position: 15% 50%;
+}
+.specs .banner .tag {
+  max-width: none;
+  margin: 0;
+  background: var(--sheet);
+  border: 0;
+  border-top: 1px solid var(--line);
+}
+
+/* 很窄的手機：三欄放不下「32.0 km/L」，改兩欄；標註矮一點，最下面那個才不會超出照片 */
+@media (max-width: 359px) {
+  .tiles {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .pin {
+    line-height: 1.25;
+  }
+}
+@media (max-width: 520px) {
+  .pin {
+    padding: 0 0.25rem;
+    font-size: 0.625rem;
+  }
+  .pin b {
+    font-size: 0.8125rem;
+  }
+}
+
+/* ---------- 寬畫面：照片鋪滿，字放在右邊的暗處 ---------- */
+@media (min-width: 960px) {
+  .poster {
+    display: grid;
+    grid-template-rows: 1fr auto;
+    min-height: clamp(34rem, 52vw, 60rem);
+  }
+  .shot {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+  }
+  .shot img {
+    height: 100%;
+    object-fit: cover;
+    object-position: 0 100%;
+  }
+  .shot::after {
+    background: linear-gradient(90deg, transparent 38%, var(--veil) 66%);
+  }
+  .poster-in {
+    grid-template-columns: minmax(0, 1fr) minmax(21rem, 27rem);
+    align-content: center;
+    padding-top: 1.5rem;
+  }
+  .poster-in > * {
+    grid-column: 2;
+  }
+  .tiles {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .split {
+    grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
+  }
+  .split > .fig,
+  .split > .pair {
+    border-right: 1px solid var(--rule);
+    border-bottom: 0;
+  }
+  .split .pair .fig {
+    border-bottom: 0;
+  }
+  .specs .banner .tag {
+    position: absolute;
+    right: 0.9rem;
+    bottom: 0.9rem;
+    background: var(--veil);
+    border: 1px solid var(--line);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+}
