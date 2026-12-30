@@ -1,0 +1,585 @@
+/* 螺絲規格頁（bolts.html）
+   方向：技師的工作墊。型錄的黑色索引標籤放大成整塊深色墊子，上面的黃色是鎖完螺絲後畫記號用的劃線筆。
+   清單裡每支螺絲都依直徑與長度等比例畫在 10 mm 的格線上，長短一眼比得出來。
+   --k 是比例（1 mm 畫成幾 px）：墊子的格線、清單的格線、螺絲圖示都用同一個數字。 */
+
+@font-face {
+  font-family: "Barlow Condensed";
+  font-weight: 600;
+  font-style: normal;
+  font-display: swap;
+  src: url("https://cdn.jsdelivr.net/npm/@fontsource/barlow-condensed@5.2.5/files/barlow-condensed-latin-600-normal.woff2")
+    format("woff2");
+}
+
+.bolts {
+  --num:
+    "Barlow Condensed", Bahnschrift, "DIN Alternate", "Arial Narrow", sans-serif;
+  --k: 2.6;
+  --zero: 21; /* 長度的起點（螺絲頭下緣）離圖示欄左邊幾 mm，這段留給螺絲頭 */
+  --c-no: 2.9rem;
+  --c-nm: 13.5rem;
+  --c-sp: 12.5rem;
+  --dw-x: 0.75rem; /* 圖示欄離清單左邊多遠，尺規跟著對齊 */
+  --mat: rgba(247, 248, 250, 0.07);
+  --dim: #c5cbd4; /* 深色底上的次要文字 */
+  --edge: max(1rem, calc((100% - 64rem) / 2));
+}
+.bolts .bar {
+  position: static;
+} /* 這一頁釘在上面的是套筒列 */
+.sheet .gone {
+  display: none;
+}
+
+/* ---------- 標題區：深色工作墊，格線每格 10 mm ---------- */
+.hero {
+  overflow: hidden;
+  display: grid;
+  align-items: center;
+  gap: 2.5rem 3rem;
+  padding: clamp(2rem, 6vw, 4rem) var(--edge) clamp(2.5rem, 5vw, 3.25rem);
+  background-color: var(--ink);
+  background-image:
+    linear-gradient(var(--mat) 1px, transparent 1px),
+    linear-gradient(90deg, var(--mat) 1px, transparent 1px);
+  background-size: calc(10px * var(--k)) calc(10px * var(--k));
+  color: var(--sheet);
+}
+.pre .pitch > *,
+.pre .how {
+  opacity: 0;
+}
+
+.eyebrow {
+  margin: 0 0 0.9rem;
+  color: var(--marker);
+  font: 600 1rem/1 var(--num);
+  letter-spacing: 0.2em;
+}
+.hero h2 {
+  margin: 0;
+  font-size: clamp(2.6rem, 7.4vw, 5.25rem);
+  font-weight: 800;
+  line-height: 1.3;
+  letter-spacing: 0.01em;
+}
+.say {
+  max-width: 30rem;
+  margin: 1.3rem 0 0;
+  color: var(--dim);
+  font-size: 1.0625rem;
+  line-height: 1.7;
+}
+
+/* 劃線筆：第一行畫底線，第二行圈起來 */
+.hl {
+  position: relative;
+  display: inline-block;
+  white-space: nowrap;
+}
+.hl svg {
+  position: absolute;
+  overflow: visible;
+  pointer-events: none;
+  fill: none;
+  stroke: var(--marker);
+  stroke-width: 5;
+  stroke-linecap: round;
+}
+.hl.a svg {
+  left: 0;
+  bottom: -0.02em;
+  width: 100%;
+  height: 0.24em;
+}
+.hl.b svg {
+  left: -0.38em;
+  top: -0.1em;
+  width: calc(100% + 0.76em);
+  height: 1.44em;
+}
+
+/* 規格怎麼讀 */
+.how {
+  position: relative;
+  margin: 0;
+  padding: 1.5rem 1.1rem 1.4rem;
+  background: rgba(20, 23, 28, 0.8);
+  border: 1px solid rgba(247, 248, 250, 0.32);
+}
+.how figcaption {
+  position: absolute;
+  top: 0;
+  left: 1rem;
+  transform: translateY(-50%);
+  padding: 0.1rem 0.6rem;
+  background: var(--sheet);
+  color: var(--ink);
+  font-size: 0.8125rem;
+  font-weight: 700;
+}
+.read {
+  margin: 0;
+  font: 600 clamp(2rem, 4.4vw, 2.9rem)/1 var(--num);
+  letter-spacing: 0.02em;
+}
+.read span {
+  margin-left: 0.5em;
+  color: var(--marker);
+}
+.eg {
+  margin: 0.3rem 0 0;
+  color: var(--dim);
+  font-size: 0.8125rem;
+}
+.how svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  margin: 0.5rem 0 0.6rem;
+  fill: none;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.how .s {
+  stroke: var(--marker);
+  stroke-width: 2.4;
+}
+.how .th {
+  stroke-width: 1.2;
+}
+.how .dim {
+  stroke: var(--dim);
+  stroke-width: 1.2;
+}
+.how .fl {
+  fill: var(--marker);
+  opacity: 0.13;
+}
+.how text {
+  fill: var(--sheet);
+  font: 600 21px var(--num);
+}
+.how dl {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 0.15rem 0.8rem;
+  margin: 0;
+  font-size: 0.875rem;
+}
+.how dt {
+  color: var(--marker);
+  font: 600 1.0625rem/1.45 var(--num);
+}
+.how dd {
+  margin: 0;
+  color: var(--dim);
+}
+
+/* 印章：蓋在圖框右下角，壓過框線 */
+.stamps {
+  position: absolute;
+  right: 0.7rem;
+  bottom: -1.05rem;
+  display: flex;
+  gap: 0.6rem;
+  margin: 0;
+  pointer-events: none;
+}
+.stamp {
+  padding: 0.14em 0.42em 0.1em 0.56em;
+  border: 3px solid;
+  background: var(--ink);
+  color: var(--marker);
+  font-size: clamp(0.9rem, 1.7vw, 1.0625rem);
+  font-weight: 800;
+  line-height: 1.3;
+  letter-spacing: 0.14em;
+  filter: url(#worn);
+  transform: rotate(-6deg);
+}
+.stamp + .stamp {
+  transform: rotate(4deg);
+}
+
+/* ---------- 套筒列：搜尋、牙徑、筆數，捲動時釘在最上面 ---------- */
+.rail {
+  position: sticky;
+  top: 0;
+  z-index: 5;
+  background: var(--ink);
+  color: var(--sheet);
+  border-top: 1px solid rgba(247, 248, 250, 0.16);
+}
+.rail-in {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem 1rem;
+  padding: 0.6rem var(--edge) 0.5rem;
+}
+
+.find {
+  flex: 1 1 12rem;
+}
+.find input {
+  width: 100%;
+  padding: 0.5rem 0.75rem;
+  background: transparent;
+  color: inherit;
+  border: 1px solid rgba(247, 248, 250, 0.5);
+  border-radius: 2px;
+  font: inherit;
+}
+.find input::placeholder {
+  color: #9aa3af;
+}
+.find input:focus-visible {
+  outline: 3px solid var(--marker);
+  border-color: transparent;
+}
+
+.socks {
+  order: 3;
+  flex: 1 1 100%;
+  position: relative;
+  display: flex;
+  align-items: flex-end;
+  gap: 0.1rem;
+  min-width: 0;
+  padding: 0.15rem 0;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scrollbar-width: none;
+}
+.socks::-webkit-scrollbar {
+  display: none;
+}
+.sock {
+  position: relative;
+  z-index: 1;
+  flex: none;
+  display: grid;
+  justify-items: center;
+  gap: 0.15rem;
+  min-width: 2.75rem;
+  padding: 0.1rem 0.15rem;
+  background: none;
+  border: 0;
+  cursor: pointer;
+}
+.hex {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: var(--s);
+  height: var(--s);
+}
+.hex svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.hex polygon {
+  fill: none;
+  stroke: rgba(247, 248, 250, 0.42);
+  stroke-width: 1.5;
+  vector-effect: non-scaling-stroke;
+}
+.sock:hover polygon {
+  stroke: var(--marker);
+}
+.lab {
+  position: relative;
+  font: 600 1rem/1 var(--num);
+}
+.sock[data-m="0"] .lab {
+  font: 700 0.8125rem/1 var(--ui);
+}
+.sock[aria-pressed="true"] .lab {
+  color: var(--ink);
+}
+.cnt {
+  color: #9aa3af;
+  font: 600 0.75rem/1 var(--num);
+}
+
+/* 選到的那一格：一顆黃色螺帽，換尺寸時滾過去 */
+.nut {
+  position: absolute;
+  left: 0;
+  top: 0;
+  z-index: 0;
+  pointer-events: none;
+}
+.nut svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.nut polygon {
+  fill: var(--marker);
+}
+
+.meter {
+  margin: 0;
+  white-space: nowrap;
+  color: var(--dim);
+  font-size: 0.75rem;
+}
+.meter b {
+  color: var(--sheet);
+  font: 600 1.9rem/1 var(--num);
+  font-variant-numeric: tabular-nums;
+}
+.fill {
+  height: 3px;
+  background: rgba(247, 248, 250, 0.14);
+}
+.fill i {
+  display: block;
+  height: 100%;
+  background: var(--marker);
+  transform: scaleX(0);
+  transform-origin: 0 50%;
+}
+
+/* ---------- 清單 ---------- */
+.sec-head {
+  margin-top: 1.75rem;
+}
+.sec:first-child .sec-head {
+  margin-top: 0.25rem;
+}
+.sec-head .tag {
+  margin-bottom: 0.5rem;
+}
+.names .sub {
+  color: var(--steel);
+  font-size: 0.75rem;
+}
+
+/* 尺規：數字對著下面每一格的 10 mm 格線 */
+.ruler {
+  position: relative;
+  height: 1.15rem;
+  margin-left: calc(var(--dw-x) + 1px);
+  color: var(--steel);
+  font: 600 0.75rem/1 var(--num);
+}
+.ruler span {
+  position: absolute;
+  bottom: 0.25rem;
+  left: calc((var(--zero) + var(--at)) * var(--k) * 1px);
+  transform: translateX(-50%);
+}
+
+.rows {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  background: var(--sheet);
+  border: 1px solid var(--ink);
+}
+.rows.empty {
+  border-color: transparent;
+}
+.e {
+  display: grid;
+  grid-template-columns: var(--c-no) minmax(0, 1fr);
+  align-items: start;
+  background: var(--sheet);
+  border-bottom: 1px solid var(--rule);
+}
+.no {
+  padding: 0.72rem 0 0 0.75rem;
+  color: var(--steel);
+  font: 600 0.9375rem/1.4 var(--num);
+}
+.nm {
+  padding: 0.6rem 0.75rem 0.5rem 0;
+}
+.nm h3 {
+  margin: 0;
+  font-size: 1rem;
+  font-weight: 700;
+  line-height: 1.45;
+}
+.ctx {
+  margin: 0.1rem 0 0;
+  color: var(--steel);
+  font-size: 0.75rem;
+}
+
+.fs {
+  grid-column: 1 / -1;
+  list-style: none;
+  margin: 0;
+  padding: 0 0.75rem 0.3rem;
+}
+.f + .f {
+  border-top: 1px dashed var(--rule);
+}
+.f.off {
+  opacity: 0.28;
+}
+.sp {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.05rem 0.5rem;
+  margin: 0;
+  padding: 0.4rem 0.75rem 0.35rem 0;
+}
+.sp b {
+  font: 600 1.45rem/1.15 var(--num);
+  letter-spacing: 0.01em;
+  white-space: nowrap;
+}
+.sp .kd {
+  font: 700 0.9375rem/1.5 var(--ui);
+  letter-spacing: 0;
+}
+.sp .p {
+  color: var(--steel);
+  font: 600 1rem/1 var(--num);
+}
+.sp .q {
+  padding: 0 0.34rem;
+  background: var(--ink);
+  color: #fff;
+  font: 600 1rem/1.4 var(--num);
+}
+.sp .nt {
+  flex-basis: 100%;
+  color: var(--steel);
+  font-size: 0.75rem;
+  line-height: 1.5;
+}
+
+/* 圖示欄：10 mm 格線從長度的起點開始畫 */
+.dw {
+  display: flex;
+  align-self: stretch;
+  align-items: center;
+  min-width: 0;
+  overflow: hidden;
+  padding: 0.3rem 0 0.3rem calc(var(--zero) * var(--k) * 1px);
+  background: repeating-linear-gradient(
+      90deg,
+      var(--rule) 0 1px,
+      transparent 1px calc(10px * var(--k))
+    )
+    calc(var(--zero) * var(--k) * 1px) 0 no-repeat;
+}
+.dw:empty {
+  display: none;
+}
+.dw svg {
+  flex: none;
+  display: block;
+  width: calc(var(--w) * var(--k) * 1px);
+  height: calc(var(--h) * var(--k) * 1px);
+  margin-left: calc(var(--x) * var(--k) * 1px);
+  fill: none;
+  stroke: var(--ink);
+  stroke-width: 0.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.dw .th {
+  stroke: var(--steel);
+  stroke-width: 0.3;
+}
+.dw .fl {
+  fill: rgba(90, 98, 110, 0.16);
+  fill-rule: evenodd;
+  stroke: none;
+}
+.anim .f:not(.in) svg {
+  visibility: hidden;
+} /* 還沒捲到的先不顯示，捲到再一筆一筆畫出來 */
+
+.none {
+  margin-top: 1rem;
+  padding: 1.5rem 1rem;
+  border: 1px dashed var(--ink);
+  text-align: center;
+}
+.none p {
+  margin: 0 0 0.8rem;
+}
+.sheet .src {
+  margin-top: 2rem;
+}
+.foot a {
+  color: inherit;
+}
+
+@media (hover: hover) {
+  .e:hover {
+    background: var(--marker-wash);
+    box-shadow: inset 4px 0 0 var(--marker);
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .f {
+    transition: opacity 0.3s;
+  }
+  .lab {
+    transition: color 0.2s;
+  }
+}
+
+/* 很窄的手機：比例再小一點，最長的 93 mm 才放得下 */
+@media (max-width: 359px) {
+  .bolts {
+    --k: 2.2;
+  }
+}
+/* 平板：編號、部位、規格三欄 */
+@media (min-width: 640px) {
+  .bolts {
+    --dw-x: calc(var(--c-no) + var(--c-nm));
+  }
+  .e {
+    grid-template-columns: var(--c-no) var(--c-nm) minmax(0, 1fr);
+  }
+  .fs {
+    grid-column: auto;
+    padding: 0;
+  }
+}
+/* 桌機：規格文字和圖示並排，套筒列排成一列 */
+@media (min-width: 940px) {
+  .bolts {
+    --k: 3;
+    --dw-x: calc(var(--c-no) + var(--c-nm) + var(--c-sp));
+  }
+  .hero {
+    grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
+  }
+  .f {
+    display: grid;
+    grid-template-columns: var(--c-sp) minmax(0, 1fr);
+    align-items: start;
+  }
+  .rail-in {
+    flex-wrap: nowrap;
+    gap: 1.5rem;
+  }
+  .find {
+    flex: 0 1 17rem;
+  }
+  .socks {
+    order: 0;
+    flex: 1 1 auto;
+  }
+}
+@media (min-width: 1200px) {
+  .bolts {
+    --k: 3.4;
+  }
+}
