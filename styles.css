@@ -271,13 +271,21 @@ button { font: inherit; color: inherit; }
   }
   body.no3d { grid-template-rows: auto auto minmax(0, 1fr) auto; }
   body.no3d .no3d-msg { position: static; width: auto; margin: 0.75rem; }
-  .bar { flex-wrap: wrap; padding: 0.5rem 0.75rem; }
+  .bar { flex-wrap: wrap; gap: 0.5rem; padding: 0.5rem 0.75rem; }
+  .bar .plain { padding-left: 0.55rem; padding-right: 0.55rem; }   /* 連結有三個，按鈕窄一點才排得進原本的列數 */
   .brand p, .hint { display: none; }
   .search { order: 3; flex-basis: 100%; max-width: none; }
   .explode input { width: 6.5rem; }
   .panel { border-left: 0; border-top: 1px solid var(--ink); }
   .group-head { position: static; }   /* 面板矮，標題不釘住，讓出空間給料號 */
   .reset { top: 0.6rem; right: 0.6rem; }
+}
+
+/* 視窗不寬的桌機：工具列有三個連結加滑桿，副標收起來、間距縮小，搜尋框才不會被擠扁 */
+@media (min-width: 821px) and (max-width: 1120px) {
+  body:not(.doc) .bar { gap: 0.6rem; }
+  body:not(.doc) .brand p { display: none; }
+  body:not(.doc) .bar .plain { padding-left: 0.55rem; padding-right: 0.55rem; }
 }
 
 /* 面板窄的時候（手機，以及視窗不寬時的右側面板）：料號欄只留剛好放得下料號的寬度，多的讓給品名 */
@@ -303,6 +311,7 @@ a.plain { display: inline-block; color: inherit; text-decoration: none; }
 body.doc { display: block; height: auto; overflow: visible; }
 .doc .bar { position: sticky; top: 0; z-index: 2; }
 .doc .bar .plain { margin-left: auto; }
+.doc .bar .plain ~ .plain { margin-left: 0; }
 
 .sheet { max-width: 66rem; margin: 0 auto; padding: 1.25rem 1rem 2rem; }
 .sheet .tag { max-width: 32rem; }

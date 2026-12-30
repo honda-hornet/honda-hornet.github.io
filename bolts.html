@@ -1,0 +1,226 @@
+<!doctype html>
+<html lang="zh-Hant">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Hornet 250 螺絲規格</title>
+    <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
+    <link rel="stylesheet" href="styles.css?v=ecb7b09405" />
+    <link rel="stylesheet" href="bolts.css?v=a664b470b6" />
+    <script>
+      /* 進場動畫開始前先藏住標題區，免得閃一下。動畫程式沒載到的話，2.5 秒後照常顯示 */
+      if (!matchMedia("(prefers-reduced-motion: reduce)").matches) {
+        document.documentElement.classList.add("pre");
+        setTimeout(
+          () => document.documentElement.classList.remove("pre"),
+          2500,
+        );
+      }
+    </script>
+  </head>
+  <body class="doc bolts">
+    <header class="bar">
+      <div class="brand">
+        <h1>Hornet 250 螺絲規格</h1>
+        <p>車友的實車記錄，2018 年 1 月 19 日更新</p>
+      </div>
+      <a class="plain" href="index.html">料號查詢</a>
+      <a class="plain" href="specs.html">車輛規格</a>
+    </header>
+
+    <main>
+      <section class="hero">
+        <div class="pitch">
+          <p class="eyebrow">BOLT MAP / HORNET 250</p>
+          <h2>
+            <span class="hl a"
+              >哪個位置<svg
+                viewBox="0 0 320 20"
+                preserveAspectRatio="none"
+                aria-hidden="true"
+              >
+                <path
+                  class="line"
+                  d="M6 12C70 4 150 18 220 9S300 6 314 11"
+                /></svg></span
+            >，<br />
+            <span class="hl b"
+              >用哪支螺絲<svg
+                viewBox="0 0 400 100"
+                preserveAspectRatio="none"
+                aria-hidden="true"
+              >
+                <path
+                  class="ring"
+                  d="M38 30C120 4 330 2 380 40C404 72 300 98 190 98C90 98 2 86 12 52C20 24 110 10 232 12"
+                /></svg
+            ></span>
+          </h2>
+          <p class="say">
+            車友照著實車，一顆一顆記下來的全車螺絲規格。可以搜尋部位，也可以直接點下面的尺寸。
+          </p>
+        </div>
+
+        <figure class="how">
+          <figcaption>規格怎麼讀</figcaption>
+          <p class="read">M10 × 35<span>P1.25</span><span>×2</span></p>
+          <p class="eg">以「下三角台迫緊」為例</p>
+          <svg
+            viewBox="20 24 372 190"
+            role="img"
+            aria-label="一支 M10、長 35 mm 的螺絲，標出直徑、長度與牙距"
+          >
+            <path
+              class="fl"
+              d="M31 60H70V75H273L280 82V128L273 135H70V150H31Z"
+            />
+            <path
+              class="s"
+              d="M31 60H70V75H273L280 82V128L273 135H70V150H31Z"
+            />
+            <path
+              class="s th"
+              d="M31 82.5H70M31 127.5H70M119.5 75l-4 60M127 75l-4 60M134.5 75l-4 60M142 75l-4 60M149.5 75l-4 60M157 75l-4 60M164.5 75l-4 60M172 75l-4 60M179.5 75l-4 60M187 75l-4 60M194.5 75l-4 60M202 75l-4 60M209.5 75l-4 60M217 75l-4 60M224.5 75l-4 60M232 75l-4 60M239.5 75l-4 60M247 75l-4 60M254.5 75l-4 60M262 75l-4 60M269.5 75l-4 60"
+            />
+            <path
+              class="s dim"
+              d="M70 156V186M280 141V186M70 178H280M65 183l10-10M275 183l10-10"
+            />
+            <path
+              class="s dim"
+              d="M286 75H322M286 135H322M314 75V135M309 80l10-10M309 140l10-10"
+            />
+            <path class="s dim" d="M202 69V52M209.5 69V52M205.75 52V36H230" />
+            <text x="175" y="205" text-anchor="middle">35</text>
+            <text x="328" y="112">M10</text>
+            <text x="236" y="43">P1.25</text>
+          </svg>
+          <dl>
+            <dt>M10</dt>
+            <dd>螺紋直徑 10 mm</dd>
+            <dt>35</dt>
+            <dd>長度 35 mm，一般不含螺絲頭</dd>
+            <dt>P1.25</dt>
+            <dd>牙距 1.25 mm，螺紋一圈的間隔</dd>
+            <dt>×2</dt>
+            <dd>這個位置用 2 支</dd>
+          </dl>
+          <p class="stamps">
+            <span class="stamp">實車記錄</span
+            ><span class="stamp">僅供參考</span>
+          </p>
+        </figure>
+      </section>
+
+      <div class="rail" id="rail">
+        <div class="rail-in">
+          <label class="find">
+            <span class="sr">搜尋部位或規格</span>
+            <input
+              id="q"
+              type="search"
+              placeholder="搜尋部位或規格，例如 卡鉗、m6 15"
+              autocomplete="off"
+              spellcheck="false"
+              enterkeyhint="search"
+            />
+          </label>
+          <div
+            class="socks"
+            id="socks"
+            role="group"
+            aria-label="用螺紋直徑篩選"
+          ></div>
+          <p class="meter" aria-hidden="true">
+            <b id="n">0</b><span> / <span id="total"></span> 個部位</span>
+          </p>
+        </div>
+        <div class="fill"><i id="fill"></i></div>
+      </div>
+      <div class="sr" id="live" aria-live="polite"></div>
+
+      <div class="sheet">
+        <div id="list"></div>
+        <div class="none" id="none" hidden>
+          <p>找不到符合的螺絲，換個字或換個尺寸試試。</p>
+          <button class="plain" id="clear" type="button">清除條件</button>
+        </div>
+        <noscript><p>這一頁需要開啟 JavaScript 才能顯示螺絲清單。</p></noscript>
+
+        <section class="src">
+          <h2>資料來源與注意事項</h2>
+          <p>
+            這份清單出自車友整理的「小黃蜂 各部螺絲分佈」（2018 年 1 月 19
+            日更新），是照實車上的螺絲一顆一顆記錄的。這裡只把格式整理成好查的樣子，數字照原文。
+          </p>
+          <ul class="sources">
+            <li>
+              原文提醒：或許有所遺漏，僅供參考。更換或購買前，請先和車上的舊螺絲比對。
+            </li>
+            <li>原文沒有註明車子的年式，也沒有鎖緊扭力。</li>
+            <li>
+              圖示依直徑與長度等比例繪製，格線每格 10
+              mm。螺絲頭的形狀和螺紋只是示意；螺帽、華司和沒有記錄長度的螺絲只畫正面。
+            </li>
+            <li>
+              分成三段是照原文的順序：原文只有「化油器部分」一個小標題，接在它後面、明顯不屬於化油器的項目，另外放在「其他」。
+            </li>
+          </ul>
+        </section>
+      </div>
+    </main>
+
+    <footer class="foot">
+      螺絲規格為車友的實車記錄，僅供參考，更換前請以實車為準。動畫靈感來源：<a
+        href="https://motion.kittenjam.com/"
+        target="_blank"
+        rel="noopener noreferrer"
+        >Motion Library 動態收藏</a
+      >（kittenjam）。效果依提示詞以 GSAP 3.13 自行實作。
+    </footer>
+
+    <!-- 印章的斑駁質感 -->
+    <svg
+      width="0"
+      height="0"
+      aria-hidden="true"
+      focusable="false"
+      style="position: absolute"
+    >
+      <filter id="worn">
+        <feTurbulence
+          type="fractalNoise"
+          baseFrequency="0.85"
+          numOctaves="2"
+          seed="7"
+          result="noise"
+        />
+        <feColorMatrix
+          in="noise"
+          type="matrix"
+          values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  -5 0 0 0 4.35"
+          result="holes"
+        />
+        <feComposite in="SourceGraphic" in2="holes" operator="in" />
+      </filter>
+    </svg>
+
+    <!-- GSAP 固定 3.13.0，只載用到的外掛；換版本時 integrity 要一起換 -->
+    <script
+      src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js"
+      integrity="sha384-HOvlOYPIs/zjoIkWUGXkVmXsjr8GuZLV+Q+rcPwmJOVZVpvTSXQChiN4t9Euv9Vc"
+      crossorigin="anonymous"
+    ></script>
+    <script
+      src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/Flip.min.js"
+      integrity="sha384-lg3+EgIwmxYq9YD4ix279pdUEasqmOS17fF+2mI/NEg6JHkawYaWYpJ6nKZenPOy"
+      crossorigin="anonymous"
+    ></script>
+    <script
+      src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/DrawSVGPlugin.min.js"
+      integrity="sha384-hk4mr+NXgJSfCJFF+LKzt26e6ZekZmmXAesF9r58nbaoAqB/VAlvY4T8k2plkXf+"
+      crossorigin="anonymous"
+    ></script>
+    <script src="bolts.js?v=6012111cb4"></script>
+  </body>
+</html>
