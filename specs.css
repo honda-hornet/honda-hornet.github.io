@@ -486,14 +486,17 @@ html {
   color: var(--marker);
   font: 600 1.0625rem/1 var(--num);
 }
-.anim .dimfig:not(.in) svg,
-.anim .dimfig:not(.in) .pin,
-.anim .gears:not(.in) {
-  visibility: hidden;
-}
-.anim .sheet section:not(.in),
-.anim .banner:not(.in) {
-  opacity: 0; /* 還沒捲到的先不顯示，捲到再浮上來 */
+/* 只在螢幕上藏：列印不會捲動，藏起來的話印出來是空白 */
+@media screen {
+  .anim .dimfig:not(.in) svg,
+  .anim .dimfig:not(.in) .pin,
+  .anim .gears:not(.in) {
+    visibility: hidden;
+  }
+  .anim .sheet section:not(.in),
+  .anim .banner:not(.in) {
+    opacity: 0; /* 還沒捲到的先不顯示，捲到再浮上來 */
+  }
 }
 
 /* 變速比：長條的高度是「這一檔 ÷ 1 檔」，數字由程式讀表格 */
@@ -616,6 +619,15 @@ html {
   color: var(--on-marker);
 }
 
+/* 很窄的手機：三欄放不下「32.0 km/L」，改兩欄；標註矮一點，最下面那個才不會超出照片 */
+@media (max-width: 359px) {
+  .tiles {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .pin {
+    line-height: 1.25;
+  }
+}
 @media (max-width: 520px) {
   .pin {
     padding: 0 0.25rem;

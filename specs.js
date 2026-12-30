@@ -15,6 +15,7 @@
   // ---------- 搜尋用的文字：每一列加上所在段落的標題，打段落名稱就能列出整段 ----------
   const norm = (v) =>
     String(v)
+      .normalize("NFKC") // 全形、半形的英數與括號當成同一個字
       .toLowerCase()
       .replace(/[×＊*]/g, "x")
       .replace(/(\d),(?=\d)/g, "$1") // 2,035 和 2035 都找得到
@@ -27,7 +28,10 @@
         el,
         rows: [...el.querySelectorAll("tbody tr")].map((tr) => ({
           tr,
-          hay: title + "|" + norm(tr.textContent),
+          // 每一格用換行隔開：搜尋字裡不會有換行，就不會把相鄰兩格的數字接起來誤中
+          hay: [title, ...[...tr.cells].map((c) => norm(c.textContent))].join(
+            "\n",
+          ),
         })),
       };
     });
@@ -60,7 +64,9 @@
   }
 
   // ---------- 狀態：搜尋字 Q，記在網址上 ----------
-  let Q = (q.value = new URLSearchParams(location.search).get("q") || "");
+  // 網址沒有帶搜尋字時，留著使用者已經打的字（程式比較晚載到時，字不會被清掉）
+  let Q = (q.value =
+    new URLSearchParams(location.search).get("q") || q.value);
 
   // #84 數字累加：筆數從舊的滾到新的
   const count = { v: 0 },
@@ -102,27 +108,33 @@
     history.replaceState(
       null,
       "",
-      Q.trim() ? "?" + new URLSearchParams({ q: Q.trim() }) : location.pathname,
+      (Q.trim()
+        ? "?" + new URLSearchParams({ q: Q.trim() })
+        : location.pathname) + location.hash, // #段落 要留著，從外面連進來才跳得到
     );
+    if (motion) ScrollTrigger.refresh(); // 要排在捲動前面：它會把頁面拉回原位，排後面會把跳轉取消
     if (jump)
       scrollTo(
         0,
         sheet.getBoundingClientRect().top + scrollY - rail.offsetHeight,
       ); // 結果從搜尋列正下方開始
-    if (motion) ScrollTrigger.refresh();
   }
 
   let timer;
-  q.addEventListener("input", () => {
+  const typed = (e) => {
+    if (e.isComposing) return; // 注音還在組字，等選好字再搜尋
     clearTimeout(timer);
     timer = setTimeout(() => {
       Q = q.value;
       apply(true);
     }, 140);
-  });
+  };
+  q.addEventListener("input", typed);
+  q.addEventListener("compositionend", typed);
   $("clear").addEventListener("click", () => {
     Q = q.value = "";
     apply(true);
+    q.focus(); // 按鈕會跟著「找不到」一起收起來，焦點交回搜尋框
   });
 
   // ---------- 段落導覽 ----------

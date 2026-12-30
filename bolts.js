@@ -543,13 +543,16 @@
     apply(true);
   });
   let timer;
-  q.addEventListener("input", () => {
+  const typed = (e) => {
+    if (e.isComposing) return; // 注音還在組字，等選好字再搜尋
     clearTimeout(timer);
     timer = setTimeout(() => {
       Q = q.value;
       apply(true);
     }, 140);
-  });
+  };
+  q.addEventListener("input", typed);
+  q.addEventListener("compositionend", typed);
   $("clear").addEventListener("click", () => {
     M = 0;
     Q = q.value = "";
