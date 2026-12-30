@@ -5,8 +5,8 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>Hornet 250 螺絲規格</title>
     <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
-    <link rel="stylesheet" href="styles.css?v=ecb7b09405" />
-    <link rel="stylesheet" href="bolts.css?v=a664b470b6" />
+    <link rel="stylesheet" href="styles.css?v=b71cf8a0a8" />
+    <link rel="stylesheet" href="bolts.css?v=0b3e8c70d6" />
     <script>
       /* 進場動畫開始前先藏住標題區，免得閃一下。動畫程式沒載到的話，2.5 秒後照常顯示 */
       if (!matchMedia("(prefers-reduced-motion: reduce)").matches) {
@@ -21,7 +21,7 @@
   <body class="doc bolts">
     <header class="bar">
       <div class="brand">
-        <h1>Hornet 250 螺絲規格</h1>
+        <h1><b class="wm">HORNET <em>250</em></b> 螺絲規格</h1>
         <p>車友的實車記錄，2018 年 1 月 19 日更新</p>
       </div>
       <a class="plain" href="index.html">料號查詢</a>
@@ -139,6 +139,8 @@
       </div>
       <div class="sr" id="live" aria-live="polite"></div>
 
+      <!-- 清單區維持型錄的淺色，其餘跟著全站的深色 -->
+      <div class="light">
       <div class="sheet">
         <div id="list"></div>
         <div class="none" id="none" hidden>
@@ -167,6 +169,7 @@
             </li>
           </ul>
         </section>
+      </div>
       </div>
     </main>
 
