@@ -299,6 +299,8 @@ button { font: inherit; color: inherit; }
   color: var(--steel); font-size: 0.75rem;
 }
 .foot a { color: inherit; }
+/* 首頁是固定高度的版面：頁尾只佔一行，放不下的部分可以左右滑，不去擠料號面板 */
+body:not(.doc) .foot { white-space: nowrap; overflow-x: auto; scrollbar-width: none; }
 
 /* ---------- 窄畫面：料號面板移到 3D 下方 ---------- */
 @media (max-width: 820px) {
@@ -314,7 +316,7 @@ button { font: inherit; color: inherit; }
   body.no3d .no3d-msg { position: static; width: auto; margin: 0.75rem; }
   .bar { flex-wrap: wrap; gap: 0.5rem; padding: 0.5rem 0.75rem; }
   .bar .plain { padding-left: 0.55rem; padding-right: 0.55rem; }   /* 連結有三個，按鈕窄一點才排得進原本的列數 */
-  .brand p, .hint, .foot .long { display: none; }   /* 頁尾的補充說明收起來，料號面板才不會被擠矮 */
+  .brand p, .hint { display: none; }
   .wm { font-size: 1.25rem; }   /* 標誌小一號，頁首才不會比原本多一列 */
   .search { order: 3; flex-basis: 100%; max-width: none; }
   .explode input { width: 6.5rem; }
@@ -327,6 +329,7 @@ button { font: inherit; color: inherit; }
 @media (min-width: 821px) and (max-width: 1120px) {
   body:not(.doc) .bar { gap: 0.6rem; }
   body:not(.doc) .brand p { display: none; }
+  body:not(.doc) .wm { font-size: 1.25rem; }
   body:not(.doc) .bar .plain { padding-left: 0.55rem; padding-right: 0.55rem; }
 }
 

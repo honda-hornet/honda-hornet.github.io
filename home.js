@@ -38,7 +38,9 @@
     );
     // #43 印章：分組代號從 2.4 倍大斜斜蓋下，略微回縮後停住
     const tab = head && head.querySelector(".tab");
-    if (tab)
+    if (tab) {
+      // 放大又透明的那一瞬間會蓋住上面的「回分組清單」，動畫期間不讓它擋滑鼠（結束時一併清掉）
+      tab.style.pointerEvents = "none";
       gsap
         .timeline({ delay: 0.15 })
         .from(tab, {
@@ -50,9 +52,10 @@
         })
         .to(tab, { scale: 0.95, duration: 0.07, yoyo: true, repeat: 1 })
         .set(tab, { clearProps: "all" });
+    }
   }
   new MutationObserver(enter).observe(panel, { childList: true });
-  if (performance.now() < 1500) enter(); // 動畫很晚才載到的話，已經在看的清單就不再重播進場
+  // 一開始的清單不補播進場：動畫比清單晚載到，補播的話已經在看的清單會先消失再出現
 
   // #247 下拉選單展開：搜尋結果從上緣帶點回彈地展開，選項一個接一個往下滑入。只在打開的那一下播，打字途中更新不重播
   let open = !hits.hidden;
