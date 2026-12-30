@@ -4,12 +4,12 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Hornet 250 零件料號</title>
-  <link rel="stylesheet" href="styles.css?v=ecb7b09405">
+  <link rel="stylesheet" href="styles.css?v=913e17e26b">
 </head>
 <body>
   <header class="bar">
     <div class="brand">
-      <h1>Hornet 250 零件料號</h1>
+      <h1><b class="wm">HORNET <em>250</em></b> 零件料號</h1>
       <p>MC31 CB250F3，車架號碼 MC31-130 開頭</p>
     </div>
 
@@ -32,8 +32,9 @@
     </div>
   </header>
 
+  <!-- 3D 顯示區維持淺色（class 的 light），黑色零件才看得清楚 -->
   <!-- 3D 在背景載入：一開始只有「載入中」，好了之後由程式打開滑桿、按鈕與操作提示 -->
-  <main class="stage">
+  <main class="stage light">
     <canvas id="stage" aria-label="可旋轉的 3D Hornet 250，點選部位可以看料號"></canvas>
     <p class="loading-msg" id="loading3d">3D 模型載入中，清單和搜尋可以先用</p>
     <p class="no3d-msg" id="no3d" hidden>這個瀏覽器無法顯示 3D，請用分組清單或搜尋查料號</p>
@@ -43,11 +44,14 @@
 
   <aside class="panel" id="panel" aria-label="料號" tabindex="-1"></aside>
 
-  <footer class="foot">料號由型錄掃描判讀整理，訂料前請以原廠資料為準。</footer>
+  <footer class="foot">料號由型錄掃描判讀整理，訂料前請以原廠資料為準。動畫靈感來源：<a href="https://motion.kittenjam.com/" target="_blank" rel="noopener noreferrer">Motion Library 動態收藏</a>（kittenjam）。<span class="long">效果依提示詞以 GSAP 3.13 自行實作。</span></footer>
 
-  <div class="tip" id="tip" hidden></div>
+  <div class="tip light" id="tip" hidden></div>
   <div class="sr" id="live" aria-live="polite"></div>
 
   <script src="dist/app.js?v=4f62cd35c5"></script>
+  <!-- 動畫排在最後：清單和搜尋不用等它，沒載到也照常使用 -->
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js" integrity="sha384-HOvlOYPIs/zjoIkWUGXkVmXsjr8GuZLV+Q+rcPwmJOVZVpvTSXQChiN4t9Euv9Vc" crossorigin="anonymous"></script>
+  <script src="home.js?v=28eec5e861"></script>
 </body>
 </html>

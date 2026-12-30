@@ -1,55 +1,13 @@
 /* 車輛規格頁（specs.html）
    方向：車庫牆上的規格海報。照車主那張規格圖的樣子：深色底、細白框、黃色重點、斜體大標題。
-   顏色沿用全站的變數，只是在這一頁把紙和墨反過來，所以共用的工具列、表格會自己變成深色。
+   顏色與字體都用 styles.css 的共用變數，這裡不另外定義。
    這裡不放任何規格數字，數字都在 specs.html 的表格裡。 */
 
-@font-face {
-  font-family: "Barlow Condensed";
-  font-weight: 600;
-  font-style: normal;
-  font-display: swap;
-  src: url("https://cdn.jsdelivr.net/npm/@fontsource/barlow-condensed@5.2.5/files/barlow-condensed-latin-600-normal.woff2")
-    format("woff2");
-}
-@font-face {
-  font-family: "Barlow Condensed";
-  font-weight: 800;
-  font-style: italic;
-  font-display: swap;
-  src: url("https://cdn.jsdelivr.net/npm/@fontsource/barlow-condensed@5.2.5/files/barlow-condensed-latin-800-italic.woff2")
-    format("woff2");
-}
-
-html {
-  background: #0b0d10;
-}
 .specs {
-  --paper: #0b0d10;
-  --sheet: #13161b;
-  --ink: #f2f4f7;
-  --steel: #9aa3af;
-  --rule: rgba(242, 244, 247, 0.13);
-  --marker-wash: rgba(255, 196, 0, 0.16);
-  --num:
-    "Barlow Condensed", Bahnschrift, "DIN Alternate", "Arial Narrow", sans-serif;
-  --line: rgba(242, 244, 247, 0.32); /* 海報的細白框 */
-  --on-marker: #14171c; /* 黃底上的字 */
-  --veil: rgba(11, 13, 16, 0.84); /* 壓在照片上的深色底 */
   --edge: max(1rem, calc((100% - 64rem) / 2));
-  color-scheme: dark;
 }
 .specs .bar {
   position: static; /* 這一頁釘在上面的是搜尋列 */
-  border-bottom-color: var(--line);
-}
-.specs .plain {
-  border-color: var(--line);
-}
-.specs :focus-visible {
-  outline-color: var(--marker);
-}
-.specs .foot a {
-  color: inherit;
 }
 
 /* ---------- 海報 ---------- */
@@ -308,7 +266,7 @@ html {
   padding: 0.5rem 0.75rem;
   background: transparent;
   color: inherit;
-  border: 1px solid rgba(242, 244, 247, 0.5);
+  border: 1px solid var(--steel);
   border-radius: 2px;
   font: inherit;
 }
@@ -378,7 +336,6 @@ html {
 }
 .specs .sheet section {
   position: relative;
-  border-color: var(--line);
   scroll-margin-top: 6.5rem;
 }
 .specs .sheet section::before {
@@ -521,7 +478,7 @@ html {
 }
 .gears i {
   height: calc(var(--h) * (100% - 2.9rem));
-  background: linear-gradient(var(--marker), rgba(255, 196, 0, 0.3));
+  background: linear-gradient(var(--marker), var(--marker-wash));
 }
 .gears span {
   margin-top: 0.3rem;
@@ -576,7 +533,7 @@ html {
 }
 .years .row > *,
 .years .col {
-  background-color: rgba(242, 244, 247, 0.08);
+  background-color: var(--rule);
 }
 .years td.hit {
   background-color: var(--marker);
@@ -613,10 +570,6 @@ html {
   background: var(--sheet);
   border: 0;
   border-top: 1px solid var(--line);
-}
-.specs .tab {
-  background: var(--marker);
-  color: var(--on-marker);
 }
 
 /* 很窄的手機：三欄放不下「32.0 km/L」，改兩欄；標註矮一點，最下面那個才不會超出照片 */

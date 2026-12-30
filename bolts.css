@@ -3,26 +3,14 @@
    清單裡每支螺絲都依直徑與長度等比例畫在 10 mm 的格線上，長短一眼比得出來。
    --k 是比例（1 mm 畫成幾 px）：墊子的格線、清單的格線、螺絲圖示都用同一個數字。 */
 
-@font-face {
-  font-family: "Barlow Condensed";
-  font-weight: 600;
-  font-style: normal;
-  font-display: swap;
-  src: url("https://cdn.jsdelivr.net/npm/@fontsource/barlow-condensed@5.2.5/files/barlow-condensed-latin-600-normal.woff2")
-    format("woff2");
-}
-
 .bolts {
-  --num:
-    "Barlow Condensed", Bahnschrift, "DIN Alternate", "Arial Narrow", sans-serif;
   --k: 2.6;
   --zero: 21; /* 長度的起點（螺絲頭下緣）離圖示欄左邊幾 mm，這段留給螺絲頭 */
   --c-no: 2.9rem;
   --c-nm: 13.5rem;
   --c-sp: 12.5rem;
   --dw-x: 0.75rem; /* 圖示欄離清單左邊多遠，尺規跟著對齊 */
-  --mat: rgba(247, 248, 250, 0.07);
-  --dim: #c5cbd4; /* 深色底上的次要文字 */
+  --mat: rgba(247, 248, 250, 0.07); /* 工作墊的格線 */
   --edge: max(1rem, calc((100% - 64rem) / 2));
 }
 .bolts .bar {
@@ -39,12 +27,12 @@
   align-items: center;
   gap: 2.5rem 3rem;
   padding: clamp(2rem, 6vw, 4rem) var(--edge) clamp(2.5rem, 5vw, 3.25rem);
-  background-color: var(--ink);
+  background-color: var(--paper);
   background-image:
     linear-gradient(var(--mat) 1px, transparent 1px),
     linear-gradient(90deg, var(--mat) 1px, transparent 1px);
   background-size: calc(10px * var(--k)) calc(10px * var(--k));
-  color: var(--sheet);
+  color: var(--ink);
 }
 .pre .pitch > *,
 .pre .how {
@@ -67,7 +55,7 @@
 .say {
   max-width: 30rem;
   margin: 1.3rem 0 0;
-  color: var(--dim);
+  color: var(--steel);
   font-size: 1.0625rem;
   line-height: 1.7;
 }
@@ -105,8 +93,8 @@
   position: relative;
   margin: 0;
   padding: 1.5rem 1.1rem 1.4rem;
-  background: rgba(20, 23, 28, 0.8);
-  border: 1px solid rgba(247, 248, 250, 0.32);
+  background: var(--veil);
+  border: 1px solid var(--line);
 }
 .how figcaption {
   position: absolute;
@@ -114,8 +102,8 @@
   left: 1rem;
   transform: translateY(-50%);
   padding: 0.1rem 0.6rem;
-  background: var(--sheet);
-  color: var(--ink);
+  background: var(--ink);
+  color: var(--paper);
   font-size: 0.8125rem;
   font-weight: 700;
 }
@@ -130,7 +118,7 @@
 }
 .eg {
   margin: 0.3rem 0 0;
-  color: var(--dim);
+  color: var(--steel);
   font-size: 0.8125rem;
 }
 .how svg {
@@ -150,7 +138,7 @@
   stroke-width: 1.2;
 }
 .how .dim {
-  stroke: var(--dim);
+  stroke: var(--steel);
   stroke-width: 1.2;
 }
 .how .fl {
@@ -158,7 +146,7 @@
   opacity: 0.13;
 }
 .how text {
-  fill: var(--sheet);
+  fill: var(--ink);
   font: 600 21px var(--num);
 }
 .how dl {
@@ -174,7 +162,7 @@
 }
 .how dd {
   margin: 0;
-  color: var(--dim);
+  color: var(--steel);
 }
 
 /* 印章：蓋在圖框右下角，壓過框線 */
@@ -190,7 +178,7 @@
 .stamp {
   padding: 0.14em 0.42em 0.1em 0.56em;
   border: 3px solid;
-  background: var(--ink);
+  background: var(--paper);
   color: var(--marker);
   font-size: clamp(0.9rem, 1.7vw, 1.0625rem);
   font-weight: 800;
@@ -208,9 +196,9 @@
   position: sticky;
   top: 0;
   z-index: 5;
-  background: var(--ink);
-  color: var(--sheet);
-  border-top: 1px solid rgba(247, 248, 250, 0.16);
+  background: var(--paper);
+  color: var(--ink);
+  border-top: 1px solid var(--rule);
 }
 .rail-in {
   display: flex;
@@ -228,12 +216,12 @@
   padding: 0.5rem 0.75rem;
   background: transparent;
   color: inherit;
-  border: 1px solid rgba(247, 248, 250, 0.5);
+  border: 1px solid var(--steel);
   border-radius: 2px;
   font: inherit;
 }
 .find input::placeholder {
-  color: #9aa3af;
+  color: var(--steel);
 }
 .find input:focus-visible {
   outline: 3px solid var(--marker);
@@ -284,7 +272,7 @@
 }
 .hex polygon {
   fill: none;
-  stroke: rgba(247, 248, 250, 0.42);
+  stroke: var(--line);
   stroke-width: 1.5;
   vector-effect: non-scaling-stroke;
 }
@@ -299,10 +287,10 @@
   font: 700 0.8125rem/1 var(--ui);
 }
 .sock[aria-pressed="true"] .lab {
-  color: var(--ink);
+  color: var(--on-marker);
 }
 .cnt {
-  color: #9aa3af;
+  color: var(--steel);
   font: 600 0.75rem/1 var(--num);
 }
 
@@ -326,17 +314,17 @@
 .meter {
   margin: 0;
   white-space: nowrap;
-  color: var(--dim);
+  color: var(--steel);
   font-size: 0.75rem;
 }
 .meter b {
-  color: var(--sheet);
+  color: var(--ink);
   font: 600 1.9rem/1 var(--num);
   font-variant-numeric: tabular-nums;
 }
 .fill {
   height: 3px;
-  background: rgba(247, 248, 250, 0.14);
+  background: var(--rule);
 }
 .fill i {
   display: block;
@@ -449,7 +437,7 @@
 .sp .q {
   padding: 0 0.34rem;
   background: var(--ink);
-  color: #fff;
+  color: var(--card);
   font: 600 1rem/1.4 var(--num);
 }
 .sp .nt {
@@ -494,7 +482,8 @@
   stroke-width: 0.3;
 }
 .dw .fl {
-  fill: rgba(90, 98, 110, 0.16);
+  fill: var(--steel);
+  fill-opacity: 0.16;
   fill-rule: evenodd;
   stroke: none;
 }
@@ -513,9 +502,6 @@
 }
 .sheet .src {
   margin-top: 2rem;
-}
-.foot a {
-  color: inherit;
 }
 
 @media (hover: hover) {
