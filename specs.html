@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Hornet 250 車輛規格</title>
   <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
-  <link rel="stylesheet" href="styles.css?v=b71cf8a0a8">
+  <link rel="stylesheet" href="styles.css?v=29ab84c9e3">
   <link rel="stylesheet" href="specs.css?v=b05c4a403b">
   <script>
     /* 進場動畫開始前先藏住海報，免得閃一下。動畫程式沒載到的話，2.5 秒後照常顯示 */
@@ -15,7 +15,7 @@
     }
   </script>
 </head>
-<body class="doc specs">
+<body class="doc specs" id="top">
   <header class="bar">
     <div class="brand">
       <h1><b class="wm">HORNET <em>250</em></b> 車輛規格</h1>
@@ -380,6 +380,8 @@
         </ul>
       </section>
     </div>
+    <!-- 回到頂端：捲到下面才出現，只靠樣式，不用程式 -->
+    <div class="totop"><a href="#top" aria-label="回到頂端" title="回到頂端"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 15l7-7 7 7"/></svg></a></div>
   </main>
 
   <footer class="foot">規格依 Honda 官方新聞稿與車主手冊整理，實車請以隨車的手冊與車身上的標示為準。動畫靈感來源：<a href="https://motion.kittenjam.com/" target="_blank" rel="noopener noreferrer">Motion Library 動態收藏</a>（kittenjam）。效果依提示詞以 GSAP 3.13 自行實作。</footer>
