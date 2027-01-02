@@ -315,7 +315,7 @@ body:not(.doc) .foot { white-space: nowrap; overflow-x: auto; scrollbar-width: n
   body.no3d { grid-template-rows: auto auto minmax(0, 1fr) auto; }
   body.no3d .no3d-msg { position: static; width: auto; margin: 0.75rem; }
   .bar { flex-wrap: wrap; gap: 0.5rem; padding: 0.5rem 0.75rem; }
-  .bar .plain { padding-left: 0.55rem; padding-right: 0.55rem; }   /* 連結有三個，按鈕窄一點才排得進原本的列數 */
+  .bar .plain { padding-left: 0.55rem; padding-right: 0.55rem; }   /* 按鈕窄一點才排得進原本的列數 */
   .brand p, .hint { display: none; }
   .wm { font-size: 1.25rem; }   /* 標誌小一號，頁首才不會比原本多一列 */
   .search { order: 3; flex-basis: 100%; max-width: none; }
@@ -325,12 +325,17 @@ body:not(.doc) .foot { white-space: nowrap; overflow-x: auto; scrollbar-width: n
   .reset { top: 0.6rem; right: 0.6rem; }
 }
 
-/* 視窗不寬的桌機：工具列有三個連結加滑桿，副標收起來、間距縮小，搜尋框才不會被擠扁 */
-@media (min-width: 821px) and (max-width: 1120px) {
+/* 視窗不寬的桌機：工具列有四個按鈕加滑桿，副標收起來、間距縮小，搜尋框才不會被擠扁 */
+@media (min-width: 821px) and (max-width: 1200px) {
   body:not(.doc) .bar { gap: 0.6rem; }
   body:not(.doc) .brand p { display: none; }
   body:not(.doc) .wm { font-size: 1.25rem; }
   body:not(.doc) .bar .plain { padding-left: 0.55rem; padding-right: 0.55rem; }
+}
+/* 再窄一點就排不下了：搜尋框自己佔一整列 */
+@media (min-width: 821px) and (max-width: 999px) {
+  body:not(.doc) .bar { flex-wrap: wrap; }
+  body:not(.doc) .search { order: 3; flex-basis: 100%; max-width: none; }
 }
 
 /* 面板窄的時候（手機，以及視窗不寬時的右側面板）：料號欄只留剛好放得下料號的寬度，多的讓給品名 */
@@ -349,9 +354,11 @@ body:not(.doc) .foot { white-space: nowrap; overflow-x: auto; scrollbar-width: n
 /* ---------- 車輛規格頁（specs.html） ----------
    會捲動的文件頁，不是 3D 那種滿版格局。每一段是一張型錄內頁：黑色標題條加細線表格。 */
 a.plain { display: inline-block; color: inherit; text-decoration: none; }
-/* 很窄的手機：滑桿再短一點，「車輛規格」和炸開滑桿才排得進同一列 */
-@media (max-width: 340px) {
-  .explode input { width: 5.5rem; }
+/* 手機：首頁的按鈕再窄一點，最後兩個連結和炸開滑桿才排得進同一列；滑桿最短 5rem，有空位就拉長 */
+@media (max-width: 430px) {
+  body:not(.doc) .bar .plain { padding-left: 0.35rem; padding-right: 0.35rem; }
+  .explode { flex: 1; }
+  .explode input { flex: 1; width: 5rem; min-width: 5rem; }
 }
 
 body.doc { display: block; height: auto; overflow: visible; }
