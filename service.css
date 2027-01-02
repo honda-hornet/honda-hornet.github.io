@@ -1,41 +1,95 @@
 /* 保養整備頁（service.html）
-   版面沿用規格頁（specs.css）的搜尋列和細框，這裡只寫這一頁才有的：導言、保養小抄、三到六欄的表格、列印。
+   方向：技師工作檯上的保養工單。和規格頁同一面牆：深色底、細白框、斜體大標題，多了警示斜紋和工單編號。
+   海報、搜尋列、細框沿用規格頁（specs.css），這裡只寫這一頁才有的：目錄卡連結、導言、保養小抄、大段標題、三到六欄的表格、扭力刻度、列印。
    顏色都用 styles.css 的共用變數。這裡不放任何規格數字。 */
 
 .nb {
   white-space: nowrap; /* 數字和單位不從中間斷行 */
 }
 
-/* ---------- 導言 ---------- */
+/* ---------- 海報：四張目錄卡是跳到各段的連結 ---------- */
+.poster .tiles {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+.poster .tiles li {
+  display: block;
+  padding: 0;
+}
+.tiles a {
+  display: grid;
+  gap: 0.15rem;
+  height: 100%;
+  padding: 0.55rem 0.7rem 0.7rem;
+  color: inherit;
+  text-decoration: none;
+  transition: background-color 0.25s;
+}
+.tiles a:hover {
+  background: var(--marker-wash);
+}
+@media (min-width: 960px) {
+  /* 照片裡的車佔左邊六成，字從六成的地方開始。高度跟著寬度走，後照鏡才不會被切掉 */
+  .poster {
+    min-height: max(34rem, 50vw);
+  }
+  .poster .shot::after {
+    background: linear-gradient(90deg, transparent 44%, var(--veil) 64%);
+  }
+  .poster .poster-in {
+    grid-template-columns: 60% minmax(0, 27rem);
+    gap: 1.1rem 0;
+    padding-right: 1rem;
+    padding-left: 0;
+  }
+  .poster .title h2 {
+    font-size: clamp(4rem, 6.6vw, 5.4rem);
+  }
+}
+
+/* ---------- 導言：第二段是安全提醒，左邊一道工地警示斜紋 ---------- */
 .intro {
-  padding: 1.25rem var(--edge) 0;
+  padding: 1.5rem var(--edge) 0;
 }
 .intro p {
   max-width: 46rem;
-  margin: 0 0 0.9rem;
+  margin: 0 0 1rem;
 }
 .intro p:last-child {
-  padding: 0.6rem 0.8rem;
-  border-left: 4px solid var(--marker);
+  position: relative;
+  max-width: none;
+  padding: 0.75rem 1rem 0.75rem 2.6rem;
   background: var(--marker-wash);
+  font-weight: 700;
+}
+.intro p:last-child::before {
+  content: "";
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 1.6rem;
+  background: repeating-linear-gradient(
+    -45deg,
+    var(--marker) 0 9px,
+    var(--on-marker) 9px 18px
+  );
 }
 
-/* ---------- 保養小抄 ---------- */
+/* ---------- 保養小抄：一張工單，標題下面是撕線，每一組有編號 ---------- */
 .card {
   display: grid;
   grid-template-columns: 1fr auto;
   align-items: center;
-  gap: 0.9rem;
-  margin: 0.4rem var(--edge) 1.5rem;
-  padding: 0.9rem;
+  gap: 1rem;
+  margin: 1rem var(--edge) 2rem;
+  padding: 1rem;
   background: var(--sheet);
   border: 1px solid var(--line);
-  border-top: 4px solid var(--marker);
+  border-top: 6px solid var(--marker);
+  scroll-margin-top: 1rem;
 }
 .card h2 {
   margin: 0;
-  font-size: 1.25rem;
-  line-height: 1.3;
+  font-size: clamp(1.25rem, 5vw, 1.75rem);
+  line-height: 1.25;
 }
 .card > p {
   grid-column: 1 / -1;
@@ -44,23 +98,45 @@
   font-size: 0.8125rem;
 }
 .card > p + p {
-  margin-top: -0.7rem;
+  margin-top: -0.8rem;
+}
+.card .plain {
+  background: var(--marker);
+  border-color: var(--marker);
+  color: var(--on-marker);
+  font-weight: 700;
+}
+.card .plain:hover {
+  background: var(--ink);
+  border-color: var(--ink);
 }
 .sets {
   grid-column: 1 / -1;
   columns: 19rem 3;
-  column-gap: 1.5rem;
+  column-gap: 1.75rem;
+  padding-top: 1.1rem;
+  border-top: 2px dashed var(--line);
+  counter-reset: set;
 }
 .set {
   break-inside: avoid;
-  padding-bottom: 0.9rem;
+  padding-bottom: 1.2rem;
+  counter-increment: set;
 }
 .set h3 {
+  display: flex;
+  align-items: baseline;
+  gap: 0.5rem;
   margin: 0;
-  padding-bottom: 0.2rem;
-  border-bottom: 1px solid var(--line);
+  padding-bottom: 0.25rem;
+  border-bottom: 2px solid var(--marker);
+  font-size: 1rem;
+  line-height: 1.3;
+}
+.set h3::before {
+  content: counter(set, decimal-leading-zero);
   color: var(--marker);
-  font-size: 0.875rem;
+  font: italic 800 1.375rem/1 var(--num);
 }
 .set dl {
   display: grid;
@@ -88,15 +164,41 @@
   flex-basis: 9rem;
 }
 
-/* ---------- 大段與分組 ---------- */
+/* ---------- 大段與分組：標題左邊是大編號，上面是英文小標 ---------- */
+.specs .sheet {
+  counter-reset: part;
+}
 .sheet .part {
-  margin-bottom: 2.5rem;
+  position: relative;
+  margin-bottom: 3.5rem;
+  counter-increment: part;
   scroll-margin-top: 6.5rem; /* 點段落標籤跳過來時，不被釘住的搜尋列蓋住 */
 }
 .sheet .part > h2 {
-  padding: 0 0 0.3rem;
-  border-bottom: 0;
-  font-size: 1.375rem;
+  flex-wrap: nowrap;
+  align-items: flex-end;
+  gap: 0.9rem;
+  margin-bottom: 0.9rem;
+  padding: 0 0 0.6rem;
+  border-bottom: 2px solid var(--marker);
+  font-size: 1.625rem;
+  line-height: 1.15;
+}
+.part > h2::before {
+  content: counter(part, decimal-leading-zero);
+  width: 4.2rem;
+  color: var(--marker);
+  font: italic 800 4.5rem/0.8 var(--num);
+}
+.part::before {
+  content: attr(data-en);
+  position: absolute;
+  top: 0;
+  left: 5.1rem;
+  color: var(--steel);
+  font: 600 0.9375rem/1 var(--num);
+  letter-spacing: 0.22em;
+  transition: opacity 0.5s 0.2s;
 }
 .part > p {
   max-width: 46rem;
@@ -153,6 +255,36 @@
     width: 36%;
   }
 }
+/* #198 扭力刻度：整條灰線是最大的那一列，黃色是這一列佔的比例（--len 由程式讀表格算出來）。
+   刻度從 N·m 那一格開始，延伸到 kgf·m 下面；--grow 是長出來的進度，沒在播的時候是 1 */
+.tick::after {
+  content: "";
+  display: block;
+  width: 9rem;
+  height: 4px;
+  margin-top: 0.3rem;
+  background:
+    linear-gradient(var(--marker), var(--marker)) no-repeat 0 0 /
+      calc(var(--len) * var(--grow, 1) * 100%) 100%,
+    var(--rule);
+}
+
+/* #289 表格十字高亮 */
+.t-schedule th,
+.t-schedule td {
+  transition:
+    background-color 0.25s,
+    color 0.25s;
+}
+.t-schedule .row > *,
+.t-schedule .col {
+  background-color: var(--rule);
+}
+.part .t-schedule td.aim:not(.more) {
+  background-color: var(--marker);
+  color: var(--on-marker);
+}
+
 /* 提醒：虛線框，和一般備註分開 */
 .warn {
   display: block;
@@ -209,6 +341,12 @@
     grid-template-columns: 3fr 2fr;
     row-gap: 0.2rem;
   }
+  .tick::after {
+    width: 5.2rem;
+  }
+  .t-std .tick::after {
+    width: 7.3rem;
+  }
   .part .more,
   .t-spec th:first-child {
     grid-column: 1 / -1;
@@ -229,6 +367,24 @@
 @media screen {
   .q .card {
     display: none; /* 搜尋時收起小抄；列印時照樣印得出來 */
+  }
+  /* #104、#198 還沒捲到的先不顯示，捲到再浮上來、長出來 */
+  .anim .set:not(.in),
+  .anim .part > h2:not(.in),
+  .anim .part:has(> h2:not(.in))::before {
+    opacity: 0;
+  }
+  .anim .tick:not(.in) {
+    --grow: 0;
+  }
+  /* 搜尋中不等動畫，符合的列直接看得到 */
+  .anim.q .sheet section,
+  .anim.q .part > h2,
+  .anim.q .part::before {
+    opacity: 1;
+  }
+  .anim.q .tick {
+    --grow: 1;
   }
 }
 @page {
@@ -262,9 +418,18 @@
   .sets {
     columns: 2;
     column-gap: 8mm;
+    padding-top: 0;
+    border: 0;
+  }
+  .set {
+    padding-bottom: 0.9rem;
+    opacity: 1 !important; /* 進場動畫播到一半就按列印，也要印得完整 */
+    filter: none !important;
+    transform: none !important;
   }
   .card > p,
   .set h3,
+  .set h3::before,
   .set dt {
     color: inherit;
   }
