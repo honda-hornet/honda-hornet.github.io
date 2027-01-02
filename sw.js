@@ -1,14 +1,27 @@
-// 離線快取（service worker）。安裝時照 sitemap.xml 把整個網站先抓下來，之後分三種處理：
-// 1. 頁面：先走網路，斷線才用快取。快取鍵只用路徑，/index.html 和 / 是同一頁。
-// 2. 帶 ?v= 的檔案和 jsDelivr 的檔案（內容不會變）：先用快取；存新版時刪掉同路徑的舊版。
+// 離線快取（service worker）。安裝時照 sitemap.xml 把整個網站先抓下來（預抓）；之後每次有頁面從網路拿到，
+// 就在背景再預抓一次（10 分鐘內不重複）。一輪裡每個頁面都成功，才清掉沒有頁面在用的舊 ?v= 檔。
+// 頁面用到的請求分三種處理：
+// 1. 頁面：先走網路。快取裡有這一頁時最多等 4 秒，逾時、斷線或 5xx 就回快取。快取鍵只用路徑，/index.html 和 / 是同一頁。
+// 2. 帶 ?v= 的檔案和 jsDelivr 的檔案（內容不會變）：先用快取。?v= 檔沒有快取又斷線時，退回同路徑的其他版本。
 // 3. 其他同網域的檔案（照片、圖示）：先回快取，同時在背景更新。
 // 這裡不寫版本碼，也不列檔案清單，改網站的檔案不用動這個檔。
 
 const CACHE = "hornet-v1";
 const CDN = "https://cdn.jsdelivr.net/";
+const REFRESH = 10 * 60 * 1000; // 兩次預抓至少隔多久
+const WAIT = 4000; // 快取裡有這一頁時，最多等網路多久
 
 // ---------- 純函式：從內容找網址、算頁面的快取鍵 ----------
 const pageKey = (url) => url.pathname.replace(/\/index\.html$/, "/");
+
+// 組不出網址的那一個跳過，不讓整頁抓不成
+const resolve = (u, base) => {
+  try {
+    return new URL(u, base).href;
+  } catch {
+    return null;
+  }
+};
 
 const htmlUrls = (html, base) => {
   const found = [];
@@ -24,9 +37,8 @@ const htmlUrls = (html, base) => {
   }
   return found
     .filter(Boolean)
-    .map((u) => new URL(u, base))
-    .filter((u) => u.origin === new URL(base).origin || u.href.startsWith(CDN))
-    .map((u) => u.href);
+    .map((u) => resolve(u, base))
+    .filter((u) => u && (u.startsWith(new URL(base).origin + "/") || u.startsWith(CDN)));
 };
 
 const cssUrls = (css) =>
@@ -34,47 +46,70 @@ const cssUrls = (css) =>
 
 // 3D 模型是 app.js 自己載的，HTML 裡找不到
 const sceneUrls = (js, base) =>
-  [...js.matchAll(/scene\.js\?v=[0-9a-f]+/g)].map((m) => new URL(m[0], base).href);
+  [...js.matchAll(/scene\.js\?v=[0-9a-f]+/g)].map((m) => resolve(m[0], base)).filter(Boolean);
 
-// ---------- 快取 ----------
-const save = async (cache, key, res) => {
-  await cache.put(key, res);
-  const url = new URL(key, self.location.href);
-  if (url.origin !== self.location.origin || !url.searchParams.has("v")) return;
-  for (const req of await cache.keys()) {
-    const old = new URL(req.url);
-    if (old.origin === url.origin && old.pathname === url.pathname && old.search !== url.search) await cache.delete(req);
-  }
-};
+// 加到主畫面用的圖示只寫在 manifest 裡
+const manifestUrls = (json, base) =>
+  (JSON.parse(json).icons ?? []).map((i) => resolve(i.src, base)).filter(Boolean);
 
-// 抓一個網址存起來，再接著抓它裡面用到的檔案
+// ---------- 預抓 ----------
+// 同網域帶 ?v= 的檔案
+const versioned = (url) => url.origin === self.location.origin && url.searchParams.has("v");
+
+// 抓一個網址存起來，再接著抓它裡面用到的檔案。回傳有沒有拿到
 const grab = async (cache, url, find, seen) => {
-  if (seen.has(url)) return;
+  if (seen.has(url)) return true;
   seen.add(url);
-  const res = await fetch(url, { mode: "cors" });
-  if (!res.ok) return;
-  const urls = find ? find(await res.clone().text(), url) : [];
-  await save(cache, find === htmlUrls ? pageKey(new URL(url)) : url, res);
+  const page = find === htmlUrls;
+  // 內容不會變的檔案快取裡有就不重抓，但還是要讀內容往下找
+  let res = url.startsWith(CDN) || versioned(new URL(url)) ? await cache.match(url) : undefined;
+  const fresh = !res;
+  if (fresh) res = await fetch(url, { mode: "cors", ...(page && { cache: "no-cache" }) });
+  if (!res.ok) return false;
+  const text = find && (await res.clone().text());
+  if (fresh) await cache.put(page ? pageKey(new URL(url)) : url, res);
   await Promise.allSettled(
-    urls.map((u) => {
+    (find ? find(text, url) : []).map((u) => {
       const { pathname } = new URL(u);
-      const next = pathname.endsWith(".css") ? cssUrls : pathname.endsWith("/dist/app.js") ? sceneUrls : null;
+      const next = pathname.endsWith(".css")
+        ? cssUrls
+        : pathname.endsWith("/dist/app.js")
+          ? sceneUrls
+          : pathname.endsWith(".webmanifest")
+            ? manifestUrls
+            : null;
       return grab(cache, u, next, seen);
     }),
   );
+  return true;
 };
 
-const precache = async () => {
+const crawl = async () => {
   const cache = await caches.open(CACHE);
-  const xml = await (await fetch("sitemap.xml")).text();
-  const seen = new Set();
-  await Promise.allSettled(
-    // 只用路徑的部分，本機測試的網域不一樣
-    [...xml.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) =>
-      grab(cache, new URL(new URL(m[1]).pathname, self.location.href).href, htmlUrls, seen),
-    ),
+  const map = await fetch("sitemap.xml", { cache: "no-cache" });
+  if (!map.ok) return;
+  // 只用路徑的部分，本機測試的網域不一樣
+  const pages = [...(await map.text()).matchAll(/<loc>([^<]+)<\/loc>/g)].map(
+    (m) => new URL(new URL(m[1]).pathname, self.location.href).href,
   );
+  const seen = new Set();
+  const results = await Promise.allSettled(pages.map((p) => grab(cache, p, htmlUrls, seen)));
+  // 有任何一頁沒拿到就什麼都不刪，快取裡的舊頁面可能還要用舊檔
+  if (!pages.length || !results.every((r) => r.value)) return;
+  for (const req of await cache.keys()) {
+    if (versioned(new URL(req.url)) && !seen.has(req.url)) await cache.delete(req);
+  }
 };
+
+// 同一時間只跑一輪
+let running = null;
+let lastRun = 0;
+const precache = () =>
+  (running ||= crawl().finally(() => {
+    running = null;
+    lastRun = Date.now();
+  }));
+const refresh = () => (Date.now() - lastRun < REFRESH ? undefined : precache());
 
 // ---------- 事件 ----------
 self.addEventListener("install", (e) => {
@@ -104,8 +139,14 @@ self.addEventListener("fetch", (e) => {
     const res = await fetch(request);
     if (res.ok) {
       const copy = res.clone();
-      // 存不進去（例如空間不夠）不影響這次的回應
-      e.waitUntil(caches.open(CACHE).then((c) => save(c, key, copy)).catch(() => {}));
+      e.waitUntil(
+        caches
+          .open(CACHE)
+          .then((c) => c.put(key, copy))
+          .catch(() => {}) // 存不進去（例如空間不夠）不影響這次的回應
+          .then(() => page && refresh())
+          .catch(() => {}),
+      );
     }
     return res;
   };
@@ -113,16 +154,24 @@ self.addEventListener("fetch", (e) => {
   e.respondWith(
     (async () => {
       if (page) {
-        try {
-          return await network();
-        } catch (err) {
-          const hit = await cached();
-          if (hit) return hit;
-          throw err;
-        }
+        const net = network();
+        e.waitUntil(net.catch(() => {})); // 比較晚才回來也要更新快取
+        const hit = await cached();
+        if (!hit) return net;
+        return Promise.race([
+          net.then((res) => (res.status >= 500 ? hit : res), () => hit),
+          new Promise((done) => setTimeout(done, WAIT, hit)),
+        ]);
       }
       const hit = await cached();
-      if (!hit) return network();
+      if (!hit) {
+        return network().catch(async (err) => {
+          // 斷線時拿同路徑的其他版本頂著，總比整頁沒有樣式好
+          const other = versioned(url) && (await caches.match(url.href, { cacheName: CACHE, ignoreSearch: true }));
+          if (other) return other;
+          throw err;
+        });
+      }
       if (same && !url.searchParams.has("v")) e.waitUntil(network().catch(() => {}));
       return hit;
     })(),
