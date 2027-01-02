@@ -372,6 +372,8 @@ body.doc { display: block; height: auto; overflow: visible; }
   box-shadow: 0 0 0 2px var(--veil); pointer-events: auto;
 }
 .totop a:hover { background: var(--ink); color: var(--paper); }
+/* 按鈕會浮在螺絲頁的淺色清單上，黃色的焦點框在那裡看不清楚，改成深色、畫在按鈕裡面 */
+.totop a:focus-visible { outline-color: var(--on-marker); outline-offset: -6px; }
 .totop svg {
   width: 1.25rem; height: 1.25rem;
   fill: none; stroke: currentColor; stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round;
