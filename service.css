@@ -165,13 +165,9 @@
 }
 
 /* ---------- 大段與分組：標題左邊是大編號，上面是英文小標 ---------- */
-.specs .sheet {
-  counter-reset: part;
-}
 .sheet .part {
   position: relative;
   margin-bottom: 3.5rem;
-  counter-increment: part;
   scroll-margin-top: 6.5rem; /* 點段落標籤跳過來時，不被釘住的搜尋列蓋住 */
 }
 .sheet .part > h2 {
@@ -184,8 +180,20 @@
   font-size: 1.625rem;
   line-height: 1.15;
 }
+/* 編號直接寫：用 counter 的話，搜尋時收起來的大段不算數，後面的編號會跟著變 */
+#replace > h2::before {
+  content: "01";
+}
+#schedule > h2::before {
+  content: "02";
+}
+#torque > h2::before {
+  content: "03";
+}
+#spec > h2::before {
+  content: "04";
+}
 .part > h2::before {
-  content: counter(part, decimal-leading-zero);
   width: 4.2rem;
   color: var(--marker);
   font: italic 800 4.5rem/0.8 var(--num);
