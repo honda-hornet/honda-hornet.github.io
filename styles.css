@@ -126,6 +126,13 @@ button { font: inherit; color: inherit; }
 .hits .none, .hits .more { margin: 0; padding: 0.6rem 0.75rem; color: var(--steel); font-size: 0.8125rem; }
 .hits .more { border-top: 1px solid var(--rule); }
 
+/* 四頁共用的提示「其他頁也找得到」，內容由 site.js 填 */
+.also { margin: 0 0 0.6rem; color: var(--steel); font-size: 0.8125rem; }
+.search .also { margin: 0.3rem 0 0; }
+.also a, .sheet .also a { display: inline-block; margin-right: 0.8rem; color: var(--ink); text-underline-offset: 0.18em; }
+/* 提示插在結果上面時，瀏覽器不要為了留住結果的位置而往下捲，不然提示會躲到搜尋列後面 */
+.q .sheet, .bolts .sheet { overflow-anchor: none; }
+
 .explode { display: flex; align-items: center; gap: 0.6rem; margin-left: auto; }
 .explode label { font-weight: 700; white-space: nowrap; }
 .explode input { width: clamp(7rem, 14vw, 12rem); accent-color: var(--marker); cursor: pointer; }

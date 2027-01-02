@@ -22,9 +22,10 @@
   <link rel="apple-touch-icon" href="apple-touch-icon.png">
   <link rel="manifest" href="manifest.webmanifest">
   <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
-  <link rel="stylesheet" href="styles.css?v=545d73cf7f">
+  <link rel="stylesheet" href="styles.css?v=f737e4a97d">
   <link rel="stylesheet" href="specs.css?v=b05c4a403b">
   <link rel="stylesheet" href="service.css?v=ef07c8c548">
+  <link rel="prefetch" id="idx" href="search-index.json?v=e8752cf030">
 </head>
 <body class="doc specs" id="top">
   <header class="bar">
@@ -155,6 +156,7 @@
     <p class="sr" id="live" aria-live="polite"></p>
 
     <div class="sheet">
+      <p class="also" id="also" data-page="service" aria-live="polite" hidden></p>
       <!-- gen: 標記之間的表格由 tests/build_service.py 產生，不要手改 -->
       <div class="part" id="replace">
         <h2>定期更換零件</h2>
@@ -961,6 +963,6 @@
   <footer class="foot">保養整備數據依 Honda 原廠維修手冊整理，動手之前請對照手冊正本。訂料前請以原廠資料為準。</footer>
 
   <script src="service.js?v=170ae150d1"></script>
-  <script src="site.js?v=45924f15fd"></script>
+  <script src="site.js?v=c27658ef9d"></script>
 </body>
 </html>

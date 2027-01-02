@@ -22,8 +22,9 @@
     <link rel="apple-touch-icon" href="apple-touch-icon.png" />
     <link rel="manifest" href="manifest.webmanifest" />
     <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
-    <link rel="stylesheet" href="styles.css?v=545d73cf7f" />
+    <link rel="stylesheet" href="styles.css?v=f737e4a97d" />
     <link rel="stylesheet" href="bolts.css?v=0b3e8c70d6" />
+    <link rel="prefetch" id="idx" href="search-index.json?v=e8752cf030" />
     <script>
       /* 進場動畫開始前先藏住標題區，免得閃一下。動畫程式沒載到的話，2.5 秒後照常顯示 */
       if (!matchMedia("(prefers-reduced-motion: reduce)").matches) {
@@ -160,6 +161,7 @@
       <!-- 清單區維持型錄的淺色，其餘跟著全站的深色 -->
       <div class="light">
       <div class="sheet">
+        <p class="also" id="also" data-page="bolts" aria-live="polite" hidden></p>
         <div id="list"></div>
         <div class="none" id="none" hidden>
           <p>找不到符合的螺絲，換個字或換個尺寸試試。</p>
@@ -245,6 +247,6 @@
       crossorigin="anonymous"
     ></script>
     <script src="bolts.js?v=6012111cb4"></script>
-    <script src="site.js?v=45924f15fd"></script>
+    <script src="site.js?v=c27658ef9d"></script>
   </body>
 </html>
