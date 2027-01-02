@@ -1,0 +1,968 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Hornet 250 保養整備</title>
+  <meta name="description" content="Honda Hornet 250（MC31 CB250F3）的保養整備數據：鎖緊扭力、定期檢查與更換時機、整備規格的標準值與使用限度，出自原廠維修手冊，附一張可以列印的保養小抄。">
+  <link rel="canonical" href="https://honda-hornet.github.io/service.html">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Hornet 250 零件料號網站">
+  <meta property="og:locale" content="zh_TW">
+  <meta property="og:title" content="Hornet 250 保養整備">
+  <meta property="og:description" content="Honda Hornet 250（MC31 CB250F3）的保養整備數據：鎖緊扭力、定期檢查與更換時機、整備規格的標準值與使用限度，出自原廠維修手冊，附一張可以列印的保養小抄。">
+  <meta property="og:url" content="https://honda-hornet.github.io/service.html">
+  <meta property="og:image" content="https://honda-hornet.github.io/og.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="夕陽下的黃色 Honda Hornet 250">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="favicon.ico" sizes="32x32">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+  <link rel="stylesheet" href="styles.css?v=f737e4a97d">
+  <link rel="stylesheet" href="specs.css?v=b05c4a403b">
+  <link rel="stylesheet" href="service.css?v=ef07c8c548">
+  <link rel="prefetch" id="idx" href="search-index.json?v=e8752cf030">
+</head>
+<body class="doc specs" id="top">
+  <header class="bar">
+    <div class="brand">
+      <h1><b class="wm">HORNET <em>250</em></b> 保養整備</h1>
+      <p>MC31 CB250F3，車架號碼 MC31-130 開頭</p>
+    </div>
+    <a class="plain" href="index.html">料號查詢</a>
+    <a class="plain" href="specs.html">車輛規格</a>
+    <a class="plain" href="bolts.html">螺絲規格</a>
+  </header>
+
+  <main>
+    <div class="intro">
+      <p>這一頁的數字出自 Honda 原廠維修手冊（サービスマニュアル，ホーネット CB250F（T〜3），本田技研工業 平成 15 年 4 月）。鎖緊扭力與整備規格出自追補版（3），適用車架號碼 MC31-1300001 起；定期更換與定期檢查出自追補版（Y），原因寫在「定期更換零件」那一段。數字照手冊抄，沒有換算；中文品名是本站翻譯，原文列在每一列下面。</p>
+      <p>扭力和規格關係到行車安全。動手之前請對照原廠手冊正本，沒有把握就交給技師。</p>
+    </div>
+
+    <!-- 保養小抄：可以列印。每個值都和下面表格的那一格相同（data-src 是列的編號，data-f 是欄位） -->
+    <section class="card" id="card">
+      <h2>Hornet 250 保養小抄</h2>
+      <button class="plain" id="print" type="button">列印小抄</button>
+      <div class="sets">
+        <div class="set">
+          <h3>輪胎</h3>
+          <dl>
+            <dt>前輪胎壓</dt><dd><span data-src="24-9.2" data-f="std"><span class="nb">225 kPa</span> (<span class="nb">2.25 kgf/cm²</span>)</span></dd>
+            <dt>後輪胎壓</dt><dd><span data-src="24-9.18" data-f="std"><span class="nb">250 kPa</span> (<span class="nb">2.50 kgf/cm²</span>)</span></dd>
+          </dl>
+        </div>
+        <div class="set">
+          <h3>機油</h3>
+          <dl>
+            <dt>換機油的量</dt><dd><span data-src="24-5.2" data-f="std"><span class="nb">2.2 L</span></span></dd>
+            <dt>連濾芯一起換</dt><dd><span data-src="24-5.3" data-f="std"><span class="nb">2.4 L</span></span></dd>
+            <dt>洩油螺栓</dt><dd><span class="nb"><span data-src="24-12.11" data-f="nm">29</span> N·m</span> <span class="nb">（<span data-src="24-12.11" data-f="kgf">3.0</span> kgf·m）</span></dd>
+            <dt>機油濾芯中心螺栓</dt><dd><span class="nb"><span data-src="24-12.15" data-f="nm">18</span> N·m</span> <span class="nb">（<span data-src="24-12.15" data-f="kgf">1.8</span> kgf·m）</span></dd>
+          </dl>
+        </div>
+        <div class="set">
+          <h3>更換時機</h3>
+          <dl>
+            <dt>機油</dt><dd><span data-src="23-23.4" data-f="when">第一次在 <span class="nb">1,000 km</span> 或 <span class="nb">1 個月</span>，之後每行駛 <span class="nb">6,000 km</span> 更換</span><small><span data-src="23-23.4" data-f="flag">車主手冊寫的是之後每 <span class="nb">6,000 km</span> 或 <span class="nb">1 年</span>，見車輛規格頁。</span></small></dd>
+            <dt>機油濾芯</dt><dd><span data-src="23-23.5" data-f="when">第一次在 <span class="nb">1,000 km</span>，之後每行駛 <span class="nb">20,000 km</span> 更換</span></dd>
+            <dt>空氣濾芯</dt><dd><span data-src="23-23.3" data-f="when">每行駛 <span class="nb">2 萬 km</span> 更換</span></dd>
+            <dt>煞車油</dt><dd><span data-src="23-23.2" data-f="when">每 <span class="nb">2 年</span>更換</span></dd>
+            <dt>冷卻水</dt><dd><span data-src="23-23.6" data-f="when">每 <span class="nb">4 年</span>更換</span></dd>
+          </dl>
+        </div>
+        <div class="set">
+          <h3>鏈條</h3>
+          <dl>
+            <dt>鬆緊</dt><dd><span data-src="24-9.26" data-f="std"><span class="nb">25–35 mm</span></span></dd>
+            <dt>後輪軸螺帽</dt><dd><span class="nb"><span data-src="24-14.12" data-f="nm">88</span> N·m</span> <span class="nb">（<span data-src="24-14.12" data-f="kgf">9.0</span> kgf·m）</span></dd>
+            <dt>鏈條調整器鎖緊螺帽</dt><dd><span class="nb"><span data-src="24-14.17" data-f="nm">21</span> N·m</span> <span class="nb">（<span data-src="24-14.17" data-f="kgf">2.1</span> kgf·m）</span></dd>
+          </dl>
+        </div>
+        <div class="set">
+          <h3>火星塞</h3>
+          <dl>
+            <dt>型號</dt><dd><span data-src="24-11.1" data-f="std">CR<span class="nb">9EH9</span> (NGK) U<span class="nb">27FER9</span> (DENSO)</span></dd>
+            <dt>間隙</dt><dd><span data-src="24-11.3" data-f="std"><span class="nb">0.8–0.9 mm</span></span></dd>
+            <dt>鎖緊扭力</dt><dd><span class="nb"><span data-src="24-13.9" data-f="nm">12</span> N·m</span> <span class="nb">（<span data-src="24-13.9" data-f="kgf">1.2</span> kgf·m）</span></dd>
+          </dl>
+        </div>
+        <div class="set">
+          <h3>引擎</h3>
+          <dl>
+            <dt>怠速</dt><dd><span data-src="24-5.25" data-f="std"><span class="nb">1,600 ± 100 rpm</span></span></dd>
+            <dt>氣門間隙（進氣）</dt><dd><span data-src="24-6.3" data-f="std"><span class="nb">0.16 ± 0.03 mm</span></span></dd>
+            <dt>氣門間隙（排氣）</dt><dd><span data-src="24-6.4" data-f="std"><span class="nb">0.23 ± 0.03 mm</span></span></dd>
+            <dt>冷卻液更換量</dt><dd><span data-src="24-5.10" data-f="std"><span class="nb">1.2 L</span></span></dd>
+            <dt>冷卻液濃度</dt><dd><span data-src="24-5.12" data-f="std"><span class="nb">30 %</span></span></dd>
+          </dl>
+        </div>
+        <div class="set">
+          <h3>操作</h3>
+          <dl>
+            <dt>油門握把游隙</dt><dd><span data-src="24-5.26" data-f="std"><span class="nb">2–6 mm</span></span></dd>
+            <dt>離合器拉桿游隙</dt><dd><span data-src="24-6.22" data-f="std"><span class="nb">10–20 mm</span></span></dd>
+            <dt>前煞車拉桿游隙</dt><dd><span data-src="24-10.1" data-f="std"><span class="nb">20–30 mm</span></span></dd>
+            <dt>後煞車踏板游隙</dt><dd><span data-src="24-10.12" data-f="std"><span class="nb">10–20 mm</span></span></dd>
+          </dl>
+        </div>
+        <div class="set">
+          <h3>煞車</h3>
+          <dl>
+            <dt>煞車油</dt><dd><span data-src="24-10.2" data-f="std">DOT4</span></dd>
+            <dt>前碟盤厚度</dt><dd><span class="nb">標準 <span data-src="24-10.4" data-f="std"><span class="nb">4.5 mm</span></span></span> <span class="nb">限度 <span data-src="24-10.4" data-f="limit"><span class="nb">3.5 mm</span></span></span></dd>
+            <dt>後碟盤厚度</dt><dd><span class="nb">標準 <span data-src="24-10.15" data-f="std"><span class="nb">5.0 mm</span></span></span> <span class="nb">限度 <span data-src="24-10.15" data-f="limit"><span class="nb">4.0 mm</span></span></span></dd>
+            <dt>前卡鉗螺栓</dt><dd><span class="nb"><span data-src="24-14.23" data-f="nm">30</span> N·m</span> <span class="nb">（<span data-src="24-14.23" data-f="kgf">3.1</span> kgf·m）</span><small><span data-src="24-14.23" data-f="note">防鬆螺栓，拆下後要換新品</span></small></dd>
+            <dt>來令片插銷</dt><dd><span class="nb"><span data-src="24-14.28" data-f="nm">18</span> N·m</span> <span class="nb">（<span data-src="24-14.28" data-f="kgf">1.8</span> kgf·m）</span></dd>
+          </dl>
+        </div>
+        <div class="set">
+          <h3>輪軸</h3>
+          <dl>
+            <dt>前輪軸螺帽</dt><dd><span class="nb"><span data-src="24-14.6" data-f="nm">60</span> N·m</span> <span class="nb">（<span data-src="24-14.6" data-f="kgf">6.1</span> kgf·m）</span></dd>
+            <dt>輪軸夾座螺栓</dt><dd><span class="nb"><span data-src="24-14.7" data-f="nm">22</span> N·m</span> <span class="nb">（<span data-src="24-14.7" data-f="kgf">2.2</span> kgf·m）</span></dd>
+          </dl>
+        </div>
+        <div class="set">
+          <h3>電系</h3>
+          <dl>
+            <dt>電瓶</dt><dd><span data-src="24-10.21" data-f="std"><span class="nb">12V-6AH</span></span></dd>
+            <dt>主保險絲</dt><dd><span data-src="24-11.11" data-f="std"><span class="nb">30 A</span></span></dd>
+            <dt>副保險絲</dt><dd><span data-src="24-11.12" data-f="std"><span class="nb">10A×5</span></span></dd>
+          </dl>
+        </div>
+      </div>
+      <p>出處：Honda 原廠維修手冊追補版（3）；更換時機出自追補版（Y）。</p>
+      <p>數字照手冊抄。動手前請對照原廠手冊，沒有把握就交給技師。</p>
+    </section>
+
+    <div class="rail" id="rail">
+      <div class="rail-in">
+        <label class="find">
+          <span class="sr">搜尋保養整備數據</span>
+          <input id="q" type="search" placeholder="搜尋保養整備，例如 火星塞、輪軸、氣門" autocomplete="off" spellcheck="false" enterkeyhint="search">
+        </label>
+        <p class="meter"><b id="n">338</b> / <span id="total">338</span> 項</p>
+        <nav class="chips" id="chips" aria-label="跳到各段">
+          <a href="#card">保養小抄</a><a href="#replace">定期更換</a><a href="#schedule">定期檢查</a><a href="#torque">鎖緊扭力</a><a href="#spec">整備規格</a><a href="#sources">資料來源</a>
+          <i class="ink" aria-hidden="true"></i>
+        </nav>
+      </div>
+    </div>
+    <p class="sr" id="live" aria-live="polite"></p>
+
+    <div class="sheet">
+      <p class="also" id="also" data-page="service" aria-live="polite" hidden></p>
+      <!-- gen: 標記之間的表格由 tests/build_service.py 產生，不要手改 -->
+      <div class="part" id="replace">
+        <h2>定期更換零件</h2>
+        <p>定期更換、定期檢查這兩張表出自同一本手冊的追補版（Y）（適用 MC31-1200001 起）。追補版（3）沒有重印這兩張表；手冊說明追補版只記載有變更的地方，所以這裡沿用（Y）的內容。</p>
+        <!-- gen:replace -->
+        <section>
+          <p>手冊 23-23 頁</p>
+          <table class="spec t-replace">
+            <caption class="sr">定期更換零件</caption>
+            <thead><tr><th scope="col">項目</th><th scope="col">更換時機</th><th scope="col">備註</th></tr></thead>
+            <tbody>
+              <tr data-id="23-23.1"><th scope="row"><span data-f="zh">油壓煞車相關橡膠零件</span><span class="ja" lang="ja" data-f="ja">油圧ブレーキ関連ゴム部品</span></th><td><span data-f="when">每 <span class="nb">4 年</span>更換</span><span class="ja" lang="ja" data-f="when_ja"><span class="nb">4 年</span>毎交換</span></td><td class="more"><span data-f="note">總泵皮碗與碟煞卡鉗的橡膠零件</span><span class="ja" lang="ja" data-f="note_ja">マスタシリンダカップおよびディスクキャリパのゴム部品</span></td></tr>
+              <tr data-id="23-23.2"><th scope="row"><span data-f="zh">煞車油</span><span class="ja" lang="ja" data-f="ja">ブレーキ液</span></th><td><span data-f="when">每 <span class="nb">2 年</span>更換</span><span class="ja" lang="ja" data-f="when_ja"><span class="nb">2 年</span>毎交換</span></td><td class="more"></td></tr>
+              <tr data-id="23-23.3"><th scope="row"><span data-f="zh">空氣濾芯</span><span class="ja" lang="ja" data-f="ja">エアクリーナエレメント</span></th><td><span data-f="when">每行駛 <span class="nb">2 萬 km</span> 更換</span><span class="ja" lang="ja" data-f="when_ja"><span class="nb">2 万km</span>走行毎交換</span></td><td class="more"><span data-f="note">黏油式（濕式）</span><span class="ja" lang="ja" data-f="note_ja">ビスカス式</span></td></tr>
+              <tr data-id="23-23.4"><th scope="row"><span data-f="zh">機油</span><span class="ja" lang="ja" data-f="ja">エンジンオイル</span></th><td><span data-f="when">第一次在 <span class="nb">1,000 km</span> 或 <span class="nb">1 個月</span>，之後每行駛 <span class="nb">6,000 km</span> 更換</span><span class="ja" lang="ja" data-f="when_ja">初回<span class="nb">1,000km</span>または<span class="nb">1ヶ月</span>、以後<span class="nb">6,000km</span>走行毎交換</span></td><td class="more"><span class="warn" data-f="flag">車主手冊寫的是之後每 <span class="nb">6,000 km</span> 或 <span class="nb">1 年</span>，見車輛規格頁。</span></td></tr>
+              <tr data-id="23-23.5"><th scope="row"><span data-f="zh">機油濾芯</span><span class="ja" lang="ja" data-f="ja">オイルクリーナ</span></th><td><span data-f="when">第一次在 <span class="nb">1,000 km</span>，之後每行駛 <span class="nb">20,000 km</span> 更換</span><span class="ja" lang="ja" data-f="when_ja">初回<span class="nb">1,000km</span>、以後<span class="nb">20,000km</span>走行毎交換</span></td><td class="more"><span data-f="note">卡匣式濾芯</span><span class="ja" lang="ja" data-f="note_ja">カートリッジ式フィルタ</span></td></tr>
+              <tr data-id="23-23.6"><th scope="row"><span data-f="zh">冷卻水</span><span class="ja" lang="ja" data-f="ja">冷却水</span></th><td><span data-f="when">每 <span class="nb">4 年</span>更換</span><span class="ja" lang="ja" data-f="when_ja"><span class="nb">4 年</span>毎交換</span></td><td class="more"></td></tr>
+            </tbody>
+          </table>
+        </section>
+        <!-- /gen:replace -->
+      </div>
+
+      <div class="part" id="schedule">
+        <h2>定期檢查</h2>
+        <p>● 是法定檢查項目，○ 是廠商指定的項目。「日常」「6 個月」「12 個月」是日本的檢查制度，在台灣請當作保養時機的參考。手冊上標示不適用這台車的項目（鼓式煞車、傳動軸等）沒有列出。</p>
+        <!-- gen:schedule -->
+        <section>
+          <h3>轉向<span class="ja" lang="ja">かじ取り装置</span></h3>
+          <p>手冊 23-23 頁</p>
+          <table class="spec t-schedule">
+            <caption class="sr">轉向</caption>
+            <thead><tr><th scope="col">項目</th><th scope="col">日常</th><th scope="col">6 個月</th><th scope="col">12 個月</th><th scope="col">判定基準</th></tr></thead>
+            <tbody>
+              <tr data-id="23-23.7"><th scope="row"><span data-f="zh">把手／操作狀況</span><span class="ja" lang="ja" data-f="ja">ハンドル／操作具合</span></th><td></td><td></td><td class="sign" data-f="m12">●<span class="sr">法定檢查</span></td><td class="more"></td></tr>
+              <tr data-id="23-23.10"><th scope="row"><span data-f="zh">前叉／損傷</span><span class="ja" lang="ja" data-f="ja">フロントフォーク／損傷</span></th><td></td><td></td><td class="sign" data-f="m12">●<span class="sr">法定檢查</span></td><td class="more"></td></tr>
+              <tr data-id="23-23.13"><th scope="row"><span data-f="zh">前叉／轉向軸安裝狀態</span><span class="ja" lang="ja" data-f="ja">フロントフォーク／ステアリングステムの取付状態</span></th><td></td><td></td><td class="sign" data-f="m12">●<span class="sr">法定檢查</span></td><td class="more"></td></tr>
+              <tr data-id="23-23.16"><th scope="row"><span data-f="zh">前叉／轉向軸軸承鬆動</span><span class="ja" lang="ja" data-f="ja">フロントフォーク／ステアリングステム軸受け部のがた</span></th><td></td><td></td><td class="sign" data-f="m12">●<span class="sr">法定檢查</span></td><td class="more"></td></tr>
+            </tbody>
+          </table>
+        </section>
+        <section>
+          <h3>煞車<span class="ja" lang="ja">制動装置</span></h3>
+          <p>手冊 23-23 頁</p>
+          <table class="spec t-schedule">
+            <caption class="sr">煞車</caption>
+            <thead><tr><th scope="col">項目</th><th scope="col">日常</th><th scope="col">6 個月</th><th scope="col">12 個月</th><th scope="col">判定基準</th></tr></thead>
+            <tbody>
+              <tr data-id="23-23.19"><th scope="row"><span data-f="zh">煞車踏板與煞車拉桿／游隙</span><span class="ja" lang="ja" data-f="ja">ブレーキペダル及びブレーキレバー／遊び</span></th><td class="sign" data-f="daily">●<span class="sr">法定檢查</span></td><td class="sign" data-f="m6">●<span class="sr">法定檢查</span></td><td class="sign" data-f="m12">●<span class="sr">法定檢查</span></td><td class="more"></td></tr>
+              <tr data-id="23-23.22"><th scope="row"><span data-f="zh">煞車踏板與煞車拉桿／煞車效果</span><span class="ja" lang="ja" data-f="ja">ブレーキペダル及びブレーキレバー／ブレーキのきき具合</span></th><td class="sign" data-f="daily">●<span class="sr">法定檢查</span></td><td class="sign" data-f="m6">●<span class="sr">法定檢查</span></td><td class="sign" data-f="m12">●<span class="sr">法定檢查</span></td><td class="more"></td></tr>
+              <tr data-id="23-23.28"><th scope="row"><span data-f="zh">軟管與硬管／滲漏、損傷與安裝狀態</span><span class="ja" lang="ja" data-f="ja">ホース及びパイプ／漏れ、損傷及び取付状態</span></th><td></td><td class="sign" data-f="m6">●<span class="sr">法定檢查</span></td><td class="sign" data-f="m12">●<span class="sr">法定檢查</span></td><td class="more"></td></tr>
+              <tr data-id="23-23.31"><th scope="row"><span data-f="zh">煞車油壺／液量</span><span class="ja" lang="ja" data-f="ja">リザーバタンク／液量</span></th><td class="sign" data-f="daily">●<span class="sr">法定檢查</span></td><td></td><td class="sign" data-f="m12">●<span class="sr">法定檢查</span></td><td class="more"><span data-f="std">液面：前輪在下限以上；後輪在上限和下限之間</span><span class="ja" lang="ja" data-f="std_ja">液面レベル 前輪：下限レベル以上にあること 後輪：上限〜下限間にあること</span></td></tr>
+              <tr data-id="23-23.34"><th scope="row"><span data-f="zh">總泵與碟煞卡鉗／功能、磨損與損傷</span><span class="ja" lang="ja" data-f="ja">マスタシリンダ及びディスクキャリパ／機能、摩耗及び損傷</span></th><td></td><td></td><td class="sign" data-f="m12">●<span class="sr">法定檢查</span></td><td class="more"></td></tr>
+              <tr data-id="23-23.46"><th scope="row"><span data-f="zh">煞車碟盤與來令片／碟盤與來令片間隙</span><span class="ja" lang="ja" data-f="ja">ブレーキディスク及びパッド／ディスクとパッドのすき間</span></th><td></td><td></td><td class="sign" data-f="m12">●<span class="sr">法定檢查</span></td><td class="more"></td></tr>
+              <tr data-id="23-23.49"><th scope="row"><span data-f="zh">煞車碟盤與來令片／來令片磨損</span><span class="ja" lang="ja" data-f="ja">ブレーキディスク及びパッド／パッドの摩耗</span></th><td></td><td class="sign" data-f="m6">○<span class="sr">廠商指定</span></td><td class="sign" data-f="m12">●<span class="sr">法定檢查</span></td><td class="more"></td></tr>
+              <tr data-id="23-23.52"><th scope="row"><span data-f="zh">煞車碟盤與來令片／碟盤磨損與損傷</span><span class="ja" lang="ja" data-f="ja">ブレーキディスク及びパッド／ディスクの摩耗及び損傷</span></th><td></td><td></td><td class="sign" data-f="m12">●<span class="sr">法定檢查</span></td><td class="more"><span data-f="std">標準厚度：前輪 <span class="nb">4.5 mm</span>、後輪 <span class="nb">5.0 mm</span>。使用限度：前輪 <span class="nb">3.5 mm</span>、後輪 <span class="nb">4.0 mm</span></span><span class="ja" lang="ja" data-f="std_ja">標準厚さ：前輪：<span class="nb">4.5 mm</span>：後輪：<span class="nb">5.0 mm</span> 使用限度：前輪：<span class="nb">3.5 mm</span>：後輪：<span class="nb">4.0 mm</span></span></td></tr>
+            </tbody>
+          </table>
+        </section>
+        <section>
+          <h3>輪胎與輪圈<span class="ja" lang="ja">走行装置</span></h3>
+          <p>手冊 23-24 頁</p>
+          <table class="spec t-schedule">
+            <caption class="sr">輪胎與輪圈</caption>
+            <thead><tr><th scope="col">項目</th><th scope="col">日常</th><th scope="col">6 個月</th><th scope="col">12 個月</th><th scope="col">判定基準</th></tr></thead>
+            <tbody>
+              <tr data-id="23-24.1"><th scope="row"><span data-f="zh">車輪／胎壓</span><span class="ja" lang="ja" data-f="ja">ホイール／タイヤの空気圧</span></th><td class="sign" data-f="daily">●<span class="sr">法定檢查</span></td><td class="sign" data-f="m6">●<span class="sr">法定檢查</span></td><td class="sign" data-f="m12">●<span class="sr">法定檢查</span></td><td class="more"><span data-f="std">單人（一般）：前輪 <span class="nb">225 kPa</span> (<span class="nb">2.25 kgf/cm²</span>)、後輪 <span class="nb">250 kPa</span> (<span class="nb">2.50 kgf/cm²</span>)。單人（高速）：前輪 <span class="nb">225 kPa</span> (<span class="nb">2.25 kgf/cm²</span>)、後輪 <span class="nb">250 kPa</span> (<span class="nb">2.50 kgf/cm²</span>)。雙人：前輪 <span class="nb">225 kPa</span> (<span class="nb">2.25 kgf/cm²</span>)、後輪 <span class="nb">250 kPa</span> (<span class="nb">2.50 kgf/cm²</span>)</span><span class="ja" lang="ja" data-f="std_ja">1名乗車時(一般)：前輪：<span class="nb">225 kPa</span> (<span class="nb">2.25 kgf/cm²</span>) 後輪：<span class="nb">250 kPa</span> (<span class="nb">2.50 kgf/cm²</span>) 1名乗車時(高速)：前輪：<span class="nb">225 kPa</span> (<span class="nb">2.25 kgf/cm²</span>) 後輪：<span class="nb">250 kPa</span> (<span class="nb">2.50 kgf/cm²</span>) 2名乗車時：前輪：<span class="nb">225 kPa</span> (<span class="nb">2.25 kgf/cm²</span>) 後輪：<span class="nb">250 kPa</span> (<span class="nb">2.50 kgf/cm²</span>)</span></td></tr>
+              <tr data-id="23-24.4"><th scope="row"><span data-f="zh">車輪／輪胎龜裂與損傷</span><span class="ja" lang="ja" data-f="ja">ホイール／タイヤの亀裂及び損傷</span></th><td class="sign" data-f="daily">●<span class="sr">法定檢查</span></td><td></td><td class="sign" data-f="m12">●<span class="sr">法定檢查</span></td><td class="more"></td></tr>
+              <tr data-id="23-24.7"><th scope="row"><span data-f="zh">車輪／胎紋深度與異常磨損</span><span class="ja" lang="ja" data-f="ja">ホイール／タイヤの溝の深さ及び異常な摩耗</span></th><td class="sign" data-f="daily">●<span class="sr">法定檢查</span></td><td></td><td class="sign" data-f="m12">●<span class="sr">法定檢查</span></td><td class="more"><span data-f="std">胎面沒有露出磨耗指示</span><span class="ja" lang="ja" data-f="std_ja">トレッドにウェアインジケータが現れていないこと。</span></td></tr>
+              <tr data-id="23-24.10"><th scope="row"><span data-f="zh">車輪／車輪螺帽與螺栓鬆動</span><span class="ja" lang="ja" data-f="ja">ホイール／ホイールナット及びホイールボルトの緩み</span></th><td></td><td class="sign" data-f="m6">●<span class="sr">法定檢查</span></td><td class="sign" data-f="m12">●<span class="sr">法定檢查</span></td><td class="more"></td></tr>
+              <tr data-id="23-24.13"><th scope="row"><span data-f="zh">車輪／前輪軸承鬆動</span><span class="ja" lang="ja" data-f="ja">ホイール／フロントホイールベアリングのがた</span></th><td></td><td></td><td class="sign" data-f="m12">●<span class="sr">法定檢查</span></td><td class="more"></td></tr>
+              <tr data-id="23-24.16"><th scope="row"><span data-f="zh">車輪／後輪軸承鬆動</span><span class="ja" lang="ja" data-f="ja">ホイール／リヤホイールベアリングのがた</span></th><td></td><td></td><td class="sign" data-f="m12">●<span class="sr">法定檢查</span></td><td class="more"></td></tr>
+            </tbody>
+          </table>
+        </section>
+        <section>
+          <h3>避震<span class="ja" lang="ja">緩衝装置</span></h3>
+          <p>手冊 23-24 頁</p>
+          <table class="spec t-schedule">
+            <caption class="sr">避震</caption>
+            <thead><tr><th scope="col">項目</th><th scope="col">日常</th><th scope="col">6 個月</th><th scope="col">12 個月</th><th scope="col">判定基準</th></tr></thead>
+            <tbody>
+              <tr data-id="23-24.19"><th scope="row"><span data-f="zh">懸吊臂／連接處鬆動與懸吊臂損傷</span><span class="ja" lang="ja" data-f="ja">サスペンションアーム／連結部のがた及びアームの損傷</span></th><td></td><td></td><td class="sign" data-f="m12">●<span class="sr">法定檢查</span></td><td class="more"></td></tr>
+              <tr data-id="23-24.22"><th scope="row"><span data-f="zh">避震器／漏油與損傷</span><span class="ja" lang="ja" data-f="ja">ショックアブソーバ／油漏れ及び損傷</span></th><td></td><td></td><td class="sign" data-f="m12">●<span class="sr">法定檢查</span></td><td class="more"></td></tr>
+            </tbody>
+          </table>
+        </section>
+        <section>
+          <h3>動力傳達<span class="ja" lang="ja">動力伝達装置</span></h3>
+          <p>手冊 23-24 頁</p>
+          <table class="spec t-schedule">
+            <caption class="sr">動力傳達</caption>
+            <thead><tr><th scope="col">項目</th><th scope="col">日常</th><th scope="col">6 個月</th><th scope="col">12 個月</th><th scope="col">判定基準</th></tr></thead>
+            <tbody>
+              <tr data-id="23-24.25"><th scope="row"><span data-f="zh">離合器／離合器拉桿游隙</span><span class="ja" lang="ja" data-f="ja">クラッチ／クラッチレバーの遊び</span></th><td></td><td class="sign" data-f="m6">●<span class="sr">法定檢查</span></td><td class="sign" data-f="m12">●<span class="sr">法定檢查</span></td><td class="more"></td></tr>
+              <tr data-id="23-24.28"><th scope="row"><span data-f="zh">離合器／作用狀況</span><span class="ja" lang="ja" data-f="ja">クラッチ／作用</span></th><td></td><td class="sign" data-f="m6">●<span class="sr">法定檢查</span></td><td class="sign" data-f="m12">●<span class="sr">法定檢查</span></td><td class="more"></td></tr>
+              <tr data-id="23-24.43"><th scope="row"><span data-f="zh">鏈條與齒盤／鏈條鬆緊度</span><span class="ja" lang="ja" data-f="ja">チェーン及びスプロケット／チェーンの緩み</span></th><td></td><td class="sign" data-f="m6">●<span class="sr">法定檢查</span></td><td class="sign" data-f="m12">●<span class="sr">法定檢查</span></td><td class="more"><span data-f="std">在前後齒盤中間量：<span class="nb">25–35 mm</span>（立側柱時）</span><span class="ja" lang="ja" data-f="std_ja">スプロケット中央で 25−<span class="nb">35 mm</span>(サイドスタンド使用時)</span></td></tr>
+              <tr data-id="23-24.46"><th scope="row"><span data-f="zh">鏈條與齒盤／齒盤安裝狀態與磨損</span><span class="ja" lang="ja" data-f="ja">チェーン及びスプロケット／スプロケットの取付状態及び摩耗</span></th><td></td><td></td><td class="sign" data-f="m12">●<span class="sr">法定檢查</span></td><td class="more"></td></tr>
+            </tbody>
+          </table>
+        </section>
+        <section>
+          <h3>電氣<span class="ja" lang="ja">電気装置</span></h3>
+          <p>手冊 23-24 頁</p>
+          <table class="spec t-schedule">
+            <caption class="sr">電氣</caption>
+            <thead><tr><th scope="col">項目</th><th scope="col">日常</th><th scope="col">6 個月</th><th scope="col">12 個月</th><th scope="col">判定基準</th></tr></thead>
+            <tbody>
+              <tr data-id="23-24.49"><th scope="row"><span data-f="zh">點火系統／火星塞狀態</span><span class="ja" lang="ja" data-f="ja">点火装置／点火プラグの状態</span></th><td></td><td class="sign" data-f="m6">●<span class="sr">法定檢查</span></td><td class="sign" data-f="m12">●<span class="sr">法定檢查</span></td><td class="more"><span data-f="std"><span class="nb">0.8–0.9 mm</span>。原書這一格寫「プラグキャップ」（火星塞帽），對照整備規格的「火星塞間隙 <span class="nb">0.8–0.9 mm</span>」，指的應該是間隙。</span><span class="ja" lang="ja" data-f="std_ja">プラグキャップ：0.8−<span class="nb">0.9 mm</span></span></td></tr>
+              <tr data-id="23-24.61"><th scope="row"><span data-f="zh">電瓶／電瓶端子連接狀態</span><span class="ja" lang="ja" data-f="ja">バッテリ／ターミナル部の接続状態</span></th><td></td><td></td><td class="sign" data-f="m12">●<span class="sr">法定檢查</span></td><td class="more"></td></tr>
+              <tr data-id="23-24.64"><th scope="row"><span data-f="zh">電氣配線／接頭鬆動與損傷</span><span class="ja" lang="ja" data-f="ja">電気配線／接続部の緩み及び損傷</span></th><td></td><td></td><td class="sign" data-f="m12">●<span class="sr">法定檢查</span></td><td class="more"></td></tr>
+            </tbody>
+          </table>
+        </section>
+        <section>
+          <h3>引擎<span class="ja" lang="ja">原動機</span></h3>
+          <p>手冊 23-25 頁</p>
+          <table class="spec t-schedule">
+            <caption class="sr">引擎</caption>
+            <thead><tr><th scope="col">項目</th><th scope="col">日常</th><th scope="col">6 個月</th><th scope="col">12 個月</th><th scope="col">判定基準</th></tr></thead>
+            <tbody>
+              <tr data-id="23-25.1"><th scope="row"><span data-f="zh">本體／啟動狀況與異音</span><span class="ja" lang="ja" data-f="ja">本体／かかり具合及び異音</span></th><td class="sign" data-f="daily">●<span class="sr">法定檢查</span></td><td></td><td class="sign" data-f="m12">●<span class="sr">法定檢查</span></td><td class="more"></td></tr>
+              <tr data-id="23-25.7"><th scope="row"><span data-f="zh">本體／低速與加速狀況</span><span class="ja" lang="ja" data-f="ja">本体／低速及び加速の状態</span></th><td class="sign" data-f="daily">●<span class="sr">法定檢查</span></td><td></td><td class="sign" data-f="m12">●<span class="sr">法定檢查</span></td><td class="more"></td></tr>
+              <tr data-id="23-25.10"><th scope="row"><span data-f="zh">本體／怠速轉速</span><span class="ja" lang="ja" data-f="ja">本体／アイドリング回転数</span></th><td></td><td class="sign" data-f="m6">○<span class="sr">廠商指定</span></td><td class="sign" data-f="m12">○<span class="sr">廠商指定</span></td><td class="more"><span data-f="std"><span class="nb">1,600 ± 100 rpm</span></span><span class="ja" lang="ja" data-f="std_ja"><span class="nb">1,600 ± 100 rpm</span></span></td></tr>
+              <tr data-id="23-25.13"><th scope="row"><span data-f="zh">本體／排氣狀況</span><span class="ja" lang="ja" data-f="ja">本体／排気の状態</span></th><td></td><td class="sign" data-f="m6">●<span class="sr">法定檢查</span></td><td class="sign" data-f="m12">●<span class="sr">法定檢查</span></td><td class="more"></td></tr>
+              <tr data-id="23-25.19"><th scope="row"><span data-f="zh">潤滑系統／漏油</span><span class="ja" lang="ja" data-f="ja">潤滑装置／油漏れ</span></th><td></td><td class="sign" data-f="m6">●<span class="sr">法定檢查</span></td><td class="sign" data-f="m12">●<span class="sr">法定檢查</span></td><td class="more"></td></tr>
+              <tr data-id="23-25.22"><th scope="row"><span data-f="zh">潤滑系統／機油髒污與油量</span><span class="ja" lang="ja" data-f="ja">潤滑装置／油の汚れ及び量</span></th><td class="sign" data-f="daily">●<span class="sr">法定檢查</span></td><td class="sign" data-f="m6">●<span class="sr">法定檢查</span></td><td class="sign" data-f="m12">●<span class="sr">法定檢查</span></td><td class="more"><span data-f="std">檢視窗式：油面在下限和上限之間</span><span class="ja" lang="ja" data-f="std_ja">点検窓式：下限〜上限間に油量があること</span></td></tr>
+              <tr data-id="23-25.25"><th scope="row"><span data-f="zh">燃油系統／漏汽油</span><span class="ja" lang="ja" data-f="ja">燃料装置／燃料漏れ</span></th><td></td><td></td><td class="sign" data-f="m12">●<span class="sr">法定檢查</span></td><td class="more"></td></tr>
+              <tr data-id="23-25.28"><th scope="row"><span data-f="zh">燃油系統／化油器連桿機構狀態</span><span class="ja" lang="ja" data-f="ja">燃料装置／キャブレータリンク機構の状態</span></th><td></td><td></td><td class="sign" data-f="m12">●<span class="sr">法定檢查</span></td><td class="more"></td></tr>
+              <tr data-id="23-25.34"><th scope="row"><span data-f="zh">燃油系統／節氣門與阻風門狀態</span><span class="ja" lang="ja" data-f="ja">燃料装置／スロットルバルブ及びチョークバルブの状態</span></th><td></td><td></td><td class="sign" data-f="m12">●<span class="sr">法定檢查</span></td><td class="more"></td></tr>
+              <tr data-id="23-25.37"><th scope="row"><span data-f="zh">冷卻系統／水量</span><span class="ja" lang="ja" data-f="ja">冷却装置／水量</span></th><td class="sign" data-f="daily">●<span class="sr">法定檢查</span></td><td class="sign" data-f="m6">●<span class="sr">法定檢查</span></td><td class="sign" data-f="m12">●<span class="sr">法定檢查</span></td><td class="more"><span data-f="std">副水箱：液面在上限和下限之間</span><span class="ja" lang="ja" data-f="std_ja">リザーブタンク：上限〜下限間にあること</span></td></tr>
+              <tr data-id="23-25.40"><th scope="row"><span data-f="zh">冷卻系統／漏水</span><span class="ja" lang="ja" data-f="ja">冷却装置／水漏れ</span></th><td></td><td></td><td class="sign" data-f="m12">●<span class="sr">法定檢查</span></td><td class="more"></td></tr>
+            </tbody>
+          </table>
+        </section>
+        <section>
+          <h3>廢氣與油氣的防制裝置<span class="ja" lang="ja">ばい煙、悪臭のある、有害なガス等の発散防止装置</span></h3>
+          <p>手冊 23-25 頁</p>
+          <table class="spec t-schedule">
+            <caption class="sr">廢氣與油氣的防制裝置</caption>
+            <thead><tr><th scope="col">項目</th><th scope="col">日常</th><th scope="col">6 個月</th><th scope="col">12 個月</th><th scope="col">判定基準</th></tr></thead>
+            <tbody>
+              <tr data-id="23-25.43"><th scope="row"><span data-f="zh">曲軸箱吹漏氣回收裝置／管路損傷</span><span class="ja" lang="ja" data-f="ja">ブローバイガス還元装置／配管の損傷</span></th><td></td><td></td><td class="sign" data-f="m12">○<span class="sr">廠商指定</span></td><td class="more"></td></tr>
+              <tr data-id="23-25.46"><th scope="row"><span data-f="zh">曲軸箱吹漏氣回收裝置／通氣排放管清潔</span><span class="ja" lang="ja" data-f="ja">ブローバイガス還元装置／ブリーザドレンの清掃</span></th><td></td><td class="sign" data-f="m6">○<span class="sr">廠商指定</span></td><td class="sign" data-f="m12">○<span class="sr">廠商指定</span></td><td class="more"></td></tr>
+              <tr data-id="23-25.49"><th scope="row"><span data-f="zh">一氧化碳排放抑制裝置／二次空氣供給裝置功能</span><span class="ja" lang="ja" data-f="ja">一酸化炭素発散防止装置／二次空気供給装置の機能</span></th><td></td><td></td><td class="sign" data-f="m12">○<span class="sr">廠商指定</span></td><td class="more"></td></tr>
+              <tr data-id="23-25.52"><th scope="row"><span data-f="zh">一氧化碳排放抑制裝置／管路損傷與安裝狀態</span><span class="ja" lang="ja" data-f="ja">一酸化炭素発散防止装置／配管の損傷と取り付け状態</span></th><td></td><td></td><td class="sign" data-f="m12">○<span class="sr">廠商指定</span></td><td class="more"></td></tr>
+            </tbody>
+          </table>
+        </section>
+        <section>
+          <h3>其他</h3>
+          <p>手冊 23-25 頁</p>
+          <table class="spec t-schedule">
+            <caption class="sr">其他</caption>
+            <thead><tr><th scope="col">項目</th><th scope="col">日常</th><th scope="col">6 個月</th><th scope="col">12 個月</th><th scope="col">判定基準</th></tr></thead>
+            <tbody>
+              <tr data-id="23-25.55"><th scope="row"><span data-f="zh">燈光與方向燈／作用狀況</span><span class="ja" lang="ja" data-f="ja">灯火装置及び方向指示器／作用</span></th><td class="sign" data-f="daily">●<span class="sr">法定檢查</span></td><td class="sign" data-f="m6">●<span class="sr">法定檢查</span></td><td class="sign" data-f="m12">●<span class="sr">法定檢查</span></td><td class="more"></td></tr>
+              <tr data-id="23-25.58"><th scope="row"><span data-f="zh">喇叭與鎖具／作用狀況</span><span class="ja" lang="ja" data-f="ja">警告器および施錠装置／作用</span></th><td></td><td></td><td class="sign" data-f="m12">●<span class="sr">法定檢查</span></td><td class="more"></td></tr>
+              <tr data-id="23-25.61"><th scope="row"><span data-f="zh">儀表／作用狀況</span><span class="ja" lang="ja" data-f="ja">計器／作用</span></th><td></td><td></td><td class="sign" data-f="m12">●<span class="sr">法定檢查</span></td><td class="more"></td></tr>
+              <tr data-id="23-25.64"><th scope="row"><span data-f="zh">排氣管與消音器／安裝鬆動與損傷</span><span class="ja" lang="ja" data-f="ja">エグゾーストパイプ及びマフラ／取付の緩み及び損傷</span></th><td></td><td></td><td class="sign" data-f="m12">●<span class="sr">法定檢查</span></td><td class="more"></td></tr>
+              <tr data-id="23-25.67"><th scope="row"><span data-f="zh">排氣管與消音器／消音器功能</span><span class="ja" lang="ja" data-f="ja">エグゾーストパイプ及びマフラ／マフラの機能</span></th><td></td><td></td><td class="sign" data-f="m12">●<span class="sr">法定檢查</span></td><td class="more"></td></tr>
+              <tr data-id="23-25.70"><th scope="row"><span data-f="zh">車架／鬆動與損傷</span><span class="ja" lang="ja" data-f="ja">フレーム／緩み及び損傷</span></th><td></td><td></td><td class="sign" data-f="m12">●<span class="sr">法定檢查</span></td><td class="more"></td></tr>
+              <tr data-id="23-25.73"><th scope="row"><span data-f="zh">其他／車體各部潤滑狀態</span><span class="ja" lang="ja" data-f="ja">その他／シャシ各部の給油脂状態</span></th><td></td><td></td><td class="sign" data-f="m12">●<span class="sr">法定檢查</span></td><td class="more"></td></tr>
+              <tr data-id="23-25.76"><th scope="row"><span data-f="zh">行駛中發現異常的部位／確認該部位沒有異常</span><span class="ja" lang="ja" data-f="ja">運行において異常が認められた箇所／当該箇所に異常がないことを確認</span></th><td class="sign" data-f="daily">●<span class="sr">法定檢查</span></td><td></td><td></td><td class="more"></td></tr>
+            </tbody>
+          </table>
+        </section>
+        <!-- /gen:schedule -->
+      </div>
+
+      <div class="part" id="torque">
+        <h2>鎖緊扭力</h2>
+        <p>兩個單位都照手冊印的抄，沒有換算。手冊的 N·m 只印到整數，小扭力請一併看 kgf·m。</p>
+        <!-- gen:torque -->
+        <section>
+          <h3>標準鎖緊扭力<span class="ja" lang="ja">標準締め付けトルク</span></h3>
+          <p>手冊 24-12 頁</p>
+          <table class="spec t-std">
+            <caption class="sr">標準鎖緊扭力</caption>
+            <thead><tr><th scope="col">項目</th><th scope="col">N·m</th><th scope="col">kgf·m</th></tr></thead>
+            <tbody>
+              <tr data-id="24-12.1"><th scope="row"><span data-f="zh"><span class="nb">5 mm</span> 螺栓、螺帽</span><span class="ja" lang="ja" data-f="ja"><span class="nb">5 mm</span> ボルト、ナット</span></th><td class="n" data-f="nm">5</td><td class="n" data-f="kgf">0.5</td></tr>
+              <tr data-id="24-12.2"><th scope="row"><span data-f="zh"><span class="nb">6 mm</span> 螺栓、螺帽</span><span class="ja" lang="ja" data-f="ja"><span class="nb">6 mm</span> ボルト、ナット</span></th><td class="n" data-f="nm">10</td><td class="n" data-f="kgf">1.0</td></tr>
+              <tr data-id="24-12.3"><th scope="row"><span data-f="zh"><span class="nb">8 mm</span> 螺栓、螺帽</span><span class="ja" lang="ja" data-f="ja"><span class="nb">8 mm</span> ボルト、ナット</span></th><td class="n" data-f="nm">22</td><td class="n" data-f="kgf">2.2</td></tr>
+              <tr data-id="24-12.4"><th scope="row"><span data-f="zh"><span class="nb">10 mm</span> 螺栓、螺帽</span><span class="ja" lang="ja" data-f="ja"><span class="nb">10 mm</span> ボルト、ナット</span></th><td class="n" data-f="nm">34</td><td class="n" data-f="kgf">3.5</td></tr>
+              <tr data-id="24-12.5"><th scope="row"><span data-f="zh"><span class="nb">12 mm</span> 螺栓、螺帽</span><span class="ja" lang="ja" data-f="ja"><span class="nb">12 mm</span> ボルト、ナット</span></th><td class="n" data-f="nm">54</td><td class="n" data-f="kgf">5.5</td></tr>
+              <tr data-id="24-12.6"><th scope="row"><span data-f="zh"><span class="nb">5 mm</span> 螺絲</span><span class="ja" lang="ja" data-f="ja"><span class="nb">5 mm</span> スクリュ</span></th><td class="n" data-f="nm">4</td><td class="n" data-f="kgf">0.4</td></tr>
+              <tr data-id="24-12.7"><th scope="row"><span data-f="zh"><span class="nb">6 mm</span> 螺絲、SH 螺栓</span><span class="ja" lang="ja" data-f="ja"><span class="nb">6 mm</span> スクリュ、SHボルト</span></th><td class="n" data-f="nm">9</td><td class="n" data-f="kgf">0.9</td></tr>
+              <tr data-id="24-12.8"><th scope="row"><span data-f="zh"><span class="nb">6 mm</span> 凸緣螺栓、螺帽</span><span class="ja" lang="ja" data-f="ja"><span class="nb">6 mm</span> フランジボルト、ナット</span></th><td class="n" data-f="nm">12</td><td class="n" data-f="kgf">1.2</td></tr>
+              <tr data-id="24-12.9"><th scope="row"><span data-f="zh"><span class="nb">8 mm</span> 凸緣螺栓、螺帽</span><span class="ja" lang="ja" data-f="ja"><span class="nb">8 mm</span> フランジボルト、ナット</span></th><td class="n" data-f="nm">26</td><td class="n" data-f="kgf">2.7</td></tr>
+              <tr data-id="24-12.10"><th scope="row"><span data-f="zh"><span class="nb">10 mm</span> 凸緣螺栓、螺帽</span><span class="ja" lang="ja" data-f="ja"><span class="nb">10 mm</span> フランジボルト、ナット</span></th><td class="n" data-f="nm">39</td><td class="n" data-f="kgf">4.0</td></tr>
+            </tbody>
+          </table>
+        </section>
+        <section>
+          <h3>引擎／潤滑系統<span class="ja" lang="ja">潤滑装置</span></h3>
+          <p>手冊 24-12 頁</p>
+          <table class="spec t-torque">
+            <caption class="sr">引擎／潤滑系統</caption>
+            <thead><tr><th scope="col">項目</th><th scope="col">數量</th><th scope="col">螺紋徑 (mm)</th><th scope="col">N·m</th><th scope="col">kgf·m</th><th scope="col">備註</th></tr></thead>
+            <tbody>
+              <tr data-id="24-12.11"><th scope="row"><span data-f="zh">機油洩放螺栓</span><span class="ja" lang="ja" data-f="ja">ドレンボルト</span></th><td class="n" data-f="qty">1</td><td class="n" data-f="d">14</td><td class="n" data-f="nm">29</td><td class="n" data-f="kgf">3.0</td><td class="more"></td></tr>
+              <tr data-id="24-12.12"><th scope="row"><span data-f="zh">機油泵從動鏈輪螺栓</span><span class="ja" lang="ja" data-f="ja">オイルポンプドリブンスプロケットボルト</span></th><td class="n" data-f="qty">1</td><td class="n" data-f="d">6</td><td class="n" data-f="nm">15</td><td class="n" data-f="kgf">1.5</td><td class="more"><span data-f="note">螺牙塗螺絲膠</span></td></tr>
+              <tr data-id="24-12.13"><th scope="row"><span data-f="zh">機油壓力開關</span><span class="ja" lang="ja" data-f="ja">オイルプレッシャスイッチ</span></th><td class="n" data-f="qty">1</td><td class="n" data-f="d">PT1/8</td><td class="n" data-f="nm">12</td><td class="n" data-f="kgf">1.2</td><td class="more"><span data-f="note">螺牙塗密封膠</span></td></tr>
+              <tr data-id="24-12.14"><th scope="row"><span data-f="zh">機油濾網鎖緊螺帽</span><span class="ja" lang="ja" data-f="ja">オイルストレーナ締め付けナット</span></th><td class="n" data-f="qty">1</td><td class="n" data-f="d">6</td><td class="n" data-f="nm">12</td><td class="n" data-f="kgf">1.2</td><td class="more"></td></tr>
+              <tr data-id="24-12.15"><th scope="row"><span data-f="zh">機油濾芯中心螺栓</span><span class="ja" lang="ja" data-f="ja">オイルフィルタセンタボルト</span></th><td class="n" data-f="qty">1</td><td class="n" data-f="d">20</td><td class="n" data-f="nm">18</td><td class="n" data-f="kgf">1.8</td><td class="more"></td></tr>
+            </tbody>
+          </table>
+        </section>
+        <section>
+          <h3>引擎／冷卻系統<span class="ja" lang="ja">冷却装置</span></h3>
+          <p>手冊 24-12 頁</p>
+          <table class="spec t-torque">
+            <caption class="sr">引擎／冷卻系統</caption>
+            <thead><tr><th scope="col">項目</th><th scope="col">數量</th><th scope="col">螺紋徑 (mm)</th><th scope="col">N·m</th><th scope="col">kgf·m</th><th scope="col">備註</th></tr></thead>
+            <tbody>
+              <tr data-id="24-12.16"><th scope="row"><span data-f="zh">水管 A</span><span class="ja" lang="ja" data-f="ja">ウォータパイプA</span></th><td class="n" data-f="qty">1</td><td class="n" data-f="d">6</td><td class="n" data-f="nm">12</td><td class="n" data-f="kgf">1.2</td><td class="more"></td></tr>
+            </tbody>
+          </table>
+        </section>
+        <section>
+          <h3>引擎／燃油系統<span class="ja" lang="ja">燃料装置</span></h3>
+          <p>手冊 24-12 頁</p>
+          <table class="spec t-torque">
+            <caption class="sr">引擎／燃油系統</caption>
+            <thead><tr><th scope="col">項目</th><th scope="col">數量</th><th scope="col">螺紋徑 (mm)</th><th scope="col">N·m</th><th scope="col">kgf·m</th><th scope="col">備註</th></tr></thead>
+            <tbody>
+              <tr data-id="24-12.17"><th scope="row"><span data-f="zh">負壓孔塞</span><span class="ja" lang="ja" data-f="ja">バキュームプラグ</span></th><td class="n" data-f="qty">2</td><td class="n" data-f="d">5</td><td class="n" data-f="nm">3</td><td class="n" data-f="kgf">0.3</td><td class="more"></td></tr>
+              <tr data-id="24-12.18"><th scope="row"><span data-f="zh">化油器歧管束環</span><span class="ja" lang="ja" data-f="ja">キャブレータインシュレータバンド</span></th><td class="n" data-f="qty">8</td><td class="n" data-f="d">5</td><td class="n" data-f="nm">—</td><td class="n" data-f="kgf">—</td><td class="more"><span data-f="note">手冊沒有給扭力，只寫「參照下圖，要確實鎖緊」。圖上標的尺寸：進氣歧管側 <span class="nb">0–1 mm</span>、空氣濾清器側 <span class="nb">3–5 mm</span>。</span></td></tr>
+            </tbody>
+          </table>
+        </section>
+        <section>
+          <h3>引擎／引擎拆裝<span class="ja" lang="ja">エンジン脱着</span></h3>
+          <p>手冊 24-12 頁</p>
+          <table class="spec t-torque">
+            <caption class="sr">引擎／引擎拆裝</caption>
+            <thead><tr><th scope="col">項目</th><th scope="col">數量</th><th scope="col">螺紋徑 (mm)</th><th scope="col">N·m</th><th scope="col">kgf·m</th><th scope="col">備註</th></tr></thead>
+            <tbody>
+              <tr data-id="24-12.19"><th scope="row"><span data-f="zh">前齒盤螺栓</span><span class="ja" lang="ja" data-f="ja">ドライブスプロケットボルト</span></th><td class="n" data-f="qty">2</td><td class="n" data-f="d">10</td><td class="n" data-f="nm">54</td><td class="n" data-f="kgf">5.5</td><td class="more"></td></tr>
+            </tbody>
+          </table>
+        </section>
+        <section>
+          <h3>引擎／離合器、發電機<span class="ja" lang="ja">クラッチ、ACジェネレータ</span></h3>
+          <p>手冊 24-12 頁</p>
+          <table class="spec t-torque">
+            <caption class="sr">引擎／離合器、發電機</caption>
+            <thead><tr><th scope="col">項目</th><th scope="col">數量</th><th scope="col">螺紋徑 (mm)</th><th scope="col">N·m</th><th scope="col">kgf·m</th><th scope="col">備註</th></tr></thead>
+            <tbody>
+              <tr data-id="24-12.20"><th scope="row"><span data-f="zh">正時檢查孔蓋</span><span class="ja" lang="ja" data-f="ja">タイミングホールキャップ</span></th><td class="n" data-f="qty">1</td><td class="n" data-f="d">14</td><td class="n" data-f="nm">10</td><td class="n" data-f="kgf">1.0</td><td class="more"></td></tr>
+              <tr data-id="24-12.21"><th scope="row"><span data-f="zh">曲軸孔蓋</span><span class="ja" lang="ja" data-f="ja">クランクシャフトホールキャップ</span></th><td class="n" data-f="qty">1</td><td class="n" data-f="d">30</td><td class="n" data-f="nm">10</td><td class="n" data-f="kgf">1.0</td><td class="more"><span data-f="note">塗黃油</span></td></tr>
+              <tr data-id="24-12.22"><th scope="row"><span data-f="zh">離合器中心鎖緊螺帽</span><span class="ja" lang="ja" data-f="ja">クラッチセンタロックナット</span></th><td class="n" data-f="qty">1</td><td class="n" data-f="d">20</td><td class="n" data-f="nm">108</td><td class="n" data-f="kgf">11.0</td><td class="more"><span data-f="note">螺牙與座面塗機油</span></td></tr>
+              <tr data-id="24-12.23"><th scope="row"><span data-f="zh">發電機線束夾</span><span class="ja" lang="ja" data-f="ja">ACジェネレータワイヤクランプ</span></th><td class="n" data-f="qty">1</td><td class="n" data-f="d">6</td><td class="n" data-f="nm">12</td><td class="n" data-f="kgf">1.2</td><td class="more"></td></tr>
+              <tr data-id="24-12.24"><th scope="row"><span data-f="zh">飛輪螺栓</span><span class="ja" lang="ja" data-f="ja">フライホイールボルト</span></th><td class="n" data-f="qty">1</td><td class="n" data-f="d">10</td><td class="n" data-f="nm">83</td><td class="n" data-f="kgf">8.5</td><td class="more"><span data-f="note">螺牙與座面塗機油</span></td></tr>
+              <tr data-id="24-12.25"><th scope="row"><span data-f="zh">發電機定子螺栓</span><span class="ja" lang="ja" data-f="ja">ステータボルト</span></th><td class="n" data-f="qty">3</td><td class="n" data-f="d">6</td><td class="n" data-f="nm">12</td><td class="n" data-f="kgf">1.2</td><td class="more"></td></tr>
+            </tbody>
+          </table>
+        </section>
+        <section>
+          <h3>引擎／換檔機構<span class="ja" lang="ja">ギヤシフトリンケージ</span></h3>
+          <p>手冊 24-12 頁</p>
+          <table class="spec t-torque">
+            <caption class="sr">引擎／換檔機構</caption>
+            <thead><tr><th scope="col">項目</th><th scope="col">數量</th><th scope="col">螺紋徑 (mm)</th><th scope="col">N·m</th><th scope="col">kgf·m</th><th scope="col">備註</th></tr></thead>
+            <tbody>
+              <tr data-id="24-12.26"><th scope="row"><span data-f="zh">換檔銷</span><span class="ja" lang="ja" data-f="ja">シフタピン</span></th><td class="n" data-f="qty">1</td><td class="n" data-f="d">8</td><td class="n" data-f="nm">23</td><td class="n" data-f="kgf">2.3</td><td class="more"><span data-f="note">螺牙塗螺絲膠</span></td></tr>
+              <tr data-id="24-12.27"><th scope="row"><span data-f="zh">換檔回位彈簧銷</span><span class="ja" lang="ja" data-f="ja">シフトリターンスプリングピン</span></th><td class="n" data-f="qty">1</td><td class="n" data-f="d">8</td><td class="n" data-f="nm">23</td><td class="n" data-f="kgf">2.3</td><td class="more"></td></tr>
+              <tr data-id="24-12.28"><th scope="row"><span data-f="zh">空檔開關</span><span class="ja" lang="ja" data-f="ja">ニュートラルスイッチ</span></th><td class="n" data-f="qty">1</td><td class="n" data-f="d">10</td><td class="n" data-f="nm">12</td><td class="n" data-f="kgf">1.2</td><td class="more"></td></tr>
+            </tbody>
+          </table>
+        </section>
+        <section>
+          <h3>引擎／汽缸頭、氣門<span class="ja" lang="ja">シリンダヘッド、バルブ</span></h3>
+          <p>手冊 24-13 頁</p>
+          <table class="spec t-torque">
+            <caption class="sr">引擎／汽缸頭、氣門</caption>
+            <thead><tr><th scope="col">項目</th><th scope="col">數量</th><th scope="col">螺紋徑 (mm)</th><th scope="col">N·m</th><th scope="col">kgf·m</th><th scope="col">備註</th></tr></thead>
+            <tbody>
+              <tr data-id="24-13.1"><th scope="row"><span data-f="zh">汽缸頭密封螺栓</span><span class="ja" lang="ja" data-f="ja">シリンダヘッドシーリングボルト</span></th><td class="n" data-f="qty">2</td><td class="n" data-f="d">12</td><td class="n" data-f="nm">33</td><td class="n" data-f="kgf">3.4</td><td class="more"><span data-f="note">螺牙塗螺絲膠</span></td></tr>
+              <tr data-id="24-13.2"><th scope="row"><span data-f="zh">汽缸頭固定螺栓</span><span class="ja" lang="ja" data-f="ja">シリンダヘッド取り付けボルト</span></th><td class="n" data-f="qty">11</td><td class="n" data-f="d">7</td><td class="n" data-f="nm">26</td><td class="n" data-f="kgf">2.7</td><td class="more"><span data-f="note">螺牙與座面塗機油</span></td></tr>
+              <tr data-id="24-13.3"><th scope="row"><span data-f="zh">汽缸頭固定螺栓</span><span class="ja" lang="ja" data-f="ja">シリンダヘッド取り付けボルト</span></th><td class="n" data-f="qty">1</td><td class="n" data-f="d">8</td><td class="n" data-f="nm">26</td><td class="n" data-f="kgf">2.7</td><td class="more"><span data-f="note">螺牙與座面塗機油</span></td></tr>
+              <tr data-id="24-13.4"><th scope="row"><span data-f="zh">凸輪軸座螺栓</span><span class="ja" lang="ja" data-f="ja">カムシャフトホルダボルト</span></th><td class="n" data-f="qty">16</td><td class="n" data-f="d">6</td><td class="n" data-f="nm">14</td><td class="n" data-f="kgf">1.4</td><td class="more"><span data-f="note">螺牙與座面塗機油</span></td></tr>
+              <tr data-id="24-13.5"><th scope="row"><span data-f="zh">汽缸頭蓋</span><span class="ja" lang="ja" data-f="ja">シリンダヘッドカバー</span></th><td class="n" data-f="qty">6</td><td class="n" data-f="d">6</td><td class="n" data-f="nm">10</td><td class="n" data-f="kgf">1.0</td><td class="more"></td></tr>
+              <tr data-id="24-13.6"><th scope="row"><span data-f="zh">負壓接頭</span><span class="ja" lang="ja" data-f="ja">ブーストジョイント</span></th><td class="n" data-f="qty">2</td><td class="n" data-f="d">5</td><td class="n" data-f="nm">3</td><td class="n" data-f="kgf">0.3</td><td class="more"></td></tr>
+              <tr data-id="24-13.7"><th scope="row"><span data-f="zh">通氣板</span><span class="ja" lang="ja" data-f="ja">ブリーザプレート</span></th><td class="n" data-f="qty">2</td><td class="n" data-f="d">6</td><td class="n" data-f="nm">12</td><td class="n" data-f="kgf">1.2</td><td class="more"><span data-f="note">螺牙塗螺絲膠</span></td></tr>
+              <tr data-id="24-13.8"><th scope="row"><span data-f="zh">凸輪齒輪組固定螺栓</span><span class="ja" lang="ja" data-f="ja">カムギヤトレイン取り付けボルト</span></th><td class="n" data-f="qty">2</td><td class="n" data-f="d">8</td><td class="n" data-f="nm">20</td><td class="n" data-f="kgf">2.0</td><td class="more"></td></tr>
+              <tr data-id="24-13.9"><th scope="row"><span data-f="zh">火星塞</span><span class="ja" lang="ja" data-f="ja">スパークプラグ</span></th><td class="n" data-f="qty">4</td><td class="n" data-f="d">10</td><td class="n" data-f="nm">12</td><td class="n" data-f="kgf">1.2</td><td class="more"></td></tr>
+            </tbody>
+          </table>
+        </section>
+        <section>
+          <h3>引擎／曲軸、變速箱<span class="ja" lang="ja">クランクシャフト、トランスミッション</span></h3>
+          <p>手冊 24-13 頁</p>
+          <table class="spec t-torque">
+            <caption class="sr">引擎／曲軸、變速箱</caption>
+            <thead><tr><th scope="col">項目</th><th scope="col">數量</th><th scope="col">螺紋徑 (mm)</th><th scope="col">N·m</th><th scope="col">kgf·m</th><th scope="col">備註</th></tr></thead>
+            <tbody>
+              <tr data-id="24-13.10"><th scope="row"><span data-f="zh">連桿蓋螺帽</span><span class="ja" lang="ja" data-f="ja">コンロッドキャップナット</span></th><td class="n" data-f="qty">8</td><td class="n" data-f="d">6</td><td class="n" data-f="nm">18</td><td class="n" data-f="kgf">1.8</td><td class="more"><span data-f="note">螺牙與座面塗機油</span></td></tr>
+              <tr data-id="24-13.11"><th scope="row"><span data-f="zh">曲軸箱螺栓（<span class="nb">8 mm</span>）</span><span class="ja" lang="ja" data-f="ja">クランクケースボルト(<span class="nb">8 mm</span>)</span></th><td class="n" data-f="qty">10</td><td class="n" data-f="d">8</td><td class="n" data-f="nm">22</td><td class="n" data-f="kgf">2.2</td><td class="more"><span data-f="note">螺牙與座面塗機油</span></td></tr>
+              <tr data-id="24-13.12"><th scope="row"><span data-f="zh">下曲軸箱密封螺栓</span><span class="ja" lang="ja" data-f="ja">ロアクランクケースシーリングボルト</span></th><td class="n" data-f="qty">2</td><td class="n" data-f="d">18</td><td class="n" data-f="nm">30</td><td class="n" data-f="kgf">3.1</td><td class="more"><span data-f="note">螺牙塗螺絲膠</span></td></tr>
+              <tr data-id="24-13.13"><th scope="row"><span data-f="zh">換檔撥叉（中央）固定螺栓</span><span class="ja" lang="ja" data-f="ja">シフトフォーク(センタ)取り付けボルト</span></th><td class="n" data-f="qty">1</td><td class="n" data-f="d">7</td><td class="n" data-f="nm">18</td><td class="n" data-f="kgf">1.8</td><td class="more"></td></tr>
+            </tbody>
+          </table>
+        </section>
+        <section>
+          <h3>引擎／啟動系統<span class="ja" lang="ja">始動装置</span></h3>
+          <p>手冊 24-13 頁</p>
+          <table class="spec t-torque">
+            <caption class="sr">引擎／啟動系統</caption>
+            <thead><tr><th scope="col">項目</th><th scope="col">數量</th><th scope="col">螺紋徑 (mm)</th><th scope="col">N·m</th><th scope="col">kgf·m</th><th scope="col">備註</th></tr></thead>
+            <tbody>
+              <tr data-id="24-13.14"><th scope="row"><span data-f="zh">啟動離合器固定螺栓</span><span class="ja" lang="ja" data-f="ja">スタータクラッチ取り付けボルト</span></th><td class="n" data-f="qty">1</td><td class="n" data-f="d">10</td><td class="n" data-f="nm">83</td><td class="n" data-f="kgf">8.5</td><td class="more"><span data-f="note">螺牙與座面塗機油</span></td></tr>
+            </tbody>
+          </table>
+        </section>
+        <section>
+          <h3>車體／外觀件、排氣管<span class="ja" lang="ja">外装部品、マフラ</span></h3>
+          <p>手冊 24-13 頁</p>
+          <table class="spec t-torque">
+            <caption class="sr">車體／外觀件、排氣管</caption>
+            <thead><tr><th scope="col">項目</th><th scope="col">數量</th><th scope="col">螺紋徑 (mm)</th><th scope="col">N·m</th><th scope="col">kgf·m</th><th scope="col">備註</th></tr></thead>
+            <tbody>
+              <tr data-id="24-13.15"><th scope="row"><span data-f="zh">排氣管接頭螺帽</span><span class="ja" lang="ja" data-f="ja">エキゾーストパイプジョイントナット</span></th><td class="n" data-f="qty">8</td><td class="n" data-f="d">6</td><td class="n" data-f="nm">12</td><td class="n" data-f="kgf">1.2</td><td class="more"></td></tr>
+              <tr data-id="24-13.16"><th scope="row"><span data-f="zh">排氣管螺栓</span><span class="ja" lang="ja" data-f="ja">エキゾーストパイプボルト</span></th><td class="n" data-f="qty">1</td><td class="n" data-f="d">6</td><td class="n" data-f="nm">12</td><td class="n" data-f="kgf">1.2</td><td class="more"></td></tr>
+              <tr data-id="24-13.17"><th scope="row"><span data-f="zh">消音器束環</span><span class="ja" lang="ja" data-f="ja">マフラバンド</span></th><td class="n" data-f="qty">1</td><td class="n" data-f="d">8</td><td class="n" data-f="nm">22</td><td class="n" data-f="kgf">2.2</td><td class="more"></td></tr>
+              <tr data-id="24-13.18"><th scope="row"><span data-f="zh">消音器固定螺栓</span><span class="ja" lang="ja" data-f="ja">マフラマウントボルト</span></th><td class="n" data-f="qty">1</td><td class="n" data-f="d">8</td><td class="n" data-f="nm">22</td><td class="n" data-f="kgf">2.2</td><td class="more"></td></tr>
+              <tr data-id="24-13.19"><th scope="row"><span data-f="zh">油箱螺栓、螺帽</span><span class="ja" lang="ja" data-f="ja">フューエルタンクボルト、ナット</span></th><td class="n" data-f="qty">1/1</td><td class="n" data-f="d">6</td><td class="n" data-f="nm">12</td><td class="n" data-f="kgf">1.2</td><td class="more"></td></tr>
+              <tr data-id="24-13.20"><th scope="row"><span data-f="zh">後扶手螺栓</span><span class="ja" lang="ja" data-f="ja">グラブレールボルト</span></th><td class="n" data-f="qty">4</td><td class="n" data-f="d">8</td><td class="n" data-f="nm">27</td><td class="n" data-f="kgf">2.8</td><td class="more"></td></tr>
+              <tr data-id="24-13.21"><th scope="row"><span data-f="zh">側蓋螺栓（上）</span><span class="ja" lang="ja" data-f="ja">サイドカバーボルト(上)</span></th><td class="n" data-f="qty">2</td><td class="n" data-f="d">5</td><td class="n" data-f="nm">2</td><td class="n" data-f="kgf">0.2</td><td class="more"></td></tr>
+              <tr data-id="24-13.22"><th scope="row"><span data-f="zh">側蓋螺栓（下）</span><span class="ja" lang="ja" data-f="ja">サイドカバーボルト(下)</span></th><td class="n" data-f="qty">2</td><td class="n" data-f="d">5</td><td class="n" data-f="nm">4</td><td class="n" data-f="kgf">0.4</td><td class="more"></td></tr>
+              <tr data-id="24-13.23"><th scope="row"><span data-f="zh">後反光片螺帽</span><span class="ja" lang="ja" data-f="ja">リヤリフレクタナット</span></th><td class="n" data-f="qty">1</td><td class="n" data-f="d">5</td><td class="n" data-f="nm">5</td><td class="n" data-f="kgf">0.5</td><td class="more"></td></tr>
+              <tr data-id="24-13.24"><th scope="row"><span data-f="zh">尾燈固定螺栓</span><span class="ja" lang="ja" data-f="ja">テールライト取り付けボルト</span></th><td class="n" data-f="qty">2</td><td class="n" data-f="d">6</td><td class="n" data-f="nm">7</td><td class="n" data-f="kgf">0.7</td><td class="more"></td></tr>
+              <tr data-id="24-13.25"><th scope="row"><span data-f="zh">後照鏡螺帽</span><span class="ja" lang="ja" data-f="ja">バックミラーナット</span></th><td class="n" data-f="qty">2</td><td class="n" data-f="d">10</td><td class="n" data-f="nm">34</td><td class="n" data-f="kgf">3.5</td><td class="more"></td></tr>
+              <tr data-id="24-13.26"><th scope="row"><span data-f="zh">後方向燈螺帽</span><span class="ja" lang="ja" data-f="ja">リヤウインカナット</span></th><td class="n" data-f="qty">2</td><td class="n" data-f="d">10</td><td class="n" data-f="nm">5</td><td class="n" data-f="kgf">0.5</td><td class="more"></td></tr>
+            </tbody>
+          </table>
+        </section>
+        <section>
+          <h3>車體／燃油系統<span class="ja" lang="ja">燃料装置</span></h3>
+          <p>手冊 24-13 頁</p>
+          <table class="spec t-torque">
+            <caption class="sr">車體／燃油系統</caption>
+            <thead><tr><th scope="col">項目</th><th scope="col">數量</th><th scope="col">螺紋徑 (mm)</th><th scope="col">N·m</th><th scope="col">kgf·m</th><th scope="col">備註</th></tr></thead>
+            <tbody>
+              <tr data-id="24-13.27"><th scope="row"><span data-f="zh">自動油箱開關鎖緊螺帽</span><span class="ja" lang="ja" data-f="ja">フューエルオートコックロックナット</span></th><td class="n" data-f="qty">1</td><td class="n" data-f="d">22</td><td class="n" data-f="nm">34</td><td class="n" data-f="kgf">3.5</td><td class="more"></td></tr>
+            </tbody>
+          </table>
+        </section>
+        <section>
+          <h3>車體／冷卻系統<span class="ja" lang="ja">冷却装置</span></h3>
+          <p>手冊 24-13 頁</p>
+          <table class="spec t-torque">
+            <caption class="sr">車體／冷卻系統</caption>
+            <thead><tr><th scope="col">項目</th><th scope="col">數量</th><th scope="col">螺紋徑 (mm)</th><th scope="col">N·m</th><th scope="col">kgf·m</th><th scope="col">備註</th></tr></thead>
+            <tbody>
+              <tr data-id="24-13.28"><th scope="row"><span data-f="zh">水箱風扇開關</span><span class="ja" lang="ja" data-f="ja">ラジエータファンスイッチ</span></th><td class="n" data-f="qty">1</td><td class="n" data-f="d">16</td><td class="n" data-f="nm">18</td><td class="n" data-f="kgf">1.8</td><td class="more"></td></tr>
+              <tr data-id="24-13.29"><th scope="row"><span data-f="zh">水溫感知器</span><span class="ja" lang="ja" data-f="ja">サーモセンサ</span></th><td class="n" data-f="qty">1</td><td class="n" data-f="d">P/T1/8</td><td class="n" data-f="nm">9</td><td class="n" data-f="kgf">0.9</td><td class="more"></td></tr>
+              <tr data-id="24-13.30"><th scope="row"><span data-f="zh">風扇馬達螺絲</span><span class="ja" lang="ja" data-f="ja">ファンモータスクリュ</span></th><td class="n" data-f="qty">3</td><td class="n" data-f="d">4</td><td class="n" data-f="nm">—</td><td class="n" data-f="kgf">—</td><td class="more"><span class="warn" data-f="flag">原書印 <span class="nb">27 N·m</span> (<span class="nb">2.8 kgf·m</span>)，四個版本都一樣。<span class="nb">4 mm</span> 的螺絲承受不了這個扭力，應該是誤植，所以這裡不列數字，請不要照 <span class="nb">27 N·m</span> 鎖。</span></td></tr>
+              <tr data-id="24-13.31"><th scope="row"><span data-f="zh">風扇罩螺栓</span><span class="ja" lang="ja" data-f="ja">シュラウドボルト</span></th><td class="n" data-f="qty">3</td><td class="n" data-f="d">6</td><td class="n" data-f="nm">8</td><td class="n" data-f="kgf">0.8</td><td class="more"></td></tr>
+            </tbody>
+          </table>
+        </section>
+        <section>
+          <h3>車體／引擎拆裝<span class="ja" lang="ja">エンジン脱着</span></h3>
+          <p>手冊 24-13 頁</p>
+          <table class="spec t-torque">
+            <caption class="sr">車體／引擎拆裝</caption>
+            <thead><tr><th scope="col">項目</th><th scope="col">數量</th><th scope="col">螺紋徑 (mm)</th><th scope="col">N·m</th><th scope="col">kgf·m</th><th scope="col">備註</th></tr></thead>
+            <tbody>
+              <tr data-id="24-13.32"><th scope="row"><span data-f="zh">前引擎吊架螺栓</span><span class="ja" lang="ja" data-f="ja">フロントエンジンハンガボルト</span></th><td class="n" data-f="qty">2</td><td class="n" data-f="d">10</td><td class="n" data-f="nm">54</td><td class="n" data-f="kgf">5.5</td><td class="more"></td></tr>
+              <tr data-id="24-13.33"><th scope="row"><span data-f="zh">後引擎吊架螺栓（上）</span><span class="ja" lang="ja" data-f="ja">リヤエンジンハンガボルト(アッパ)</span></th><td class="n" data-f="qty">2</td><td class="n" data-f="d">10</td><td class="n" data-f="nm">54</td><td class="n" data-f="kgf">5.5</td><td class="more"></td></tr>
+              <tr data-id="24-13.34"><th scope="row"><span data-f="zh">後引擎吊架螺栓（下）</span><span class="ja" lang="ja" data-f="ja">リヤエンジンハンガボルト(ロア)</span></th><td class="n" data-f="qty">2</td><td class="n" data-f="d">10</td><td class="n" data-f="nm">54</td><td class="n" data-f="kgf">5.5</td><td class="more"></td></tr>
+            </tbody>
+          </table>
+        </section>
+        <section>
+          <h3>車體／前輪、前懸吊、轉向<span class="ja" lang="ja">フロントホイール、サスペンション、ステアリング</span></h3>
+          <p>手冊 24-14 頁</p>
+          <table class="spec t-torque">
+            <caption class="sr">車體／前輪、前懸吊、轉向</caption>
+            <thead><tr><th scope="col">項目</th><th scope="col">數量</th><th scope="col">螺紋徑 (mm)</th><th scope="col">N·m</th><th scope="col">kgf·m</th><th scope="col">備註</th></tr></thead>
+            <tbody>
+              <tr data-id="24-14.1"><th scope="row"><span data-f="zh">把手</span><span class="ja" lang="ja" data-f="ja">ステアリングハンドル</span></th><td class="n" data-f="qty">4</td><td class="n" data-f="d">8</td><td class="n" data-f="nm">27</td><td class="n" data-f="kgf">2.8</td><td class="more"></td></tr>
+              <tr data-id="24-14.2"><th scope="row"><span data-f="zh">轉向軸調整螺帽</span><span class="ja" lang="ja" data-f="ja">トップスレッド</span></th><td class="n" data-f="qty">1</td><td class="n" data-f="d">26</td><td class="n" data-f="nm">25</td><td class="n" data-f="kgf">2.5</td><td class="more"><span data-f="note">螺牙與座面塗機油</span></td></tr>
+              <tr data-id="24-14.3"><th scope="row"><span data-f="zh">轉向軸鎖緊螺帽</span><span class="ja" lang="ja" data-f="ja">ステムロックナット</span></th><td class="n" data-f="qty">1</td><td class="n" data-f="d">24</td><td class="n" data-f="nm">103</td><td class="n" data-f="kgf">10.5</td><td class="more"></td></tr>
+              <tr data-id="24-14.4"><th scope="row"><span data-f="zh">下三角台夾緊螺栓</span><span class="ja" lang="ja" data-f="ja">ボトムブリッジ割り締めボルト</span></th><td class="n" data-f="qty">2</td><td class="n" data-f="d">10</td><td class="n" data-f="nm">39</td><td class="n" data-f="kgf">4.0</td><td class="more"></td></tr>
+              <tr data-id="24-14.5"><th scope="row"><span data-f="zh">上三角台夾緊螺栓</span><span class="ja" lang="ja" data-f="ja">トップブリッジ割り締めボルト</span></th><td class="n" data-f="qty">2</td><td class="n" data-f="d">8</td><td class="n" data-f="nm">22</td><td class="n" data-f="kgf">2.2</td><td class="more"></td></tr>
+              <tr data-id="24-14.6"><th scope="row"><span data-f="zh">輪軸螺帽</span><span class="ja" lang="ja" data-f="ja">アクスルナット</span></th><td class="n" data-f="qty">1</td><td class="n" data-f="d">12</td><td class="n" data-f="nm">60</td><td class="n" data-f="kgf">6.1</td><td class="more"></td></tr>
+              <tr data-id="24-14.7"><th scope="row"><span data-f="zh">輪軸夾座螺栓</span><span class="ja" lang="ja" data-f="ja">アクスルホルダボルト</span></th><td class="n" data-f="qty">1</td><td class="n" data-f="d">8</td><td class="n" data-f="nm">22</td><td class="n" data-f="kgf">2.2</td><td class="more"></td></tr>
+              <tr data-id="24-14.8"><th scope="row"><span data-f="zh">煞車碟盤螺栓</span><span class="ja" lang="ja" data-f="ja">ブレーキディスクボルト</span></th><td class="n" data-f="qty">4</td><td class="n" data-f="d">10</td><td class="n" data-f="nm">30</td><td class="n" data-f="kgf">3.1</td><td class="more"><span data-f="note">防鬆螺栓，拆下後要換新品</span><span class="warn" data-f="flag">原書印的就是這個數字，但它比後輪的碟盤螺栓（<span class="nb">8 mm</span>、<span class="nb">42 N·m</span>）小，又和前卡鉗螺栓那一列完全相同，可能是誤植。鎖之前請對照正本或問技師。</span></td></tr>
+              <tr data-id="24-14.9"><th scope="row"><span data-f="zh">前叉頂蓋</span><span class="ja" lang="ja" data-f="ja">フォークキャップ</span></th><td class="n" data-f="qty">2</td><td class="n" data-f="d">37</td><td class="n" data-f="nm">23</td><td class="n" data-f="kgf">2.3</td><td class="more"></td></tr>
+              <tr data-id="24-14.10"><th scope="row"><span data-f="zh">前叉底部內六角螺栓</span><span class="ja" lang="ja" data-f="ja">フォークソケットボルト</span></th><td class="n" data-f="qty">2</td><td class="n" data-f="d">8</td><td class="n" data-f="nm">20</td><td class="n" data-f="kgf">2.0</td><td class="more"><span data-f="note">螺牙塗螺絲膠</span></td></tr>
+              <tr data-id="24-14.11"><th scope="row"><span data-f="zh">前土除</span><span class="ja" lang="ja" data-f="ja">フロントフェンダ</span></th><td class="n" data-f="qty">4</td><td class="n" data-f="d">6</td><td class="n" data-f="nm">12</td><td class="n" data-f="kgf">1.2</td><td class="more"></td></tr>
+            </tbody>
+          </table>
+        </section>
+        <section>
+          <h3>車體／後輪、後懸吊<span class="ja" lang="ja">リヤホイール、サスペンション</span></h3>
+          <p>手冊 24-14 頁</p>
+          <table class="spec t-torque">
+            <caption class="sr">車體／後輪、後懸吊</caption>
+            <thead><tr><th scope="col">項目</th><th scope="col">數量</th><th scope="col">螺紋徑 (mm)</th><th scope="col">N·m</th><th scope="col">kgf·m</th><th scope="col">備註</th></tr></thead>
+            <tbody>
+              <tr data-id="24-14.12"><th scope="row"><span data-f="zh">輪軸螺帽</span><span class="ja" lang="ja" data-f="ja">アクスルナット</span></th><td class="n" data-f="qty">1</td><td class="n" data-f="d">16</td><td class="n" data-f="nm">88</td><td class="n" data-f="kgf">9.0</td><td class="more"><span data-f="note">U 型防鬆螺帽</span></td></tr>
+              <tr data-id="24-14.13"><th scope="row"><span data-f="zh">煞車碟盤螺栓</span><span class="ja" lang="ja" data-f="ja">ブレーキディスクボルト</span></th><td class="n" data-f="qty">4</td><td class="n" data-f="d">8</td><td class="n" data-f="nm">42</td><td class="n" data-f="kgf">4.3</td><td class="more"><span data-f="note">防鬆螺栓，拆下後要換新品</span></td></tr>
+              <tr data-id="24-14.14"><th scope="row"><span data-f="zh">後齒盤螺帽</span><span class="ja" lang="ja" data-f="ja">ドリブンスプロケットナット</span></th><td class="n" data-f="qty">4</td><td class="n" data-f="d">8</td><td class="n" data-f="nm">31</td><td class="n" data-f="kgf">3.2</td><td class="more"><span data-f="note">螺牙與座面塗機油；U 型防鬆螺帽</span></td></tr>
+              <tr data-id="24-14.15"><th scope="row"><span data-f="zh">後搖臂樞軸螺帽</span><span class="ja" lang="ja" data-f="ja">スイングアームピボットナット</span></th><td class="n" data-f="qty">1</td><td class="n" data-f="d">14</td><td class="n" data-f="nm">88</td><td class="n" data-f="kgf">9.0</td><td class="more"><span data-f="note">U 型防鬆螺帽</span></td></tr>
+              <tr data-id="24-14.16"><th scope="row"><span data-f="zh">鏈條滑塊螺栓</span><span class="ja" lang="ja" data-f="ja">チェーンスライダボルト</span></th><td class="n" data-f="qty">1</td><td class="n" data-f="d">6</td><td class="n" data-f="nm">9</td><td class="n" data-f="kgf">0.9</td><td class="more"></td></tr>
+              <tr data-id="24-14.17"><th scope="row"><span data-f="zh">鏈條調整器鎖緊螺帽</span><span class="ja" lang="ja" data-f="ja">チェーンアジャスタロックナット</span></th><td class="n" data-f="qty">2</td><td class="n" data-f="d">8</td><td class="n" data-f="nm">21</td><td class="n" data-f="kgf">2.1</td><td class="more"></td></tr>
+              <tr data-id="24-14.18"><th scope="row"><span data-f="zh">鏈條蓋</span><span class="ja" lang="ja" data-f="ja">チェーンケース</span></th><td class="n" data-f="qty">2</td><td class="n" data-f="d">6</td><td class="n" data-f="nm">12</td><td class="n" data-f="kgf">1.2</td><td class="more"></td></tr>
+              <tr data-id="24-14.19"><th scope="row"><span data-f="zh">後避震器（上、下）</span><span class="ja" lang="ja" data-f="ja">リヤクッション(アッパ、ロア)</span></th><td class="n" data-f="qty">2</td><td class="n" data-f="d">10</td><td class="n" data-f="nm">36</td><td class="n" data-f="kgf">3.7</td><td class="more"></td></tr>
+              <tr data-id="24-14.20"><th scope="row"><span data-f="zh">打檔踏板（踏板側）</span><span class="ja" lang="ja" data-f="ja">チェンジペダル(ペダル側)</span></th><td class="n" data-f="qty">1</td><td class="n" data-f="d">8</td><td class="n" data-f="nm">27</td><td class="n" data-f="kgf">2.8</td><td class="more"></td></tr>
+              <tr data-id="24-14.21"><th scope="row"><span data-f="zh">打檔踏板（搖臂側）</span><span class="ja" lang="ja" data-f="ja">チェンジペダル(アーム側)</span></th><td class="n" data-f="qty">1</td><td class="n" data-f="d">6</td><td class="n" data-f="nm">20</td><td class="n" data-f="kgf">2.0</td><td class="more"></td></tr>
+            </tbody>
+          </table>
+        </section>
+        <section>
+          <h3>車體／煞車系統<span class="ja" lang="ja">ブレーキ装置</span></h3>
+          <p>手冊 24-14 頁</p>
+          <table class="spec t-torque">
+            <caption class="sr">車體／煞車系統</caption>
+            <thead><tr><th scope="col">項目</th><th scope="col">數量</th><th scope="col">螺紋徑 (mm)</th><th scope="col">N·m</th><th scope="col">kgf·m</th><th scope="col">備註</th></tr></thead>
+            <tbody>
+              <tr data-id="24-14.22"><th scope="row"><span data-f="zh">煞車油管螺栓</span><span class="ja" lang="ja" data-f="ja">オイルボルト</span></th><td class="n" data-f="qty">4</td><td class="n" data-f="d">10</td><td class="n" data-f="nm">34</td><td class="n" data-f="kgf">3.5</td><td class="more"></td></tr>
+              <tr data-id="24-14.23"><th scope="row"><span data-f="zh">前卡鉗螺栓</span><span class="ja" lang="ja" data-f="ja">フロントキャリパボルト</span></th><td class="n" data-f="qty">2</td><td class="n" data-f="d">8</td><td class="n" data-f="nm">30</td><td class="n" data-f="kgf">3.1</td><td class="more"><span data-f="note">防鬆螺栓，拆下後要換新品</span></td></tr>
+              <tr data-id="24-14.24"><th scope="row"><span data-f="zh">前煞車總泵</span><span class="ja" lang="ja" data-f="ja">フロントマスタシリンダ</span></th><td class="n" data-f="qty">2</td><td class="n" data-f="d">6</td><td class="n" data-f="nm">12</td><td class="n" data-f="kgf">1.2</td><td class="more"></td></tr>
+              <tr data-id="24-14.25"><th scope="row"><span data-f="zh">後煞車總泵</span><span class="ja" lang="ja" data-f="ja">リヤマスタシリンダ</span></th><td class="n" data-f="qty">2</td><td class="n" data-f="d">6</td><td class="n" data-f="nm">12</td><td class="n" data-f="kgf">1.2</td><td class="more"></td></tr>
+              <tr data-id="24-14.26"><th scope="row"><span data-f="zh">前煞車油管夾</span><span class="ja" lang="ja" data-f="ja">フロントブレーキホースクランプ</span></th><td class="n" data-f="qty">2</td><td class="n" data-f="d">6</td><td class="n" data-f="nm">12</td><td class="n" data-f="kgf">1.2</td><td class="more"></td></tr>
+              <tr data-id="24-14.27"><th scope="row"><span data-f="zh">後煞車油管夾</span><span class="ja" lang="ja" data-f="ja">リヤブレーキホースクランプ</span></th><td class="n" data-f="qty">2</td><td class="n" data-f="d">6</td><td class="n" data-f="nm">9</td><td class="n" data-f="kgf">0.9</td><td class="more"></td></tr>
+              <tr data-id="24-14.28"><th scope="row"><span data-f="zh">來令片插銷</span><span class="ja" lang="ja" data-f="ja">パッドピン</span></th><td class="n" data-f="qty">2</td><td class="n" data-f="d">10</td><td class="n" data-f="nm">18</td><td class="n" data-f="kgf">1.8</td><td class="more"></td></tr>
+              <tr data-id="24-14.29"><th scope="row"><span data-f="zh">來令片插銷塞</span><span class="ja" lang="ja" data-f="ja">パッドピンプラグ</span></th><td class="n" data-f="qty">2</td><td class="n" data-f="d">10</td><td class="n" data-f="nm">2</td><td class="n" data-f="kgf">0.25</td><td class="more"></td></tr>
+              <tr data-id="24-14.30"><th scope="row"><span data-f="zh">卡鉗放氣螺絲</span><span class="ja" lang="ja" data-f="ja">キャリパブリーダ</span></th><td class="n" data-f="qty">2</td><td class="n" data-f="d">8</td><td class="n" data-f="nm">5</td><td class="n" data-f="kgf">0.54</td><td class="more"></td></tr>
+              <tr data-id="24-14.31"><th scope="row"><span data-f="zh">後卡鉗導銷螺栓</span><span class="ja" lang="ja" data-f="ja">リヤキャリパピンボルト</span></th><td class="n" data-f="qty">1</td><td class="n" data-f="d">12</td><td class="n" data-f="nm">28</td><td class="n" data-f="kgf">2.9</td><td class="more"></td></tr>
+              <tr data-id="24-14.32"><th scope="row"><span data-f="zh">後卡鉗支架導銷螺栓</span><span class="ja" lang="ja" data-f="ja">リヤキャリパブラケットピンボルト</span></th><td class="n" data-f="qty">1</td><td class="n" data-f="d">8</td><td class="n" data-f="nm">22</td><td class="n" data-f="kgf">2.2</td><td class="more"></td></tr>
+              <tr data-id="24-14.33"><th scope="row"><span data-f="zh">前煞車總泵蓋</span><span class="ja" lang="ja" data-f="ja">フロントマスタシリンダキャップ</span></th><td class="n" data-f="qty">2</td><td class="n" data-f="d">4</td><td class="n" data-f="nm">1</td><td class="n" data-f="kgf">0.15</td><td class="more"></td></tr>
+              <tr data-id="24-14.34"><th scope="row"><span data-f="zh">前煞車燈開關</span><span class="ja" lang="ja" data-f="ja">フロントストップスイッチ</span></th><td class="n" data-f="qty">1</td><td class="n" data-f="d">4</td><td class="n" data-f="nm">1</td><td class="n" data-f="kgf">0.12</td><td class="more"></td></tr>
+              <tr data-id="24-14.35"><th scope="row"><span data-f="zh">前煞車拉桿樞軸螺栓</span><span class="ja" lang="ja" data-f="ja">フロントブレーキレバーピボットボルト</span></th><td class="n" data-f="qty">1</td><td class="n" data-f="d">6</td><td class="n" data-f="nm">1</td><td class="n" data-f="kgf">0.1</td><td class="more"></td></tr>
+              <tr data-id="24-14.36"><th scope="row"><span data-f="zh">前煞車拉桿樞軸螺帽</span><span class="ja" lang="ja" data-f="ja">フロントブレーキレバーピボットナット</span></th><td class="n" data-f="qty">1</td><td class="n" data-f="d">6</td><td class="n" data-f="nm">6</td><td class="n" data-f="kgf">0.6</td><td class="more"></td></tr>
+              <tr data-id="24-14.37"><th scope="row"><span data-f="zh">後煞車總泵油壺接頭</span><span class="ja" lang="ja" data-f="ja">リヤマスタシリンダリザーバジョイント</span></th><td class="n" data-f="qty">1</td><td class="n" data-f="d">4</td><td class="n" data-f="nm">1</td><td class="n" data-f="kgf">0.15</td><td class="more"></td></tr>
+              <tr data-id="24-14.38"><th scope="row"><span data-f="zh">後煞車總泵推桿鎖緊螺帽</span><span class="ja" lang="ja" data-f="ja">リヤマスタシリンダプッシュロッドロックナット</span></th><td class="n" data-f="qty">1</td><td class="n" data-f="d">8</td><td class="n" data-f="nm">17</td><td class="n" data-f="kgf">1.7</td><td class="more"></td></tr>
+              <tr data-id="24-14.39"><th scope="row"><span data-f="zh">右、左腳踏座</span><span class="ja" lang="ja" data-f="ja">R, Lステップホルダ</span></th><td class="n" data-f="qty">4</td><td class="n" data-f="d">8</td><td class="n" data-f="nm">27</td><td class="n" data-f="kgf">2.8</td><td class="more"></td></tr>
+            </tbody>
+          </table>
+        </section>
+        <section>
+          <h3>車體／其他<span class="ja" lang="ja">その他</span></h3>
+          <p>手冊 24-14 頁</p>
+          <table class="spec t-torque">
+            <caption class="sr">車體／其他</caption>
+            <thead><tr><th scope="col">項目</th><th scope="col">數量</th><th scope="col">螺紋徑 (mm)</th><th scope="col">N·m</th><th scope="col">kgf·m</th><th scope="col">備註</th></tr></thead>
+            <tbody>
+              <tr data-id="24-14.40"><th scope="row"><span data-f="zh">主開關螺栓</span><span class="ja" lang="ja" data-f="ja">メインスイッチボルト</span></th><td class="n" data-f="qty">2</td><td class="n" data-f="d">8</td><td class="n" data-f="nm">25</td><td class="n" data-f="kgf">2.5</td><td class="more"></td></tr>
+              <tr data-id="24-14.41"><th scope="row"><span data-f="zh">側柱樞軸螺栓</span><span class="ja" lang="ja" data-f="ja">サイドスタンドピボットボルト</span></th><td class="n" data-f="qty">1</td><td class="n" data-f="d">10</td><td class="n" data-f="nm">15</td><td class="n" data-f="kgf">1.5</td><td class="more"></td></tr>
+              <tr data-id="24-14.42"><th scope="row"><span data-f="zh">側柱鎖緊螺帽</span><span class="ja" lang="ja" data-f="ja">サイドスタンドロックナット</span></th><td class="n" data-f="qty">1</td><td class="n" data-f="d">10</td><td class="n" data-f="nm">39</td><td class="n" data-f="kgf">4.0</td><td class="more"></td></tr>
+            </tbody>
+          </table>
+        </section>
+        <!-- /gen:torque -->
+      </div>
+
+      <div class="part" id="spec">
+        <h2>整備規格</h2>
+        <p>標準值是新品或正常狀態的數值。使用限度是量到的數值超出這個界線（磨耗、變形或間隙變大）就要修理或更換。「—」表示手冊沒有訂。</p>
+        <!-- gen:spec -->
+        <section>
+          <h3>潤滑系統<span class="ja" lang="ja">潤滑装置</span></h3>
+          <p>手冊 24-5 頁</p>
+          <table class="spec t-spec">
+            <caption class="sr">潤滑系統</caption>
+            <thead><tr><th scope="col">項目</th><th scope="col">標準值</th><th scope="col">使用限度</th></tr></thead>
+            <tbody>
+              <tr data-id="24-5.1"><th scope="row"><span data-f="zh">機油容量／總容量</span><span class="ja" lang="ja" data-f="ja">エンジンオイルの量／全容量</span></th><td class="n" data-f="std"><span class="nb">2.7 L</span></td><td class="n" data-f="limit">—</td></tr>
+              <tr data-id="24-5.2"><th scope="row"><span data-f="zh">機油容量／更換時</span><span class="ja" lang="ja" data-f="ja">エンジンオイルの量／交換時</span></th><td class="n" data-f="std"><span class="nb">2.2 L</span></td><td class="n" data-f="limit">—</td></tr>
+              <tr data-id="24-5.3"><th scope="row"><span data-f="zh">機油容量／連同機油濾芯更換時</span><span class="ja" lang="ja" data-f="ja">エンジンオイルの量／オイルフィルタ交換時</span></th><td class="n" data-f="std"><span class="nb">2.4 L</span></td><td class="n" data-f="limit">—</td></tr>
+              <tr data-id="24-5.4"><th scope="row"><span data-f="zh">建議機油</span><span class="ja" lang="ja" data-f="ja">推奨エンジンオイル</span><span class="warn" data-f="flag">這是 <span class="nb">2003 年</span>維修手冊印的機油品名。車主手冊寫的是 Ultra G1，見車輛規格頁。</span></th><td><span data-f="std_zh">Honda 原廠 Ultra U（四行程機車用）SAE <span class="nb">10W-30</span>，或 Honda 原廠 Ultra SUPER 8（四行程機車用）SAE <span class="nb">10W-40</span>。用同等品時要同時符合：API 分類 SG、SH 或 SJ 級；JASO 規格 MA；SAE 黏度依外氣溫照手冊的表選。另外，即使 API 分類是 SG、SH、SJ 級，特性仍有些微差異，不一定適合這台車。</span><span class="ja" lang="ja" data-f="std">・Honda純正ウルトラU(4サイクル二輪車用)SAE<span class="nb">10W-30</span>またはHonda純正ウルトラSUPER 8(4サイクル二輪車用)SAE <span class="nb">10W-40</span>相当品を使用する場合、次の全ての条件を満たしていること。・API分類SG, SHまたはSJ級相当品 ・JASO規格：MA ・SAE規格：外気温に応じ、左記の表より選択 なお、API分類がSG, SH, SJ級でも特性が微妙に異なり、この車両に適合しない場合がある。</span></td><td class="n" data-f="limit">—</td></tr>
+              <tr data-id="24-5.5"><th scope="row"><span data-f="zh">機油壓力（於機油壓力開關安裝處）</span><span class="ja" lang="ja" data-f="ja">油圧(オイルプレッシャスイッチ取り付け部)</span></th><td class="n" data-f="std"><span class="nb">392–490kPa</span>(<span class="nb">4.0–5.0 kgf/cm²</span>)/<span class="nb">5,000 rpm/80℃</span></td><td class="n" data-f="limit">—</td></tr>
+              <tr data-id="24-5.6"><th scope="row"><span data-f="zh">機油泵／轉子齒尖間隙</span><span class="ja" lang="ja" data-f="ja">オイルポンプ／チップクリアランス</span></th><td class="n" data-f="std"><span class="nb">0.15 mm</span></td><td class="n" data-f="limit"><span class="nb">0.20 mm</span></td></tr>
+              <tr data-id="24-5.7"><th scope="row"><span data-f="zh">機油泵／泵體間隙</span><span class="ja" lang="ja" data-f="ja">オイルポンプ／ボディクリアランス</span></th><td class="n" data-f="std"><span class="nb">0.15–0.21 mm</span></td><td class="n" data-f="limit"><span class="nb">0.35 mm</span></td></tr>
+              <tr data-id="24-5.8"><th scope="row"><span data-f="zh">機油泵／側面間隙</span><span class="ja" lang="ja" data-f="ja">オイルポンプ／サイドクリアランス</span></th><td class="n" data-f="std"><span class="nb">0.02–0.09 mm</span></td><td class="n" data-f="limit"><span class="nb">0.10 mm</span></td></tr>
+            </tbody>
+          </table>
+        </section>
+        <section>
+          <h3>冷卻系統<span class="ja" lang="ja">冷却装置</span></h3>
+          <p>手冊 24-5 頁</p>
+          <table class="spec t-spec">
+            <caption class="sr">冷卻系統</caption>
+            <thead><tr><th scope="col">項目</th><th scope="col">標準值</th><th scope="col">使用限度</th></tr></thead>
+            <tbody>
+              <tr data-id="24-5.9"><th scope="row"><span data-f="zh">冷卻液容量／分解時</span><span class="ja" lang="ja" data-f="ja">冷却液容量／分解時</span></th><td class="n" data-f="std"><span class="nb">1.3 L</span></td><td class="n" data-f="limit">—</td></tr>
+              <tr data-id="24-5.10"><th scope="row"><span data-f="zh">冷卻液容量／更換時</span><span class="ja" lang="ja" data-f="ja">冷却液容量／交換時</span></th><td class="n" data-f="std"><span class="nb">1.2 L</span></td><td class="n" data-f="limit">—</td></tr>
+              <tr data-id="24-5.11"><th scope="row"><span data-f="zh">冷卻液容量／副水箱容量</span><span class="ja" lang="ja" data-f="ja">冷却液容量／リザーブタンク容量</span></th><td class="n" data-f="std"><span class="nb">0.22 L</span></td><td class="n" data-f="limit">—</td></tr>
+              <tr data-id="24-5.12"><th scope="row"><span data-f="zh">冷卻液標準濃度</span><span class="ja" lang="ja" data-f="ja">冷却液標準濃度</span></th><td class="n" data-f="std"><span class="nb">30 %</span></td><td class="n" data-f="limit">—</td></tr>
+              <tr data-id="24-5.13"><th scope="row"><span data-f="zh">水箱蓋開啟壓力</span><span class="ja" lang="ja" data-f="ja">ラジエータキャップ開弁圧</span></th><td class="n" data-f="std"><span class="nb">108–137 kPa</span> (<span class="nb">1.1–1.4 kgf/cm²</span>)</td><td class="n" data-f="limit">—</td></tr>
+              <tr data-id="24-5.14"><th scope="row"><span data-f="zh">節溫器／開始開啟溫度</span><span class="ja" lang="ja" data-f="ja">サーモスタット／開弁開始温度</span></th><td class="n" data-f="std"><span class="nb">82 ℃</span></td><td class="n" data-f="limit">—</td></tr>
+              <tr data-id="24-5.15"><th scope="row"><span data-f="zh">節溫器／全開溫度</span><span class="ja" lang="ja" data-f="ja">サーモスタット／全開温度</span></th><td class="n" data-f="std"><span class="nb">90 ℃</span></td><td class="n" data-f="limit">—</td></tr>
+              <tr data-id="24-5.16"><th scope="row"><span data-f="zh">節溫器／全開升程</span><span class="ja" lang="ja" data-f="ja">サーモスタット／全開リフト量</span></th><td data-f="std"><span class="nb">8 mm</span> 以上</td><td class="n" data-f="limit">—</td></tr>
+            </tbody>
+          </table>
+        </section>
+        <section>
+          <h3>燃油系統<span class="ja" lang="ja">燃料装置</span></h3>
+          <p>手冊 24-5 頁</p>
+          <table class="spec t-spec">
+            <caption class="sr">燃油系統</caption>
+            <thead><tr><th scope="col">項目</th><th scope="col">標準值</th><th scope="col">使用限度</th></tr></thead>
+            <tbody>
+              <tr data-id="24-5.17"><th scope="row"><span data-f="zh">化油器／型號</span><span class="ja" lang="ja" data-f="ja">キャブレータ／型式</span></th><td class="n" data-f="std">VP05</td><td class="n" data-f="limit">—</td></tr>
+              <tr data-id="24-5.18"><th scope="row"><span data-f="zh">化油器／設定記號</span><span class="ja" lang="ja" data-f="ja">キャブレータ／セッティングマーク</span></th><td class="n" data-f="std">VP<span class="nb">05A</span></td><td class="n" data-f="limit">—</td></tr>
+              <tr data-id="24-5.19"><th scope="row"><span data-f="zh">化油器／主油嘴／（1～3 號）</span><span class="ja" lang="ja" data-f="ja">キャブレータ／メインジェット／(＃1−＃3)</span></th><td class="n" data-f="std">＃88</td><td class="n" data-f="limit">—</td></tr>
+              <tr data-id="24-5.20"><th scope="row"><span data-f="zh">化油器／主油嘴／（4 號）</span><span class="ja" lang="ja" data-f="ja">キャブレータ／メインジェット／(＃4)</span></th><td class="n" data-f="std">＃90</td><td class="n" data-f="limit">—</td></tr>
+              <tr data-id="24-5.21"><th scope="row"><span data-f="zh">化油器／慢速油嘴</span><span class="ja" lang="ja" data-f="ja">キャブレータ／スロージェット</span></th><td class="n" data-f="std">＃38</td><td class="n" data-f="limit">—</td></tr>
+              <tr data-id="24-5.22"><th scope="row"><span data-f="zh">化油器／怠速混合比螺絲開度／標準</span><span class="ja" lang="ja" data-f="ja">キャブレータ／パイロットスクリュ開度／標準</span></th><td><span data-f="std_zh">退回 <span class="nb">1-1/2 圈</span></span><span class="ja" lang="ja" data-f="std"><span class="nb">1-1/2回転</span>戻し</span></td><td class="n" data-f="limit">—</td></tr>
+              <tr data-id="24-5.23"><th scope="row"><span data-f="zh">化油器／怠速混合比螺絲開度／怠速下降調整後</span><span class="ja" lang="ja" data-f="ja">キャブレータ／パイロットスクリュ開度／アイドルドロップ後</span></th><td><span data-f="std_zh">退回 <span class="nb">1 圈</span></span><span class="ja" lang="ja" data-f="std"><span class="nb">1 回転</span>戻し</span></td><td class="n" data-f="limit">—</td></tr>
+              <tr data-id="24-5.24"><th scope="row"><span data-f="zh">化油器／浮筒高度</span><span class="ja" lang="ja" data-f="ja">キャブレータ／フロートレベル</span></th><td class="n" data-f="std"><span class="nb">13.7 mm</span></td><td class="n" data-f="limit">—</td></tr>
+              <tr data-id="24-5.25"><th scope="row"><span data-f="zh">怠速轉速</span><span class="ja" lang="ja" data-f="ja">アイドリング回転数</span></th><td class="n" data-f="std"><span class="nb">1,600 ± 100 rpm</span></td><td class="n" data-f="limit">—</td></tr>
+              <tr data-id="24-5.26"><th scope="row"><span data-f="zh">油門握把游隙（握把凸緣處）</span><span class="ja" lang="ja" data-f="ja">スロットルグリップの遊び(グリップフランジ部)</span></th><td class="n" data-f="std"><span class="nb">2–6 mm</span></td><td class="n" data-f="limit">—</td></tr>
+              <tr data-id="24-5.27"><th scope="row"><span data-f="zh">化油器同步各缸負壓差</span><span class="ja" lang="ja" data-f="ja">キャブレータ同調負圧の気筒間差圧</span></th><td class="n" data-f="std"><span class="nb">2,666 Pa</span> (<span class="nb">20 mmHg</span>)</td><td class="n" data-f="limit">—</td></tr>
+              <tr data-id="24-5.28"><th scope="row"><span data-f="zh">化油器同步檢查時的基準化油器</span><span class="ja" lang="ja" data-f="ja">キャブレータ同調点検時の基準キャブレータ</span></th><td><span data-f="std_zh">3 號化油器</span><span class="ja" lang="ja" data-f="std">＃3キャブレータ</span></td><td class="n" data-f="limit">—</td></tr>
+            </tbody>
+          </table>
+        </section>
+        <section>
+          <h3>汽缸頭、氣門<span class="ja" lang="ja">シリンダヘッド、バルブ</span></h3>
+          <p>手冊 24-6 頁</p>
+          <table class="spec t-spec">
+            <caption class="sr">汽缸頭、氣門</caption>
+            <thead><tr><th scope="col">項目</th><th scope="col">標準值</th><th scope="col">使用限度</th></tr></thead>
+            <tbody>
+              <tr data-id="24-6.1"><th scope="row"><span data-f="zh">汽缸壓縮壓力</span><span class="ja" lang="ja" data-f="ja">シリンダ圧縮圧力</span></th><td class="n" data-f="std"><span class="nb">1,275 ± 200 kPa</span> (<span class="nb">13.0 ± 2.0 kgf/cm²</span>)-<span class="nb">400 rpm</span></td><td class="n" data-f="limit">—</td></tr>
+              <tr data-id="24-6.2"><th scope="row"><span data-f="zh">汽缸頭變形量</span><span class="ja" lang="ja" data-f="ja">シリンダヘッドの歪み</span></th><td class="n" data-f="std">—</td><td class="n" data-f="limit"><span class="nb">0.05 mm</span></td></tr>
+              <tr data-id="24-6.3"><th scope="row"><span data-f="zh">氣門間隙／進氣</span><span class="ja" lang="ja" data-f="ja">バルブクリアランス／IN</span></th><td class="n" data-f="std"><span class="nb">0.16 ± 0.03 mm</span></td><td class="n" data-f="limit">—</td></tr>
+              <tr data-id="24-6.4"><th scope="row"><span data-f="zh">氣門間隙／排氣</span><span class="ja" lang="ja" data-f="ja">バルブクリアランス／EX</span></th><td class="n" data-f="std"><span class="nb">0.23 ± 0.03 mm</span></td><td class="n" data-f="limit">—</td></tr>
+              <tr data-id="24-6.5"><th scope="row"><span data-f="zh">凸輪軸／凸輪高度／進氣</span><span class="ja" lang="ja" data-f="ja">カムシャフト／カム山高さ／IN</span></th><td class="n" data-f="std"><span class="nb">28.320–28.400 mm</span></td><td class="n" data-f="limit"><span class="nb">28.290 mm</span></td></tr>
+              <tr data-id="24-6.6"><th scope="row"><span data-f="zh">凸輪軸／凸輪高度／排氣</span><span class="ja" lang="ja" data-f="ja">カムシャフト／カム山高さ／EX</span></th><td class="n" data-f="std"><span class="nb">28.190–28.270 mm</span></td><td class="n" data-f="limit"><span class="nb">28.160 mm</span></td></tr>
+              <tr data-id="24-6.7"><th scope="row"><span data-f="zh">凸輪軸／偏擺</span><span class="ja" lang="ja" data-f="ja">カムシャフト／振れ</span></th><td class="n" data-f="std">—</td><td class="n" data-f="limit"><span class="nb">0.05 mm</span></td></tr>
+              <tr data-id="24-6.8"><th scope="row"><span data-f="zh">凸輪軸／軸頸外徑／3 號缸</span><span class="ja" lang="ja" data-f="ja">カムシャフト／ジャーナル部外径／＃3シリンダ</span></th><td class="n" data-f="std"><span class="nb">20.954–20.975 mm</span></td><td class="n" data-f="limit"><span class="nb">20.950 mm</span></td></tr>
+              <tr data-id="24-6.9"><th scope="row"><span data-f="zh">凸輪軸／軸頸外徑／1、2、4 號缸</span><span class="ja" lang="ja" data-f="ja">カムシャフト／ジャーナル部外径／＃1、＃2、＃4シリンダ</span></th><td class="n" data-f="std"><span class="nb">20.964–20.985 mm</span></td><td class="n" data-f="limit"><span class="nb">20.960 mm</span></td></tr>
+              <tr data-id="24-6.10"><th scope="row"><span data-f="zh">凸輪軸／軸頸油膜間隙／3 號缸</span><span class="ja" lang="ja" data-f="ja">カムシャフト／ジャーナル部オイルクリアランス／＃3シリンダ</span></th><td class="n" data-f="std"><span class="nb">0.035–0.077 mm</span></td><td class="n" data-f="limit"><span class="nb">0.10 mm</span></td></tr>
+              <tr data-id="24-6.11"><th scope="row"><span data-f="zh">凸輪軸／軸頸油膜間隙／1、2、4 號缸</span><span class="ja" lang="ja" data-f="ja">カムシャフト／ジャーナル部オイルクリアランス／＃1、＃2、＃4シリンダ</span></th><td class="n" data-f="std"><span class="nb">0.025–0.067 mm</span></td><td class="n" data-f="limit"><span class="nb">0.10 mm</span></td></tr>
+              <tr data-id="24-6.12"><th scope="row"><span data-f="zh">氣門彈簧／自由長度／進氣</span><span class="ja" lang="ja" data-f="ja">バルブスプリング／自由長／IN</span></th><td class="n" data-f="std"><span class="nb">39.16 mm</span></td><td class="n" data-f="limit"><span class="nb">38.16 mm</span></td></tr>
+              <tr data-id="24-6.13"><th scope="row"><span data-f="zh">氣門彈簧／自由長度／排氣</span><span class="ja" lang="ja" data-f="ja">バルブスプリング／自由長／EX</span></th><td class="n" data-f="std"><span class="nb">39.16 mm</span></td><td class="n" data-f="limit"><span class="nb">38.16 mm</span></td></tr>
+              <tr data-id="24-6.14"><th scope="row"><span data-f="zh">氣門、氣門導管／氣門桿外徑／進氣</span><span class="ja" lang="ja" data-f="ja">バルブ、バルブガイド／バルブステム外径／IN</span></th><td class="n" data-f="std"><span class="nb">3.481–3.495 mm</span></td><td class="n" data-f="limit"><span class="nb">3.476 mm</span></td></tr>
+              <tr data-id="24-6.15"><th scope="row"><span data-f="zh">氣門、氣門導管／氣門桿外徑／排氣</span><span class="ja" lang="ja" data-f="ja">バルブ、バルブガイド／バルブステム外径／EX</span></th><td class="n" data-f="std"><span class="nb">3.465–3.480 mm</span></td><td class="n" data-f="limit"><span class="nb">3.455 mm</span></td></tr>
+              <tr data-id="24-6.16"><th scope="row"><span data-f="zh">氣門、氣門導管／氣門導管內徑／進氣</span><span class="ja" lang="ja" data-f="ja">バルブ、バルブガイド／バルブガイド内径／IN</span></th><td class="n" data-f="std"><span class="nb">3.500–3.512 mm</span></td><td class="n" data-f="limit"><span class="nb">3.57 mm</span></td></tr>
+              <tr data-id="24-6.17"><th scope="row"><span data-f="zh">氣門、氣門導管／氣門導管內徑／排氣</span><span class="ja" lang="ja" data-f="ja">バルブ、バルブガイド／バルブガイド内径／EX</span></th><td class="n" data-f="std"><span class="nb">3.500–3.512 mm</span></td><td class="n" data-f="limit"><span class="nb">3.57 mm</span></td></tr>
+              <tr data-id="24-6.18"><th scope="row"><span data-f="zh">氣門、氣門導管／氣門桿與導管間隙／進氣</span><span class="ja" lang="ja" data-f="ja">バルブ、バルブガイド／バルブステムとガイドの隙間／IN</span></th><td class="n" data-f="std"><span class="nb">0.005–0.031 mm</span></td><td class="n" data-f="limit"><span class="nb">0.10 mm</span></td></tr>
+              <tr data-id="24-6.19"><th scope="row"><span data-f="zh">氣門、氣門導管／氣門桿與導管間隙／排氣</span><span class="ja" lang="ja" data-f="ja">バルブ、バルブガイド／バルブステムとガイドの隙間／EX</span></th><td class="n" data-f="std"><span class="nb">0.020–0.047 mm</span></td><td class="n" data-f="limit"><span class="nb">0.13 mm</span></td></tr>
+              <tr data-id="24-6.20"><th scope="row"><span data-f="zh">氣門、氣門導管／氣門座接觸寬度／進氣</span><span class="ja" lang="ja" data-f="ja">バルブ、バルブガイド／バルブシートの当たり幅／IN</span></th><td class="n" data-f="std"><span class="nb">0.8 mm</span></td><td class="n" data-f="limit"><span class="nb">1.3 mm</span></td></tr>
+              <tr data-id="24-6.21"><th scope="row"><span data-f="zh">氣門、氣門導管／氣門座接觸寬度／排氣</span><span class="ja" lang="ja" data-f="ja">バルブ、バルブガイド／バルブシートの当たり幅／EX</span></th><td class="n" data-f="std"><span class="nb">1.0 mm</span></td><td class="n" data-f="limit"><span class="nb">1.5 mm</span></td></tr>
+            </tbody>
+          </table>
+        </section>
+        <section>
+          <h3>離合器<span class="ja" lang="ja">クラッチ</span></h3>
+          <p>手冊 24-6 頁</p>
+          <table class="spec t-spec">
+            <caption class="sr">離合器</caption>
+            <thead><tr><th scope="col">項目</th><th scope="col">標準值</th><th scope="col">使用限度</th></tr></thead>
+            <tbody>
+              <tr data-id="24-6.22"><th scope="row"><span data-f="zh">離合器拉桿游隙</span><span class="ja" lang="ja" data-f="ja">クラッチレバーの遊び</span></th><td class="n" data-f="std"><span class="nb">10–20 mm</span></td><td class="n" data-f="limit">—</td></tr>
+              <tr data-id="24-6.23"><th scope="row"><span data-f="zh">離合器彈簧自由長度</span><span class="ja" lang="ja" data-f="ja">クラッチスプリングの自由長</span></th><td class="n" data-f="std"><span class="nb">36.0 mm</span></td><td class="n" data-f="limit"><span class="nb">35 mm</span></td></tr>
+              <tr data-id="24-6.24"><th scope="row"><span data-f="zh">離合器片厚度／內徑較小者</span><span class="ja" lang="ja" data-f="ja">クラッチディスクの厚さ／内径小</span></th><td class="n" data-f="std"><span class="nb">2.92–3.08 mm</span></td><td class="n" data-f="limit"><span class="nb">2.8 mm</span></td></tr>
+              <tr data-id="24-6.25"><th scope="row"><span data-f="zh">離合器片厚度／內徑較大者</span><span class="ja" lang="ja" data-f="ja">クラッチディスクの厚さ／内径大</span></th><td class="n" data-f="std"><span class="nb">2.92–3.08 mm</span></td><td class="n" data-f="limit"><span class="nb">2.8 mm</span></td></tr>
+              <tr data-id="24-6.26"><th scope="row"><span data-f="zh">離合器鋼片變形量</span><span class="ja" lang="ja" data-f="ja">クラッチプレートの歪み</span></th><td class="n" data-f="std">—</td><td class="n" data-f="limit"><span class="nb">0.3 mm</span></td></tr>
+              <tr data-id="24-6.27"><th scope="row"><span data-f="zh">離合器外殼導套內徑</span><span class="ja" lang="ja" data-f="ja">クラッチアウタガイド内径</span></th><td class="n" data-f="std"><span class="nb">21.995–22.015 mm</span></td><td class="n" data-f="limit"><span class="nb">22.03 mm</span></td></tr>
+              <tr data-id="24-6.28"><th scope="row"><span data-f="zh">機油泵驅動鏈輪內徑</span><span class="ja" lang="ja" data-f="ja">オイルポンプドライブスプロケット内径</span></th><td class="n" data-f="std"><span class="nb">30.025–30.075 mm</span></td><td class="n" data-f="limit"><span class="nb">30.09 mm</span></td></tr>
+              <tr data-id="24-6.29"><th scope="row"><span data-f="zh">機油泵驅動鏈輪襯套內徑</span><span class="ja" lang="ja" data-f="ja">オイルポンプドライブスプロケットカラー内径</span></th><td class="n" data-f="std"><span class="nb">21.995–22.015 mm</span></td><td class="n" data-f="limit"><span class="nb">22.03 mm</span></td></tr>
+              <tr data-id="24-6.30"><th scope="row"><span data-f="zh">機油泵驅動鏈輪襯套外徑</span><span class="ja" lang="ja" data-f="ja">オイルポンプドライブスプロケットカラー外径</span></th><td class="n" data-f="std"><span class="nb">29.955–29.980 mm</span></td><td class="n" data-f="limit"><span class="nb">29.94 mm</span></td></tr>
+              <tr data-id="24-6.31"><th scope="row"><span data-f="zh">主軸外徑（離合器外殼處）</span><span class="ja" lang="ja" data-f="ja">メインシャフト外径(クラッチアウタ部)</span></th><td class="n" data-f="std"><span class="nb">21.980–21.990 mm</span></td><td class="n" data-f="limit"><span class="nb">21.97 mm</span></td></tr>
+            </tbody>
+          </table>
+        </section>
+        <section>
+          <h3>汽缸、活塞<span class="ja" lang="ja">シリンダ、ピストン</span></h3>
+          <p>手冊 24-7 頁</p>
+          <table class="spec t-spec">
+            <caption class="sr">汽缸、活塞</caption>
+            <thead><tr><th scope="col">項目</th><th scope="col">標準值</th><th scope="col">使用限度</th></tr></thead>
+            <tbody>
+              <tr data-id="24-7.1"><th scope="row"><span data-f="zh">汽缸／內徑</span><span class="ja" lang="ja" data-f="ja">シリンダ／内径</span></th><td class="n" data-f="std"><span class="nb">48.500–48.510 mm</span></td><td class="n" data-f="limit"><span class="nb">48.60 mm</span></td></tr>
+              <tr data-id="24-7.2"><th scope="row"><span data-f="zh">汽缸／上平面變形量</span><span class="ja" lang="ja" data-f="ja">シリンダ／上面歪み</span></th><td class="n" data-f="std">—</td><td class="n" data-f="limit"><span class="nb">0.05 mm</span></td></tr>
+              <tr data-id="24-7.3"><th scope="row"><span data-f="zh">汽缸／真圓度</span><span class="ja" lang="ja" data-f="ja">シリンダ／真円度</span></th><td class="n" data-f="std">—</td><td class="n" data-f="limit"><span class="nb">0.05 mm</span></td></tr>
+              <tr data-id="24-7.4"><th scope="row"><span data-f="zh">汽缸／圓筒度</span><span class="ja" lang="ja" data-f="ja">シリンダ／円筒度</span></th><td class="n" data-f="std">—</td><td class="n" data-f="limit"><span class="nb">0.05 mm</span></td></tr>
+              <tr data-id="24-7.5"><th scope="row"><span data-f="zh">活塞、活塞環、活塞銷／活塞外徑量測位置</span><span class="ja" lang="ja" data-f="ja">ピストン、ピストンリング、ピストンピン／ピストン外径測定位置</span></th><td><span data-f="std_zh">活塞裙部下緣往上 <span class="nb">8 mm</span> 處</span><span class="ja" lang="ja" data-f="std">スカート下端から<span class="nb">8 mm</span></span></td><td class="n" data-f="limit">—</td></tr>
+              <tr data-id="24-7.6"><th scope="row"><span data-f="zh">活塞、活塞環、活塞銷／活塞外徑</span><span class="ja" lang="ja" data-f="ja">ピストン、ピストンリング、ピストンピン／ピストン外径</span></th><td class="n" data-f="std"><span class="nb">48.470–48.490 mm</span></td><td class="n" data-f="limit"><span class="nb">48.35 mm</span></td></tr>
+              <tr data-id="24-7.7"><th scope="row"><span data-f="zh">活塞、活塞環、活塞銷／汽缸與活塞間隙</span><span class="ja" lang="ja" data-f="ja">ピストン、ピストンリング、ピストンピン／シリンダとピストンのすき間</span></th><td class="n" data-f="std"><span class="nb">0.01–0.04 mm</span></td><td class="n" data-f="limit"><span class="nb">0.1 mm</span></td></tr>
+              <tr data-id="24-7.8"><th scope="row"><span data-f="zh">活塞、活塞環、活塞銷／活塞銷孔內徑</span><span class="ja" lang="ja" data-f="ja">ピストン、ピストンリング、ピストンピン／ピストンピン穴内径</span></th><td class="n" data-f="std"><span class="nb">13.002–13.008 mm</span></td><td class="n" data-f="limit"><span class="nb">13.02 mm</span></td></tr>
+              <tr data-id="24-7.9"><th scope="row"><span data-f="zh">活塞、活塞環、活塞銷／活塞銷外徑</span><span class="ja" lang="ja" data-f="ja">ピストン、ピストンリング、ピストンピン／ピストンピン外径</span></th><td class="n" data-f="std"><span class="nb">12.994–13.000 mm</span></td><td class="n" data-f="limit"><span class="nb">12.98 mm</span></td></tr>
+              <tr data-id="24-7.10"><th scope="row"><span data-f="zh">活塞、活塞環、活塞銷／連桿小端內徑</span><span class="ja" lang="ja" data-f="ja">ピストン、ピストンリング、ピストンピン／コンロッド小端部の内径</span></th><td class="n" data-f="std"><span class="nb">13.016–13.034 mm</span></td><td class="n" data-f="limit"><span class="nb">13.05 mm</span></td></tr>
+              <tr data-id="24-7.11"><th scope="row"><span data-f="zh">活塞、活塞環、活塞銷／活塞與活塞銷間隙</span><span class="ja" lang="ja" data-f="ja">ピストン、ピストンリング、ピストンピン／ピストンとピストンピンのすき間</span></th><td class="n" data-f="std"><span class="nb">0.002–0.014 mm</span></td><td class="n" data-f="limit"><span class="nb">0.04 mm</span></td></tr>
+              <tr data-id="24-7.12"><th scope="row"><span data-f="zh">活塞、活塞環、活塞銷／連桿與活塞銷間隙</span><span class="ja" lang="ja" data-f="ja">ピストン、ピストンリング、ピストンピン／コンロッドとピストンピンのすき間</span></th><td class="n" data-f="std"><span class="nb">0.016–0.040 mm</span></td><td class="n" data-f="limit"><span class="nb">0.06 mm</span></td></tr>
+              <tr data-id="24-7.13"><th scope="row"><span data-f="zh">活塞、活塞環、活塞銷／活塞環開口間隙／第一道環</span><span class="ja" lang="ja" data-f="ja">ピストン、ピストンリング、ピストンピン／ピストンリング合い口すき間／トップ</span></th><td class="n" data-f="std"><span class="nb">0.10–0.25 mm</span></td><td class="n" data-f="limit"><span class="nb">0.45 mm</span></td></tr>
+              <tr data-id="24-7.14"><th scope="row"><span data-f="zh">活塞、活塞環、活塞銷／活塞環開口間隙／第二道環</span><span class="ja" lang="ja" data-f="ja">ピストン、ピストンリング、ピストンピン／ピストンリング合い口すき間／セカンド</span></th><td class="n" data-f="std"><span class="nb">0.21–0.36 mm</span></td><td class="n" data-f="limit"><span class="nb">0.5 mm</span></td></tr>
+              <tr data-id="24-7.15"><th scope="row"><span data-f="zh">活塞、活塞環、活塞銷／活塞環開口間隙／油環（側軌）</span><span class="ja" lang="ja" data-f="ja">ピストン、ピストンリング、ピストンピン／ピストンリング合い口すき間／オイル(サイドレール)</span></th><td class="n" data-f="std"><span class="nb">0.2–0.8 mm</span></td><td class="n" data-f="limit"><span class="nb">1.0 mm</span></td></tr>
+              <tr data-id="24-7.16"><th scope="row"><span data-f="zh">活塞、活塞環、活塞銷／活塞環與環槽間隙／第一道環</span><span class="ja" lang="ja" data-f="ja">ピストン、ピストンリング、ピストンピン／ピストンリングとリング溝のすき間／トップ</span></th><td class="n" data-f="std"><span class="nb">0.015–0.050 mm</span></td><td class="n" data-f="limit"><span class="nb">0.10 mm</span></td></tr>
+              <tr data-id="24-7.17"><th scope="row"><span data-f="zh">活塞、活塞環、活塞銷／活塞環與環槽間隙／第二道環</span><span class="ja" lang="ja" data-f="ja">ピストン、ピストンリング、ピストンピン／ピストンリングとリング溝のすき間／セカンド</span></th><td class="n" data-f="std"><span class="nb">0.015–0.050 mm</span></td><td class="n" data-f="limit"><span class="nb">0.10 mm</span></td></tr>
+              <tr data-id="24-7.18"><th scope="row"><span data-f="zh">活塞、活塞環、活塞銷／活塞環安裝方向（第一、第二道環）</span><span class="ja" lang="ja" data-f="ja">ピストン、ピストンリング、ピストンピン／ピストンリング取り付け方向(トップ、セカンド)</span></th><td><span data-f="std_zh">記號朝上安裝</span><span class="ja" lang="ja" data-f="std">マークを上に向けて取り付ける。</span></td><td class="n" data-f="limit">—</td></tr>
+              <tr data-id="24-7.19"><th scope="row"><span data-f="zh">連桿／曲柄銷油膜間隙</span><span class="ja" lang="ja" data-f="ja">コンロッド／クランクピンオイルクリアランス</span></th><td class="n" data-f="std"><span class="nb">0.028–0.046 mm</span></td><td class="n" data-f="limit"><span class="nb">0.05 mm</span></td></tr>
+              <tr data-id="24-7.20"><th scope="row"><span data-f="zh">連桿／大端側面間隙</span><span class="ja" lang="ja" data-f="ja">コンロッド／大端部サイドクリアランス</span></th><td class="n" data-f="std"><span class="nb">0.05–0.20 mm</span></td><td class="n" data-f="limit"><span class="nb">0.30 mm</span></td></tr>
+            </tbody>
+          </table>
+        </section>
+        <section>
+          <h3>曲軸、變速箱<span class="ja" lang="ja">クランクシャフト、トランスミッション</span></h3>
+          <p>手冊 24-8 頁</p>
+          <table class="spec t-spec">
+            <caption class="sr">曲軸、變速箱</caption>
+            <thead><tr><th scope="col">項目</th><th scope="col">標準值</th><th scope="col">使用限度</th></tr></thead>
+            <tbody>
+              <tr data-id="24-8.1"><th scope="row"><span data-f="zh">曲軸／偏擺</span><span class="ja" lang="ja" data-f="ja">クランクシャフト／振れ</span></th><td class="n" data-f="std">—</td><td class="n" data-f="limit"><span class="nb">0.05 mm</span></td></tr>
+              <tr data-id="24-8.2"><th scope="row"><span data-f="zh">曲軸／油膜間隙／主軸頸</span><span class="ja" lang="ja" data-f="ja">クランクシャフト／オイルクリアランス／メインジャーナル</span></th><td class="n" data-f="std"><span class="nb">0.022–0.040 mm</span></td><td class="n" data-f="limit"><span class="nb">0.06 mm</span></td></tr>
+              <tr data-id="24-8.3"><th scope="row"><span data-f="zh">變速箱／齒輪內徑／M5、6</span><span class="ja" lang="ja" data-f="ja">トランスミッション／ギヤ内径／M5, 6</span></th><td class="n" data-f="std"><span class="nb">25.000–25.021 mm</span></td><td class="n" data-f="limit"><span class="nb">25.05 mm</span></td></tr>
+              <tr data-id="24-8.4"><th scope="row"><span data-f="zh">變速箱／齒輪內徑／C1</span><span class="ja" lang="ja" data-f="ja">トランスミッション／ギヤ内径／C1</span></th><td class="n" data-f="std"><span class="nb">23.000–23.021 mm</span></td><td class="n" data-f="limit"><span class="nb">23.05 mm</span></td></tr>
+              <tr data-id="24-8.5"><th scope="row"><span data-f="zh">變速箱／齒輪內徑／C2、3、4</span><span class="ja" lang="ja" data-f="ja">トランスミッション／ギヤ内径／C2, 3, 4</span></th><td class="n" data-f="std"><span class="nb">28.000–28.021 mm</span></td><td class="n" data-f="limit"><span class="nb">28.05 mm</span></td></tr>
+              <tr data-id="24-8.6"><th scope="row"><span data-f="zh">變速箱／襯套外徑／M5、6</span><span class="ja" lang="ja" data-f="ja">トランスミッション／ブッシュ外径／M5, 6</span></th><td class="n" data-f="std"><span class="nb">24.959–24.980 mm</span></td><td class="n" data-f="limit"><span class="nb">24.92 mm</span></td></tr>
+              <tr data-id="24-8.7"><th scope="row"><span data-f="zh">變速箱／襯套外徑／C1</span><span class="ja" lang="ja" data-f="ja">トランスミッション／ブッシュ外径／C1</span></th><td class="n" data-f="std"><span class="nb">22.959–22.980 mm</span></td><td class="n" data-f="limit"><span class="nb">22.92 mm</span></td></tr>
+              <tr data-id="24-8.8"><th scope="row"><span data-f="zh">變速箱／襯套外徑／C2、3、4</span><span class="ja" lang="ja" data-f="ja">トランスミッション／ブッシュ外径／C2, 3, 4</span></th><td class="n" data-f="std"><span class="nb">27.959–27.980 mm</span></td><td class="n" data-f="limit"><span class="nb">27.92 mm</span></td></tr>
+              <tr data-id="24-8.9"><th scope="row"><span data-f="zh">變速箱／襯套內徑／M5</span><span class="ja" lang="ja" data-f="ja">トランスミッション／ブッシュ内径／M5</span><span class="warn" data-f="flag">原書印的就是這個數字，但下限比主軸外徑（<span class="nb">21.963–21.977 mm</span>）還小，和同表對不起來。</span></th><td class="n" data-f="std"><span class="nb">21.958–22.006 mm</span></td><td class="n" data-f="limit"><span class="nb">22.07 mm</span></td></tr>
+              <tr data-id="24-8.10"><th scope="row"><span data-f="zh">變速箱／襯套內徑／C1</span><span class="ja" lang="ja" data-f="ja">トランスミッション／ブッシュ内径／C1</span></th><td class="n" data-f="std"><span class="nb">20.020–20.041 mm</span></td><td class="n" data-f="limit"><span class="nb">20.10 mm</span></td></tr>
+              <tr data-id="24-8.11"><th scope="row"><span data-f="zh">變速箱／主軸外徑／M5 襯套處</span><span class="ja" lang="ja" data-f="ja">トランスミッション／メインシャフト外径／M5ブッシュ部</span></th><td class="n" data-f="std"><span class="nb">21.963–21.977 mm</span></td><td class="n" data-f="limit"><span class="nb">21.92 mm</span></td></tr>
+              <tr data-id="24-8.12"><th scope="row"><span data-f="zh">變速箱／副軸外徑／C1 襯套處</span><span class="ja" lang="ja" data-f="ja">トランスミッション／カウンタシャフト外径／C1ブッシュ部</span><span class="warn" data-f="flag">原書印的就是這個數字，但限度比標準值小了 <span class="nb">0.2 mm</span> 以上，和同表其他軸徑不相稱。</span></th><td class="n" data-f="std"><span class="nb">19.987–20.000 mm</span></td><td class="n" data-f="limit"><span class="nb">19.77 mm</span></td></tr>
+              <tr data-id="24-8.13"><th scope="row"><span data-f="zh">變速箱／齒輪與襯套間隙／M5、6 襯套處</span><span class="ja" lang="ja" data-f="ja">トランスミッション／ギヤとブッシュのすき間／M5, 6ブッシュ部</span></th><td class="n" data-f="std">—</td><td class="n" data-f="limit"><span class="nb">0.10 mm</span></td></tr>
+              <tr data-id="24-8.14"><th scope="row"><span data-f="zh">變速箱／齒輪與襯套間隙／C1、2、3、4 襯套處</span><span class="ja" lang="ja" data-f="ja">トランスミッション／ギヤとブッシュのすき間／C1, 2, 3, 4ブッシュ部</span></th><td class="n" data-f="std">—</td><td class="n" data-f="limit"><span class="nb">0.10 mm</span></td></tr>
+              <tr data-id="24-8.15"><th scope="row"><span data-f="zh">變速箱／軸與襯套間隙／M5 襯套處</span><span class="ja" lang="ja" data-f="ja">トランスミッション／シャフトとブッシュのすき間／M5ブッシュ部</span></th><td class="n" data-f="std">—</td><td class="n" data-f="limit"><span class="nb">0.15 mm</span></td></tr>
+              <tr data-id="24-8.16"><th scope="row"><span data-f="zh">變速箱／軸與襯套間隙／C1 襯套處</span><span class="ja" lang="ja" data-f="ja">トランスミッション／シャフトとブッシュのすき間／C1ブッシュ部</span></th><td class="n" data-f="std">—</td><td class="n" data-f="limit"><span class="nb">0.15 mm</span></td></tr>
+              <tr data-id="24-8.17"><th scope="row"><span data-f="zh">變速箱／換檔撥叉／叉爪厚度</span><span class="ja" lang="ja" data-f="ja">トランスミッション／シフトフォーク／爪の厚さ</span></th><td class="n" data-f="std"><span class="nb">5.93–6.00 mm</span></td><td class="n" data-f="limit"><span class="nb">5.60 mm</span></td></tr>
+              <tr data-id="24-8.18"><th scope="row"><span data-f="zh">變速箱／換檔撥叉／軸孔內徑</span><span class="ja" lang="ja" data-f="ja">トランスミッション／シフトフォーク／シャフト穴内径</span></th><td class="n" data-f="std"><span class="nb">12.000–12.021 mm</span></td><td class="n" data-f="limit"><span class="nb">12.04 mm</span></td></tr>
+              <tr data-id="24-8.19"><th scope="row"><span data-f="zh">變速箱／換檔撥叉軸外徑</span><span class="ja" lang="ja" data-f="ja">トランスミッション／シフトフォークシャフト外径</span></th><td class="n" data-f="std"><span class="nb">11.966–11.984 mm</span></td><td class="n" data-f="limit"><span class="nb">11.90 mm</span></td></tr>
+              <tr data-id="24-8.20"><th scope="row"><span data-f="zh">變速箱／換檔鼓軸頸外徑</span><span class="ja" lang="ja" data-f="ja">トランスミッション／シフトドラムジャーナル部外径</span></th><td class="n" data-f="std"><span class="nb">11.966–11.984 mm</span></td><td class="n" data-f="limit"><span class="nb">11.90 mm</span></td></tr>
+            </tbody>
+          </table>
+        </section>
+        <section>
+          <h3>前輪、前懸吊、轉向<span class="ja" lang="ja">フロントホイール、サスペンション、ステアリング</span></h3>
+          <p>手冊 24-9 頁</p>
+          <table class="spec t-spec">
+            <caption class="sr">前輪、前懸吊、轉向</caption>
+            <thead><tr><th scope="col">項目</th><th scope="col">標準值</th><th scope="col">使用限度</th></tr></thead>
+            <tbody>
+              <tr data-id="24-9.1"><th scope="row"><span data-f="zh">前輪胎／胎紋深度</span><span class="ja" lang="ja" data-f="ja">フロントタイヤ／溝深さ</span></th><td class="n" data-f="std">—</td><td class="n" data-f="limit"><span class="nb">1.5 mm</span></td></tr>
+              <tr data-id="24-9.2"><th scope="row"><span data-f="zh">前輪胎／胎壓／一人乘坐</span><span class="ja" lang="ja" data-f="ja">フロントタイヤ／空気圧／一名乗車</span></th><td class="n" data-f="std"><span class="nb">225 kPa</span> (<span class="nb">2.25 kgf/cm²</span>)</td><td class="n" data-f="limit">—</td></tr>
+              <tr data-id="24-9.3"><th scope="row"><span data-f="zh">前輪胎／胎壓／二人乘坐</span><span class="ja" lang="ja" data-f="ja">フロントタイヤ／空気圧／二名乗車</span></th><td class="n" data-f="std"><span class="nb">225 kPa</span> (<span class="nb">2.25 kgf/cm²</span>)</td><td class="n" data-f="limit">—</td></tr>
+              <tr data-id="24-9.4"><th scope="row"><span data-f="zh">前輪胎／種類</span><span class="ja" lang="ja" data-f="ja">フロントタイヤ／種類</span></th><td><span data-f="std_zh">BRIDGESTONE BT-<span class="nb">50F</span> RADIAL G，無內胎</span><span class="ja" lang="ja" data-f="std">ブリヂストン BT-<span class="nb">50F</span> RADIAL G チューブレス</span></td><td class="n" data-f="limit">—</td></tr>
+              <tr data-id="24-9.5"><th scope="row"><span data-f="zh">前輪胎／尺寸</span><span class="ja" lang="ja" data-f="ja">フロントタイヤ／サイズ</span></th><td class="n" data-f="std"><span class="nb">130/70ZR16M/C</span></td><td class="n" data-f="limit">—</td></tr>
+              <tr data-id="24-9.6"><th scope="row"><span data-f="zh">前輪軸偏擺</span><span class="ja" lang="ja" data-f="ja">フロントアクスルの振れ</span></th><td class="n" data-f="std">—</td><td class="n" data-f="limit"><span class="nb">0.20 mm</span></td></tr>
+              <tr data-id="24-9.7"><th scope="row"><span data-f="zh">前輪圈／輪框偏擺／縱向</span><span class="ja" lang="ja" data-f="ja">フロントホイール／リムの振れ／縦方向</span></th><td class="n" data-f="std">—</td><td class="n" data-f="limit"><span class="nb">2.0 mm</span></td></tr>
+              <tr data-id="24-9.8"><th scope="row"><span data-f="zh">前輪圈／輪框偏擺／橫向</span><span class="ja" lang="ja" data-f="ja">フロントホイール／リムの振れ／横方向</span></th><td class="n" data-f="std">—</td><td class="n" data-f="limit"><span class="nb">2.0 mm</span></td></tr>
+              <tr data-id="24-9.9"><th scope="row"><span data-f="zh">前輪圈／平衡配重</span><span class="ja" lang="ja" data-f="ja">フロントホイール／バランスウエイト</span></th><td class="n" data-f="std">—</td><td data-f="limit"><span class="nb">60 g</span>以下</td></tr>
+              <tr data-id="24-9.10"><th scope="row"><span data-f="zh">前叉／彈簧自由長度</span><span class="ja" lang="ja" data-f="ja">フロントフォーク／スプリング自由長</span></th><td class="n" data-f="std"><span class="nb">293.2 mm</span></td><td class="n" data-f="limit">—</td></tr>
+              <tr data-id="24-9.11"><th scope="row"><span data-f="zh">前叉／安裝方向</span><span class="ja" lang="ja" data-f="ja">フロントフォーク／取り付け方向</span></th><td><span data-f="std_zh">錐形的一端朝下</span><span class="ja" lang="ja" data-f="std">テーパ部を下に向ける</span></td><td class="n" data-f="limit">—</td></tr>
+              <tr data-id="24-9.12"><th scope="row"><span data-f="zh">前叉／油量</span><span class="ja" lang="ja" data-f="ja">フロントフォーク／オイル量</span></th><td class="n" data-f="std"><span class="nb">460±2.5 cm³</span></td><td class="n" data-f="limit">—</td></tr>
+              <tr data-id="24-9.13"><th scope="row"><span data-f="zh">前叉／油面高度</span><span class="ja" lang="ja" data-f="ja">フロントフォーク／オイルレベル</span></th><td class="n" data-f="std"><span class="nb">112 mm</span></td><td class="n" data-f="limit">—</td></tr>
+              <tr data-id="24-9.14"><th scope="row"><span data-f="zh">前叉／油品</span><span class="ja" lang="ja" data-f="ja">フロントフォーク／油種</span></th><td><span data-f="std_zh">Honda Ultra Cushion Oil 10 號</span><span class="ja" lang="ja" data-f="std">Honda ウルトラクッションオイル10号</span></td><td class="n" data-f="limit">—</td></tr>
+              <tr data-id="24-9.15"><th scope="row"><span data-f="zh">前叉／內管彎曲量</span><span class="ja" lang="ja" data-f="ja">フロントフォーク／チューブの曲がり</span></th><td class="n" data-f="std">—</td><td class="n" data-f="limit"><span class="nb">0.2 mm</span></td></tr>
+              <tr data-id="24-9.16"><th scope="row"><span data-f="zh">轉向起動荷重</span><span class="ja" lang="ja" data-f="ja">ステアリング起動荷重</span></th><td class="n" data-f="std"><span class="nb">1.0–1.5 kgf</span></td><td class="n" data-f="limit">—</td></tr>
+            </tbody>
+          </table>
+        </section>
+        <section>
+          <h3>後輪、後懸吊<span class="ja" lang="ja">リヤホイール、サスペンション</span></h3>
+          <p>手冊 24-9 頁</p>
+          <table class="spec t-spec">
+            <caption class="sr">後輪、後懸吊</caption>
+            <thead><tr><th scope="col">項目</th><th scope="col">標準值</th><th scope="col">使用限度</th></tr></thead>
+            <tbody>
+              <tr data-id="24-9.17"><th scope="row"><span data-f="zh">後輪胎／胎紋深度</span><span class="ja" lang="ja" data-f="ja">リヤタイヤ／溝深さ</span></th><td class="n" data-f="std">—</td><td class="n" data-f="limit"><span class="nb">2.0 mm</span></td></tr>
+              <tr data-id="24-9.18"><th scope="row"><span data-f="zh">後輪胎／胎壓／一人乘坐</span><span class="ja" lang="ja" data-f="ja">リヤタイヤ／空気圧／一名乗車</span></th><td class="n" data-f="std"><span class="nb">250 kPa</span> (<span class="nb">2.50 kgf/cm²</span>)</td><td class="n" data-f="limit">—</td></tr>
+              <tr data-id="24-9.19"><th scope="row"><span data-f="zh">後輪胎／胎壓／二人乘坐</span><span class="ja" lang="ja" data-f="ja">リヤタイヤ／空気圧／二名乗車</span></th><td class="n" data-f="std"><span class="nb">250 kPa</span> (<span class="nb">2.50 kgf/cm²</span>)</td><td class="n" data-f="limit">—</td></tr>
+              <tr data-id="24-9.20"><th scope="row"><span data-f="zh">後輪胎／種類</span><span class="ja" lang="ja" data-f="ja">リヤタイヤ／種類</span></th><td><span data-f="std_zh">BRIDGESTONE BT-<span class="nb">50R</span> RADIAL G，無內胎</span><span class="ja" lang="ja" data-f="std">ブリヂストン BT-<span class="nb">50R</span> RADIAL G チューブレス</span></td><td class="n" data-f="limit">—</td></tr>
+              <tr data-id="24-9.21"><th scope="row"><span data-f="zh">後輪胎／尺寸</span><span class="ja" lang="ja" data-f="ja">リヤタイヤ／サイズ</span></th><td class="n" data-f="std"><span class="nb">180/55ZR17M/C</span></td><td class="n" data-f="limit">—</td></tr>
+              <tr data-id="24-9.22"><th scope="row"><span data-f="zh">後輪軸偏擺</span><span class="ja" lang="ja" data-f="ja">リヤアクスルの振れ</span></th><td class="n" data-f="std">—</td><td class="n" data-f="limit"><span class="nb">0.20 mm</span></td></tr>
+              <tr data-id="24-9.23"><th scope="row"><span data-f="zh">後輪圈／輪框偏擺／縱向</span><span class="ja" lang="ja" data-f="ja">リヤホイール／リムの振れ／縦方向</span></th><td class="n" data-f="std">—</td><td class="n" data-f="limit"><span class="nb">2.0 mm</span></td></tr>
+              <tr data-id="24-9.24"><th scope="row"><span data-f="zh">後輪圈／輪框偏擺／橫向</span><span class="ja" lang="ja" data-f="ja">リヤホイール／リムの振れ／横方向</span></th><td class="n" data-f="std">—</td><td class="n" data-f="limit"><span class="nb">2.0 mm</span></td></tr>
+              <tr data-id="24-9.25"><th scope="row"><span data-f="zh">後輪圈／平衡配重</span><span class="ja" lang="ja" data-f="ja">リヤホイール／バランスウエイト</span></th><td class="n" data-f="std">—</td><td data-f="limit"><span class="nb">60 g</span>以下</td></tr>
+              <tr data-id="24-9.26"><th scope="row"><span data-f="zh">傳動鏈條／鬆緊</span><span class="ja" lang="ja" data-f="ja">ドライブチェーン／遊び</span></th><td class="n" data-f="std"><span class="nb">25–35 mm</span></td><td class="n" data-f="limit">—</td></tr>
+              <tr data-id="24-9.27"><th scope="row"><span data-f="zh">傳動鏈條／規格／節數</span><span class="ja" lang="ja" data-f="ja">ドライブチェーン／サイズ／リンク数</span></th><td class="n" data-f="std">DID <span class="nb">520 V6-110LE</span></td><td class="n" data-f="limit">—</td></tr>
+              <tr data-id="24-9.28"><th scope="row"><span data-f="zh">傳動鏈條／規格／節數</span><span class="ja" lang="ja" data-f="ja">ドライブチェーン／サイズ／リンク数</span></th><td class="n" data-f="std">RK <span class="nb">520 SMOZ10S-110LE</span></td><td class="n" data-f="limit">—</td></tr>
+              <tr data-id="24-9.29"><th scope="row"><span data-f="zh">鏈條滑塊厚度</span><span class="ja" lang="ja" data-f="ja">ドライブチェーンスライダの厚さ</span></th><td class="n" data-f="std">—</td><td><span data-f="limit_zh">到磨耗限度記號為止</span><span class="ja" lang="ja" data-f="limit">摩耗限界マークまで</span></td></tr>
+            </tbody>
+          </table>
+        </section>
+        <section>
+          <h3>煞車系統<span class="ja" lang="ja">ブレーキ装置</span></h3>
+          <p>手冊 24-10 頁</p>
+          <table class="spec t-spec">
+            <caption class="sr">煞車系統</caption>
+            <thead><tr><th scope="col">項目</th><th scope="col">標準值</th><th scope="col">使用限度</th></tr></thead>
+            <tbody>
+              <tr data-id="24-10.1"><th scope="row"><span data-f="zh">前煞車／拉桿游隙</span><span class="ja" lang="ja" data-f="ja">フロントブレーキ／レバーの遊び</span></th><td class="n" data-f="std"><span class="nb">20–30 mm</span></td><td class="n" data-f="limit">—</td></tr>
+              <tr data-id="24-10.2"><th scope="row"><span data-f="zh">前煞車／建議煞車油</span><span class="ja" lang="ja" data-f="ja">フロントブレーキ／推奨ブレーキ液</span></th><td class="n" data-f="std">DOT4</td><td class="n" data-f="limit">—</td></tr>
+              <tr data-id="24-10.3"><th scope="row"><span data-f="zh">前煞車／來令片厚度</span><span class="ja" lang="ja" data-f="ja">フロントブレーキ／パッドの厚さ</span></th><td class="n" data-f="std">—</td><td><span data-f="limit_zh">到磨耗限度溝為止</span><span class="ja" lang="ja" data-f="limit">摩耗限界溝まで</span></td></tr>
+              <tr data-id="24-10.4"><th scope="row"><span data-f="zh">前煞車／碟盤厚度</span><span class="ja" lang="ja" data-f="ja">フロントブレーキ／ディスクの厚さ</span></th><td class="n" data-f="std"><span class="nb">4.5 mm</span></td><td class="n" data-f="limit"><span class="nb">3.5 mm</span></td></tr>
+              <tr data-id="24-10.5"><th scope="row"><span data-f="zh">前煞車／碟盤偏擺</span><span class="ja" lang="ja" data-f="ja">フロントブレーキ／ディスクの振れ</span></th><td class="n" data-f="std">—</td><td class="n" data-f="limit"><span class="nb">0.3 mm</span></td></tr>
+              <tr data-id="24-10.6"><th scope="row"><span data-f="zh">前煞車／總泵內徑</span><span class="ja" lang="ja" data-f="ja">フロントブレーキ／マスタシリンダ内径</span></th><td class="n" data-f="std"><span class="nb">11.000–11.043 mm</span></td><td class="n" data-f="limit"><span class="nb">11.06 mm</span></td></tr>
+              <tr data-id="24-10.7"><th scope="row"><span data-f="zh">前煞車／總泵活塞外徑</span><span class="ja" lang="ja" data-f="ja">フロントブレーキ／マスタピストン外径</span><span class="warn" data-f="flag">原書印的就是這個數字，但限度比標準值小很多，和後煞車總泵活塞那一列不相稱。</span></th><td class="n" data-f="std"><span class="nb">10.957–10.984 mm</span></td><td class="n" data-f="limit"><span class="nb">10.88 mm</span></td></tr>
+              <tr data-id="24-10.8"><th scope="row"><span data-f="zh">前煞車／卡鉗缸內徑／A（大徑側）</span><span class="ja" lang="ja" data-f="ja">フロントブレーキ／キャリパシリンダ内径／A(大径側)</span></th><td class="n" data-f="std"><span class="nb">30.230–30.280 mm</span></td><td class="n" data-f="limit"><span class="nb">30.29 mm</span></td></tr>
+              <tr data-id="24-10.9"><th scope="row"><span data-f="zh">前煞車／卡鉗缸內徑／B（小徑側）</span><span class="ja" lang="ja" data-f="ja">フロントブレーキ／キャリパシリンダ内径／B(小径側)</span></th><td class="n" data-f="std"><span class="nb">27.000–27.050 mm</span></td><td class="n" data-f="limit"><span class="nb">27.06 mm</span></td></tr>
+              <tr data-id="24-10.10"><th scope="row"><span data-f="zh">前煞車／卡鉗活塞外徑／A（大徑側）</span><span class="ja" lang="ja" data-f="ja">フロントブレーキ／キャリパピストン外径／A(大径側)</span></th><td class="n" data-f="std"><span class="nb">30.148–30.198 mm</span></td><td class="n" data-f="limit"><span class="nb">30.14 mm</span></td></tr>
+              <tr data-id="24-10.11"><th scope="row"><span data-f="zh">前煞車／卡鉗活塞外徑／B（小徑側）</span><span class="ja" lang="ja" data-f="ja">フロントブレーキ／キャリパピストン外径／B(小径側)</span></th><td class="n" data-f="std"><span class="nb">26.918–26.968 mm</span></td><td class="n" data-f="limit"><span class="nb">26.91 mm</span></td></tr>
+              <tr data-id="24-10.12"><th scope="row"><span data-f="zh">後煞車／踏板游隙</span><span class="ja" lang="ja" data-f="ja">リヤブレーキ／ペダルの遊び</span></th><td class="n" data-f="std"><span class="nb">10–20 mm</span></td><td class="n" data-f="limit">—</td></tr>
+              <tr data-id="24-10.13"><th scope="row"><span data-f="zh">後煞車／建議煞車油</span><span class="ja" lang="ja" data-f="ja">リヤブレーキ／推奨ブレーキ液</span></th><td class="n" data-f="std">DOT4</td><td class="n" data-f="limit">—</td></tr>
+              <tr data-id="24-10.14"><th scope="row"><span data-f="zh">後煞車／來令片厚度</span><span class="ja" lang="ja" data-f="ja">リヤブレーキ／パッドの厚さ</span></th><td class="n" data-f="std">—</td><td><span data-f="limit_zh">到磨耗限度溝為止</span><span class="ja" lang="ja" data-f="limit">摩耗限界溝まで</span></td></tr>
+              <tr data-id="24-10.15"><th scope="row"><span data-f="zh">後煞車／碟盤厚度</span><span class="ja" lang="ja" data-f="ja">リヤブレーキ／ディスクの厚さ</span></th><td class="n" data-f="std"><span class="nb">5.0 mm</span></td><td class="n" data-f="limit"><span class="nb">4.0 mm</span></td></tr>
+              <tr data-id="24-10.16"><th scope="row"><span data-f="zh">後煞車／碟盤偏擺</span><span class="ja" lang="ja" data-f="ja">リヤブレーキ／ディスクの振れ</span></th><td class="n" data-f="std">—</td><td class="n" data-f="limit"><span class="nb">0.3 mm</span></td></tr>
+              <tr data-id="24-10.17"><th scope="row"><span data-f="zh">後煞車／總泵內徑</span><span class="ja" lang="ja" data-f="ja">リヤブレーキ／マスタシリンダ内径</span></th><td class="n" data-f="std"><span class="nb">12.700–12.743 mm</span></td><td class="n" data-f="limit"><span class="nb">12.755 mm</span></td></tr>
+              <tr data-id="24-10.18"><th scope="row"><span data-f="zh">後煞車／總泵活塞外徑</span><span class="ja" lang="ja" data-f="ja">リヤブレーキ／マスタピストン外径</span></th><td class="n" data-f="std"><span class="nb">12.657–12.684 mm</span></td><td class="n" data-f="limit"><span class="nb">12.645 mm</span></td></tr>
+              <tr data-id="24-10.19"><th scope="row"><span data-f="zh">後煞車／卡鉗缸內徑</span><span class="ja" lang="ja" data-f="ja">リヤブレーキ／キャリパシリンダ内径</span></th><td class="n" data-f="std"><span class="nb">38.180–38.230 mm</span></td><td class="n" data-f="limit"><span class="nb">38.24 mm</span></td></tr>
+              <tr data-id="24-10.20"><th scope="row"><span data-f="zh">後煞車／卡鉗活塞外徑</span><span class="ja" lang="ja" data-f="ja">リヤブレーキ／キャリパピストン外径</span></th><td class="n" data-f="std"><span class="nb">38.098–38.148 mm</span></td><td class="n" data-f="limit"><span class="nb">38.09 mm</span></td></tr>
+            </tbody>
+          </table>
+        </section>
+        <section>
+          <h3>電瓶、充電系統<span class="ja" lang="ja">バッテリ、充電装置</span></h3>
+          <p>手冊 24-10 頁</p>
+          <table class="spec t-spec">
+            <caption class="sr">電瓶、充電系統</caption>
+            <thead><tr><th scope="col">項目</th><th scope="col">標準值</th><th scope="col">使用限度</th></tr></thead>
+            <tbody>
+              <tr data-id="24-10.21"><th scope="row"><span data-f="zh">電瓶／容量</span><span class="ja" lang="ja" data-f="ja">バッテリ／容量</span></th><td class="n" data-f="std"><span class="nb">12V-6AH</span></td><td class="n" data-f="limit">—</td></tr>
+              <tr data-id="24-10.22"><th scope="row"><span data-f="zh">電瓶／漏電電流</span><span class="ja" lang="ja" data-f="ja">バッテリ／リーク電流</span></th><td data-f="std"><span class="nb">0.1mA</span>以下</td><td class="n" data-f="limit">—</td></tr>
+              <tr data-id="24-10.23"><th scope="row"><span data-f="zh">電瓶／充電電流／時間／（快充）</span><span class="ja" lang="ja" data-f="ja">バッテリ／充電電流／時間／(急速)</span></th><td class="n" data-f="std"><span class="nb">3.0A/1h</span></td><td class="n" data-f="limit">—</td></tr>
+              <tr data-id="24-10.24"><th scope="row"><span data-f="zh">電瓶／充電電流／時間／（標準）</span><span class="ja" lang="ja" data-f="ja">バッテリ／充電電流／時間／(標準)</span></th><td class="n" data-f="std"><span class="nb">0.6A/5–10h</span></td><td class="n" data-f="limit">—</td></tr>
+              <tr data-id="24-10.25"><th scope="row"><span data-f="zh">整流穩壓器／形式</span><span class="ja" lang="ja" data-f="ja">レギュレート／レクチファイヤ／形式</span></th><td><span data-f="std_zh">三相交流全波整流，SCR 短路式</span><span class="ja" lang="ja" data-f="std">三相交流全波整流SCR短絡方式</span></td><td class="n" data-f="limit">—</td></tr>
+              <tr data-id="24-10.26"><th scope="row"><span data-f="zh">整流穩壓器／調節電壓</span><span class="ja" lang="ja" data-f="ja">レギュレート／レクチファイヤ／制御電圧</span></th><td class="n" data-f="std"><span class="nb">14.5–15.3 V/5,000 rpm</span></td><td class="n" data-f="limit">—</td></tr>
+              <tr data-id="24-10.27"><th scope="row"><span data-f="zh">發電機／形式</span><span class="ja" lang="ja" data-f="ja">ACジェネレータ／形式</span></th><td data-f="std">三相交流式</td><td class="n" data-f="limit">—</td></tr>
+              <tr data-id="24-10.28"><th scope="row"><span data-f="zh">發電機／輸出功率</span><span class="ja" lang="ja" data-f="ja">ACジェネレータ／出力</span></th><td class="n" data-f="std"><span class="nb">270 W/5,000 rpm</span></td><td class="n" data-f="limit">—</td></tr>
+              <tr data-id="24-10.29"><th scope="row"><span data-f="zh">發電機／充電線圈電阻</span><span class="ja" lang="ja" data-f="ja">ACジェネレータ／チャージングコイル抵抗値</span></th><td class="n" data-f="std"><span class="nb">0.1–0.5 Ω</span></td><td class="n" data-f="limit">—</td></tr>
+            </tbody>
+          </table>
+        </section>
+        <section>
+          <h3>點火系統<span class="ja" lang="ja">点火装置</span></h3>
+          <p>手冊 24-11 頁</p>
+          <table class="spec t-spec">
+            <caption class="sr">點火系統</caption>
+            <thead><tr><th scope="col">項目</th><th scope="col">標準值</th><th scope="col">使用限度</th></tr></thead>
+            <tbody>
+              <tr data-id="24-11.1"><th scope="row"><span data-f="zh">火星塞／標準</span><span class="ja" lang="ja" data-f="ja">スパークプラグ／標準</span></th><td class="n" data-f="std">CR<span class="nb">9EH9</span> (NGK) U<span class="nb">27FER9</span> (DENSO)</td><td class="n" data-f="limit">—</td></tr>
+              <tr data-id="24-11.2"><th scope="row"><span data-f="zh">火星塞／選用品（以低速行駛為主時）</span><span class="ja" lang="ja" data-f="ja">スパークプラグ／OP(低速を主体とした走行時)</span></th><td class="n" data-f="std">CR<span class="nb">8EH9</span> (NGK) U<span class="nb">24FER9</span> (DENSO)</td><td class="n" data-f="limit">—</td></tr>
+              <tr data-id="24-11.3"><th scope="row"><span data-f="zh">火星塞／間隙</span><span class="ja" lang="ja" data-f="ja">スパークプラグ／点火すき間</span></th><td class="n" data-f="std"><span class="nb">0.8–0.9 mm</span></td><td class="n" data-f="limit">—</td></tr>
+              <tr data-id="24-11.4"><th scope="row"><span data-f="zh">點火方式</span><span class="ja" lang="ja" data-f="ja">点火方式</span></th><td><span data-f="std_zh">全晶體式電瓶點火</span><span class="ja" lang="ja" data-f="std">フルトランジスタ式バッテリ点火</span></td><td class="n" data-f="limit">—</td></tr>
+              <tr data-id="24-11.5"><th scope="row"><span data-f="zh">點火正時</span><span class="ja" lang="ja" data-f="ja">点火時期</span></th><td class="n" data-f="std">BTDC <span class="nb">10°/1,600 rpm</span></td><td class="n" data-f="limit">—</td></tr>
+              <tr data-id="24-11.6"><th scope="row"><span data-f="zh">點火線圈／形式</span><span class="ja" lang="ja" data-f="ja">イグニッションコイル／形式</span></th><td class="n" data-f="std">MP10</td><td class="n" data-f="limit">—</td></tr>
+              <tr data-id="24-11.7"><th scope="row"><span data-f="zh">點火線圈／峰值電壓</span><span class="ja" lang="ja" data-f="ja">イグニッションコイル／ピーク電圧</span></th><td data-f="std"><span class="nb">100V</span>以上</td><td class="n" data-f="limit">—</td></tr>
+              <tr data-id="24-11.8"><th scope="row"><span data-f="zh">脈衝產生器／電阻值（<span class="nb">20℃</span>）</span><span class="ja" lang="ja" data-f="ja">パルスジェネレータ／抵抗値(<span class="nb">20℃</span>)</span></th><td class="n" data-f="std"><span class="nb">495–605 Ω</span></td><td class="n" data-f="limit">—</td></tr>
+              <tr data-id="24-11.9"><th scope="row"><span data-f="zh">脈衝產生器／峰值電壓</span><span class="ja" lang="ja" data-f="ja">パルスジェネレータ／ピーク電圧</span></th><td data-f="std"><span class="nb">0.7V</span>以上</td><td class="n" data-f="limit">—</td></tr>
+            </tbody>
+          </table>
+        </section>
+        <section>
+          <h3>啟動系統<span class="ja" lang="ja">始動装置</span></h3>
+          <p>手冊 24-11 頁</p>
+          <table class="spec t-spec">
+            <caption class="sr">啟動系統</caption>
+            <thead><tr><th scope="col">項目</th><th scope="col">標準值</th><th scope="col">使用限度</th></tr></thead>
+            <tbody>
+              <tr data-id="24-11.10"><th scope="row"><span data-f="zh">啟動馬達碳刷長度</span><span class="ja" lang="ja" data-f="ja">スタータモータブラシ長さ</span></th><td class="n" data-f="std"><span class="nb">11.00–11.05 mm</span></td><td class="n" data-f="limit"><span class="nb">4.5 mm</span></td></tr>
+            </tbody>
+          </table>
+        </section>
+        <section>
+          <h3>燈具、儀表、開關<span class="ja" lang="ja">ライト、メータ、スイッチ</span></h3>
+          <p>手冊 24-11 頁</p>
+          <table class="spec t-spec">
+            <caption class="sr">燈具、儀表、開關</caption>
+            <thead><tr><th scope="col">項目</th><th scope="col">標準值</th><th scope="col">使用限度</th></tr></thead>
+            <tbody>
+              <tr data-id="24-11.11"><th scope="row"><span data-f="zh">保險絲／主保險絲</span><span class="ja" lang="ja" data-f="ja">ヒューズ／メイン</span></th><td class="n" data-f="std"><span class="nb">30 A</span></td><td class="n" data-f="limit">—</td></tr>
+              <tr data-id="24-11.12"><th scope="row"><span data-f="zh">保險絲／副保險絲</span><span class="ja" lang="ja" data-f="ja">ヒューズ／サブ</span></th><td class="n" data-f="std"><span class="nb">10A×5</span></td><td class="n" data-f="limit">—</td></tr>
+              <tr data-id="24-11.13"><th scope="row"><span data-f="zh">燈泡／頭燈</span><span class="ja" lang="ja" data-f="ja">バルブ／ヘッドライト</span></th><td class="n" data-f="std"><span class="nb">12 V-60/55 W</span></td><td class="n" data-f="limit">—</td></tr>
+              <tr data-id="24-11.14"><th scope="row"><span data-f="zh">燈泡／煞車燈／尾燈</span><span class="ja" lang="ja" data-f="ja">バルブ／ブレーキ／テールライト</span></th><td class="n" data-f="std"><span class="nb">12V-18/5W × 2</span></td><td class="n" data-f="limit">—</td></tr>
+              <tr data-id="24-11.15"><th scope="row"><span data-f="zh">燈泡／前方向燈／定位燈</span><span class="ja" lang="ja" data-f="ja">バルブ／フロントウィンカ／ポジションライト</span></th><td class="n" data-f="std"><span class="nb">12V-18/5W × 2</span></td><td class="n" data-f="limit">—</td></tr>
+              <tr data-id="24-11.16"><th scope="row"><span data-f="zh">燈泡／後方向燈</span><span class="ja" lang="ja" data-f="ja">バルブ／リヤウィンカライト</span></th><td class="n" data-f="std"><span class="nb">12V-15W × 2</span></td><td class="n" data-f="limit">—</td></tr>
+              <tr data-id="24-11.17"><th scope="row"><span data-f="zh">燈泡／儀表照明燈</span><span class="ja" lang="ja" data-f="ja">バルブ／メータ照明ライト</span></th><td class="n" data-f="std"><span class="nb">12 V-1.7 W × 3</span></td><td class="n" data-f="limit">—</td></tr>
+              <tr data-id="24-11.18"><th scope="row"><span data-f="zh">燈泡／方向燈指示燈</span><span class="ja" lang="ja" data-f="ja">バルブ／ウィンカパイロットランプ</span></th><td class="n" data-f="std"><span class="nb">12 V-1.7 W × 2</span></td><td class="n" data-f="limit">—</td></tr>
+              <tr data-id="24-11.19"><th scope="row"><span data-f="zh">燈泡／遠光指示燈</span><span class="ja" lang="ja" data-f="ja">バルブ／ハイビームパイロットランプ</span></th><td class="n" data-f="std"><span class="nb">12 V-1.7 W</span></td><td class="n" data-f="limit">—</td></tr>
+              <tr data-id="24-11.20"><th scope="row"><span data-f="zh">燈泡／空檔指示燈</span><span class="ja" lang="ja" data-f="ja">バルブ／ニュートラルパイロットランプ</span></th><td class="n" data-f="std"><span class="nb">12 V-1.7 W</span></td><td class="n" data-f="limit">—</td></tr>
+              <tr data-id="24-11.21"><th scope="row"><span data-f="zh">燈泡／水溫／機油壓力指示燈</span><span class="ja" lang="ja" data-f="ja">バルブ／水温／オイルプレッシャインジケータランプ</span></th><td class="n" data-f="std"><span class="nb">12 V-1.7 W</span></td><td class="n" data-f="limit">—</td></tr>
+            </tbody>
+          </table>
+        </section>
+        <!-- /gen:spec -->
+      </div>
+
+      <div class="none" id="none" hidden>
+        <p>找不到符合的項目，換個字試試。</p>
+        <button class="plain" id="clear" type="button">清除搜尋</button>
+      </div>
+
+      <section id="sources">
+        <h2>資料來源</h2>
+        <p>鎖緊扭力與整備規格出自 Honda 原廠維修手冊（サービスマニュアル，ホーネット CB250F（T〜3），本田技研工業 平成 15 年 4 月）的追補版（3），適用車架號碼 MC31-1300001 起。定期更換與定期檢查出自同一本手冊的追補版（Y），適用 MC31-1200001 起。</p>
+        <p>每一個數字都是由 AI 判讀手冊的掃描頁抄下來的。一共抄了三次，三次互不參考，再用程式逐筆比對，三份一致才放上來；AI 判讀仍可能出錯，動手前請對照原廠手冊正本。數字照手冊印的抄，沒有換算，也沒有補上手冊沒寫的數字。</p>
+        <p>有 4 列的數字原書印得很清楚，但和同一張表的其他數字不相稱，這裡照原書列出並加上提醒。風扇馬達螺絲那一列原書印的扭力不合理，扭力欄不列數字，原書印的數字寫在提醒裡。定期檢查表的火星塞那一格，原書寫的是「プラグキャップ」，這裡當作火星塞間隙，原文照樣保留。</p>
+        <p>機油的品名和更換時機，維修手冊和車主手冊寫的不一樣。這一頁照維修手冊，車主手冊的寫法見<a href="specs.html#maintenance">車輛規格頁</a>。</p>
+      </section>
+    </div>
+    <!-- 回到頂端：捲到下面才出現，只靠樣式，不用程式 -->
+    <div class="totop"><a href="#top" aria-label="回到頂端" title="回到頂端"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 15l7-7 7 7"/></svg></a></div>
+  </main>
+
+  <footer class="foot">保養整備數據依 Honda 原廠維修手冊整理，動手之前請對照手冊正本。訂料前請以原廠資料為準。</footer>
+
+  <script src="service.js?v=170ae150d1"></script>
+  <script src="site.js?v=c27658ef9d"></script>
+</body>
+</html>

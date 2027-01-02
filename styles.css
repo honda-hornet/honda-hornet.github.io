@@ -126,6 +126,13 @@ button { font: inherit; color: inherit; }
 .hits .none, .hits .more { margin: 0; padding: 0.6rem 0.75rem; color: var(--steel); font-size: 0.8125rem; }
 .hits .more { border-top: 1px solid var(--rule); }
 
+/* 四頁共用的提示「其他頁也找得到」，內容由 site.js 填 */
+.also { margin: 0 0 0.6rem; color: var(--steel); font-size: 0.8125rem; }
+.search .also { margin: 0.3rem 0 0; }
+.also a, .sheet .also a { display: inline-block; margin-right: 0.8rem; color: var(--ink); text-underline-offset: 0.18em; }
+/* 提示插在結果上面時，瀏覽器不要為了留住結果的位置而往下捲，不然提示會躲到搜尋列後面 */
+.q .sheet, .bolts .sheet { overflow-anchor: none; }
+
 .explode { display: flex; align-items: center; gap: 0.6rem; margin-left: auto; }
 .explode label { font-weight: 700; white-space: nowrap; }
 .explode input { width: clamp(7rem, 14vw, 12rem); accent-color: var(--marker); cursor: pointer; }
@@ -315,7 +322,7 @@ body:not(.doc) .foot { white-space: nowrap; overflow-x: auto; scrollbar-width: n
   body.no3d { grid-template-rows: auto auto minmax(0, 1fr) auto; }
   body.no3d .no3d-msg { position: static; width: auto; margin: 0.75rem; }
   .bar { flex-wrap: wrap; gap: 0.5rem; padding: 0.5rem 0.75rem; }
-  .bar .plain { padding-left: 0.55rem; padding-right: 0.55rem; }   /* 連結有三個，按鈕窄一點才排得進原本的列數 */
+  .bar .plain { padding-left: 0.55rem; padding-right: 0.55rem; }   /* 按鈕窄一點才排得進原本的列數 */
   .brand p, .hint { display: none; }
   .wm { font-size: 1.25rem; }   /* 標誌小一號，頁首才不會比原本多一列 */
   .search { order: 3; flex-basis: 100%; max-width: none; }
@@ -325,12 +332,17 @@ body:not(.doc) .foot { white-space: nowrap; overflow-x: auto; scrollbar-width: n
   .reset { top: 0.6rem; right: 0.6rem; }
 }
 
-/* 視窗不寬的桌機：工具列有三個連結加滑桿，副標收起來、間距縮小，搜尋框才不會被擠扁 */
-@media (min-width: 821px) and (max-width: 1120px) {
+/* 視窗不寬的桌機：工具列有四個按鈕加滑桿，副標收起來、間距縮小，搜尋框才不會被擠扁 */
+@media (min-width: 821px) and (max-width: 1200px) {
   body:not(.doc) .bar { gap: 0.6rem; }
   body:not(.doc) .brand p { display: none; }
   body:not(.doc) .wm { font-size: 1.25rem; }
   body:not(.doc) .bar .plain { padding-left: 0.55rem; padding-right: 0.55rem; }
+}
+/* 再窄一點就排不下了：搜尋框自己佔一整列 */
+@media (min-width: 821px) and (max-width: 999px) {
+  body:not(.doc) .bar { flex-wrap: wrap; }
+  body:not(.doc) .search { order: 3; flex-basis: 100%; max-width: none; }
 }
 
 /* 面板窄的時候（手機，以及視窗不寬時的右側面板）：料號欄只留剛好放得下料號的寬度，多的讓給品名 */
@@ -349,15 +361,38 @@ body:not(.doc) .foot { white-space: nowrap; overflow-x: auto; scrollbar-width: n
 /* ---------- 車輛規格頁（specs.html） ----------
    會捲動的文件頁，不是 3D 那種滿版格局。每一段是一張型錄內頁：黑色標題條加細線表格。 */
 a.plain { display: inline-block; color: inherit; text-decoration: none; }
-/* 很窄的手機：滑桿再短一點，「車輛規格」和炸開滑桿才排得進同一列 */
-@media (max-width: 340px) {
-  .explode input { width: 5.5rem; }
+/* 手機：首頁的按鈕再窄一點，最後兩個連結和炸開滑桿才排得進同一列；滑桿最短 5rem，有空位就拉長 */
+@media (max-width: 430px) {
+  body:not(.doc) .bar .plain { padding-left: 0.35rem; padding-right: 0.35rem; }
+  .explode { flex: 1; }
+  .explode input { flex: 1; width: 5rem; min-width: 5rem; }
 }
 
 body.doc { display: block; height: auto; overflow: visible; }
 .doc .bar { position: sticky; top: 0; z-index: 2; }
 .doc .bar .plain { margin-left: auto; }
 .doc .bar .plain ~ .plain { margin-left: 0; }
+
+/* 回到頂端（規格頁、螺絲頁）：往下捲超過一個畫面，才從底下滑出來。
+   不用程式：外框從內容兩個畫面高的地方才開始，按鈕黏在畫面底。頁面很短時外框高度是 0，按鈕就停在內容的最底下 */
+.doc main { position: relative; }
+.totop {
+  position: absolute; top: min(200vh, 100%); right: 0; bottom: 0; z-index: 4;
+  display: flex; align-items: flex-end; padding: 0 1rem 1rem; pointer-events: none;
+}
+.totop a {
+  position: sticky; bottom: 1rem; display: grid; place-items: center; width: 2.75rem; height: 2.75rem;
+  background: var(--marker); color: var(--on-marker); border-radius: 2px;
+  box-shadow: 0 0 0 2px var(--veil); pointer-events: auto;
+}
+.totop a:hover { background: var(--ink); color: var(--paper); }
+/* 按鈕會浮在螺絲頁的淺色清單上，黃色的焦點框在那裡看不清楚，改成深色、畫在按鈕裡面 */
+.totop a:focus-visible { outline-color: var(--on-marker); outline-offset: -6px; }
+.totop svg {
+  width: 1.25rem; height: 1.25rem;
+  fill: none; stroke: currentColor; stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round;
+}
+@media print { .totop { display: none; } }
 
 .sheet { max-width: 66rem; margin: 0 auto; padding: 1.25rem 1rem 2rem; }
 .sheet .tag { max-width: 32rem; }

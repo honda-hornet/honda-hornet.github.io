@@ -4,9 +4,27 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>Hornet 250 螺絲規格</title>
+    <meta name="description" content="Honda Hornet 250 各部位的螺絲規格與數量，可以依直徑篩選、搜尋部位名稱。資料出自車友整理的「小黃蜂 各部螺絲分佈」。" />
+    <link rel="canonical" href="https://honda-hornet.github.io/bolts.html" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Hornet 250 零件料號網站" />
+    <meta property="og:locale" content="zh_TW" />
+    <meta property="og:title" content="Hornet 250 螺絲規格" />
+    <meta property="og:description" content="Honda Hornet 250 各部位的螺絲規格與數量，可以依直徑篩選、搜尋部位名稱。資料出自車友整理的「小黃蜂 各部螺絲分佈」。" />
+    <meta property="og:url" content="https://honda-hornet.github.io/bolts.html" />
+    <meta property="og:image" content="https://honda-hornet.github.io/og.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="夕陽下的黃色 Honda Hornet 250" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="icon" href="favicon.ico" sizes="32x32" />
+    <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="apple-touch-icon.png" />
+    <link rel="manifest" href="manifest.webmanifest" />
     <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
-    <link rel="stylesheet" href="styles.css?v=b71cf8a0a8" />
+    <link rel="stylesheet" href="styles.css?v=f737e4a97d" />
     <link rel="stylesheet" href="bolts.css?v=0b3e8c70d6" />
+    <link rel="prefetch" id="idx" href="search-index.json?v=e8752cf030" />
     <script>
       /* 進場動畫開始前先藏住標題區，免得閃一下。動畫程式沒載到的話，2.5 秒後照常顯示 */
       if (!matchMedia("(prefers-reduced-motion: reduce)").matches) {
@@ -18,7 +36,7 @@
       }
     </script>
   </head>
-  <body class="doc bolts">
+  <body class="doc bolts" id="top">
     <header class="bar">
       <div class="brand">
         <h1><b class="wm">HORNET <em>250</em></b> 螺絲規格</h1>
@@ -26,6 +44,7 @@
       </div>
       <a class="plain" href="index.html">料號查詢</a>
       <a class="plain" href="specs.html">車輛規格</a>
+      <a class="plain" href="service.html">保養整備</a>
     </header>
 
     <main>
@@ -142,6 +161,7 @@
       <!-- 清單區維持型錄的淺色，其餘跟著全站的深色 -->
       <div class="light">
       <div class="sheet">
+        <p class="also" id="also" data-page="bolts" aria-live="polite" hidden></p>
         <div id="list"></div>
         <div class="none" id="none" hidden>
           <p>找不到符合的螺絲，換個字或換個尺寸試試。</p>
@@ -171,6 +191,8 @@
         </section>
       </div>
       </div>
+      <!-- 回到頂端：捲到下面才出現，只靠樣式，不用程式 -->
+      <div class="totop"><a href="#top" aria-label="回到頂端" title="回到頂端"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 15l7-7 7 7"/></svg></a></div>
     </main>
 
     <footer class="foot">
@@ -225,5 +247,6 @@
       crossorigin="anonymous"
     ></script>
     <script src="bolts.js?v=6012111cb4"></script>
+    <script src="site.js?v=c27658ef9d"></script>
   </body>
 </html>
