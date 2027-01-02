@@ -359,6 +359,25 @@ body.doc { display: block; height: auto; overflow: visible; }
 .doc .bar .plain { margin-left: auto; }
 .doc .bar .plain ~ .plain { margin-left: 0; }
 
+/* 回到頂端（規格頁、螺絲頁）：往下捲超過一個畫面，才從底下滑出來。
+   不用程式：外框從內容兩個畫面高的地方才開始，按鈕黏在畫面底。頁面很短時外框高度是 0，按鈕就停在內容的最底下 */
+.doc main { position: relative; }
+.totop {
+  position: absolute; top: min(200vh, 100%); right: 0; bottom: 0; z-index: 4;
+  display: flex; align-items: flex-end; padding: 0 1rem 1rem; pointer-events: none;
+}
+.totop a {
+  position: sticky; bottom: 1rem; display: grid; place-items: center; width: 2.75rem; height: 2.75rem;
+  background: var(--marker); color: var(--on-marker); border-radius: 2px;
+  box-shadow: 0 0 0 2px var(--veil); pointer-events: auto;
+}
+.totop a:hover { background: var(--ink); color: var(--paper); }
+.totop svg {
+  width: 1.25rem; height: 1.25rem;
+  fill: none; stroke: currentColor; stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round;
+}
+@media print { .totop { display: none; } }
+
 .sheet { max-width: 66rem; margin: 0 auto; padding: 1.25rem 1rem 2rem; }
 .sheet .tag { max-width: 32rem; }
 .lead { max-width: 42rem; margin: 0.9rem 0 1.5rem; }
