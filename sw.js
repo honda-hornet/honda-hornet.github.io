@@ -1,5 +1,5 @@
 // 離線快取（service worker）。安裝時照 sitemap.xml 把整個網站先抓下來（預抓）；之後每次有頁面從網路拿到，
-// 就在背景再預抓一次（10 分鐘內不重複）。一輪裡每個頁面都成功，才清掉沒有頁面在用的舊 ?v= 檔。
+// 就在背景再預抓一次（10 分鐘內不重複）。一輪裡所有頁面和它們用到的檔案都拿到，才清掉沒人用的舊 ?v= 檔。
 // 頁面用到的請求分三種處理：
 // 1. 頁面：先走網路。快取裡有這一頁時最多等 4 秒，逾時、斷線或 5xx 就回快取。快取鍵只用路徑，/index.html 和 / 是同一頁。
 // 2. 帶 ?v= 的檔案和 jsDelivr 的檔案（內容不會變）：先用快取。?v= 檔沒有快取又斷線時，退回同路徑的其他版本。
@@ -56,7 +56,7 @@ const manifestUrls = (json, base) =>
 // 同網域帶 ?v= 的檔案
 const versioned = (url) => url.origin === self.location.origin && url.searchParams.has("v");
 
-// 抓一個網址存起來，再接著抓它裡面用到的檔案。回傳有沒有拿到
+// 抓一個網址存起來，再接著抓它裡面用到的檔案。回傳它和它用到的檔案是不是全部拿到
 const grab = async (cache, url, find, seen) => {
   if (seen.has(url)) return true;
   seen.add(url);
@@ -68,7 +68,7 @@ const grab = async (cache, url, find, seen) => {
   if (!res.ok) return false;
   const text = find && (await res.clone().text());
   if (fresh) await cache.put(page ? pageKey(new URL(url)) : url, res);
-  await Promise.allSettled(
+  const parts = await Promise.allSettled(
     (find ? find(text, url) : []).map((u) => {
       const { pathname } = new URL(u);
       const next = pathname.endsWith(".css")
@@ -81,7 +81,7 @@ const grab = async (cache, url, find, seen) => {
       return grab(cache, u, next, seen);
     }),
   );
-  return true;
+  return parts.every((r) => r.value);
 };
 
 const crawl = async () => {
@@ -94,7 +94,7 @@ const crawl = async () => {
   );
   const seen = new Set();
   const results = await Promise.allSettled(pages.map((p) => grab(cache, p, htmlUrls, seen)));
-  // 有任何一頁沒拿到就什麼都不刪，快取裡的舊頁面可能還要用舊檔
+  // 有任何一個頁面或檔案沒拿到就什麼都不刪，舊檔可能還要用
   if (!pages.length || !results.every((r) => r.value)) return;
   for (const req of await cache.keys()) {
     if (versioned(new URL(req.url)) && !seen.has(req.url)) await cache.delete(req);
