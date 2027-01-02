@@ -45,7 +45,8 @@ if ("serviceWorker" in navigator) {
     { id: "service", name: "保養整備", keys: (v) => words(v, specs) },
   ].filter((p) => p.id !== page);
 
-  let rows; // 抓過的索引
+  let rows, // 抓過的索引
+    pending; // 正在抓的那一次，慢網路時改字也只抓一份
   const load = async () => {
     const res = await fetch($("idx").href);
     if (!res.ok) throw new Error(res.status);
@@ -80,9 +81,9 @@ if ("serviceWorker" in navigator) {
     last = v;
     if (v.trim() && !rows) {
       try {
-        rows = await load();
+        rows = await (pending ||= load());
       } catch {
-        last = null; // 抓不到就不提示，下一次重算時再試
+        pending = last = null; // 抓不到就不提示，下一次重算時再試
         return;
       }
       if (q.value !== v) return; // 等索引時又改了字，交給後面那一次算

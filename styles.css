@@ -129,7 +129,7 @@ button { font: inherit; color: inherit; }
 /* 四頁共用的提示「其他頁也找得到」，內容由 site.js 填 */
 .also { margin: 0 0 0.6rem; color: var(--steel); font-size: 0.8125rem; }
 .search .also { margin: 0.3rem 0 0; }
-.also a { display: inline-block; margin-right: 0.8rem; color: var(--ink); text-underline-offset: 0.18em; }
+.also a, .sheet .also a { display: inline-block; margin-right: 0.8rem; color: var(--ink); text-underline-offset: 0.18em; }
 /* 提示插在結果上面時，瀏覽器不要為了留住結果的位置而往下捲，不然提示會躲到搜尋列後面 */
 .q .sheet, .bolts .sheet { overflow-anchor: none; }
 
