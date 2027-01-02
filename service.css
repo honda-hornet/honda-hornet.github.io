@@ -1,0 +1,270 @@
+/* 保養整備頁（service.html）
+   版面沿用規格頁（specs.css）的搜尋列和細框，這裡只寫這一頁才有的：導言、保養小抄、三到六欄的表格、列印。
+   顏色都用 styles.css 的共用變數。這裡不放任何規格數字。 */
+
+.nb {
+  white-space: nowrap; /* 數字和單位不從中間斷行 */
+}
+
+/* ---------- 導言 ---------- */
+.intro {
+  padding: 1.25rem var(--edge) 0;
+}
+.intro p {
+  max-width: 46rem;
+  margin: 0 0 0.9rem;
+}
+.intro p:last-child {
+  padding: 0.6rem 0.8rem;
+  border-left: 4px solid var(--marker);
+  background: var(--marker-wash);
+}
+
+/* ---------- 保養小抄 ---------- */
+.card {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: center;
+  gap: 0.9rem;
+  margin: 0.4rem var(--edge) 1.5rem;
+  padding: 0.9rem;
+  background: var(--sheet);
+  border: 1px solid var(--line);
+  border-top: 4px solid var(--marker);
+}
+.card h2 {
+  margin: 0;
+  font-size: 1.25rem;
+  line-height: 1.3;
+}
+.card > p {
+  grid-column: 1 / -1;
+  margin: 0;
+  color: var(--steel);
+  font-size: 0.8125rem;
+}
+.card > p + p {
+  margin-top: -0.7rem;
+}
+.sets {
+  grid-column: 1 / -1;
+  columns: 19rem 3;
+  column-gap: 1.5rem;
+}
+.set {
+  break-inside: avoid;
+  padding-bottom: 0.9rem;
+}
+.set h3 {
+  margin: 0;
+  padding-bottom: 0.2rem;
+  border-bottom: 1px solid var(--line);
+  color: var(--marker);
+  font-size: 0.875rem;
+}
+.set dl {
+  display: grid;
+  grid-template-columns: 8.4rem 1fr;
+  margin: 0;
+  font-size: 0.8125rem;
+}
+.set dt,
+.set dd {
+  margin: 0;
+  padding: 0.25rem 0;
+  border-bottom: 1px solid var(--rule);
+}
+.set dt {
+  padding-right: 0.6rem;
+  color: var(--steel);
+}
+.set small {
+  display: block;
+  font-size: 0.75rem;
+}
+
+/* ---------- 大段與分組 ---------- */
+.sheet .part {
+  margin-bottom: 2.5rem;
+  scroll-margin-top: 6.5rem; /* 點段落標籤跳過來時，不被釘住的搜尋列蓋住 */
+}
+.sheet .part > h2 {
+  padding: 0 0 0.3rem;
+  border-bottom: 0;
+  font-size: 1.375rem;
+}
+.part > p {
+  max-width: 46rem;
+  margin: 0 0 1rem;
+}
+.sheet h3 {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.1rem 0.7rem;
+  margin: 0;
+  padding: 0.6rem 0.9rem 0;
+  font-size: 0.9375rem;
+}
+.part section > p {
+  padding-top: 0.3rem;
+  padding-bottom: 0.5rem;
+  color: var(--steel);
+  font-size: 0.75rem;
+}
+
+/* ---------- 表格：styles.css 的 .spec 是兩欄的，這一頁有三到六欄 ---------- */
+.part .spec {
+  table-layout: fixed;
+}
+.part .spec th {
+  width: auto;
+}
+.part .spec thead th {
+  border-bottom: 1px solid var(--line);
+  color: var(--steel);
+  font-size: 0.75rem;
+  font-weight: 600;
+  vertical-align: bottom;
+}
+.part .spec tbody th {
+  overflow-wrap: anywhere;
+}
+.t-schedule th:nth-child(n + 2):nth-child(-n + 4) {
+  width: 5rem;
+}
+.t-schedule th:last-child,
+.t-torque th:last-child {
+  width: 36%;
+}
+.t-torque th:nth-child(n + 2):nth-child(-n + 5) {
+  width: 5.2rem;
+}
+.part .t-torque th:nth-child(3) {
+  width: 6.6rem;
+}
+.t-spec th:nth-child(3) {
+  width: 24%;
+}
+/* 提醒：虛線框，和一般備註分開 */
+.warn {
+  display: block;
+  margin-top: 0.4rem;
+  padding: 0.35rem 0.55rem;
+  border: 1px dashed var(--marker);
+  font: 400 0.8125rem/1.5 var(--ui);
+}
+.warn::before {
+  content: "注意　";
+  color: var(--marker);
+  font-weight: 700;
+}
+
+/* 窄畫面：名稱之外只留短的欄位，備註、提醒、判定基準另起一行佔滿整列 */
+@media (max-width: 820px) {
+  .part .spec,
+  .spec thead,
+  .spec tbody {
+    display: block;
+  }
+  .spec tr {
+    display: grid;
+    align-items: start;
+    padding: 0.45rem 0.6rem;
+    column-gap: 0.5rem;
+  }
+  .spec tr + tr {
+    border-top: 1px solid var(--rule);
+  }
+  .spec thead {
+    border-bottom: 1px solid var(--line);
+  }
+  .part .spec th,
+  .part .spec td {
+    width: auto;
+    padding: 0;
+    border: 0;
+  }
+  .t-replace tr {
+    grid-template-columns: 1fr 1fr;
+  }
+  .t-schedule tr {
+    grid-template-columns: 1fr 2.1rem 2.9rem 3.3rem;
+  }
+  .t-std tr {
+    grid-template-columns: 1fr 3.4rem 3.4rem;
+  }
+  .t-torque tr {
+    grid-template-columns: 1fr 1.7rem 3.1rem 2.1rem 2.6rem;
+  }
+  .t-spec tr {
+    grid-template-columns: 3fr 2fr;
+    row-gap: 0.2rem;
+  }
+  .part .more,
+  .t-spec th:first-child {
+    grid-column: 1 / -1;
+  }
+  .part .more:empty,
+  .t-replace thead th:last-child,
+  .t-schedule thead th:last-child,
+  .t-torque thead th:last-child {
+    display: none;
+  }
+  .more > :first-child {
+    margin-top: 0.35rem;
+  }
+}
+
+/* ---------- 列印：只印小抄，一張 A4 直式 ---------- */
+@media screen {
+  .q .card {
+    display: none; /* 搜尋時收起小抄；列印時照樣印得出來 */
+  }
+}
+@page {
+  size: A4 portrait;
+  margin: 12mm;
+}
+@media print {
+  :root {
+    color-scheme: light; /* 不然紙張會鋪深色底 */
+  }
+  html,
+  body.doc,
+  .card {
+    background: none;
+    color: var(--on-marker);
+  }
+  body > :not(main),
+  main > :not(.card),
+  .card button {
+    display: none;
+  }
+  .card {
+    display: block;
+    margin: 0;
+    padding: 0;
+    border: 0;
+  }
+  .card h2 {
+    margin-bottom: 4mm;
+  }
+  .sets {
+    columns: 2;
+    column-gap: 8mm;
+  }
+  .card > p,
+  .set h3,
+  .set dt {
+    color: inherit;
+  }
+  .card > p + p {
+    margin-top: 0;
+  }
+  .set h3,
+  .set dt,
+  .set dd {
+    border-color: currentColor;
+  }
+}
