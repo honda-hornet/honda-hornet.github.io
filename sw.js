@@ -29,7 +29,7 @@ const htmlUrls = (html, base) => {
     // 屬性名稱前面一定要是空白，data-src 才不會被當成 src
     const attr = (name) => attrs.match(new RegExp(`\\s${name}="([^"]*)"`))?.[1];
     if (tag === "link") {
-      if (/^(stylesheet|icon|apple-touch-icon|manifest)$/.test(attr("rel"))) found.push(attr("href"));
+      if (/^(stylesheet|icon|apple-touch-icon|manifest|prefetch)$/.test(attr("rel"))) found.push(attr("href"));
     } else {
       found.push(attr("src"));
       if (tag === "img") found.push(...(attr("srcset")?.split(",").map((s) => s.trim().split(/\s+/)[0]) ?? []));
