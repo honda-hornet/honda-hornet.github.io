@@ -24,8 +24,15 @@
   <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
   <link rel="stylesheet" href="styles.css?v=f737e4a97d">
   <link rel="stylesheet" href="specs.css?v=b05c4a403b">
-  <link rel="stylesheet" href="service.css?v=ef07c8c548">
+  <link rel="stylesheet" href="service.css?v=0aa459ffe2">
   <link rel="prefetch" id="idx" href="search-index.json?v=e8752cf030">
+  <script>
+    /* 進場動畫開始前先藏住海報，免得閃一下。動畫程式沒載到的話，2.5 秒後照常顯示 */
+    if (!matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      document.documentElement.classList.add("pre");
+      setTimeout(() => document.documentElement.classList.remove("pre"), 2500);
+    }
+  </script>
 </head>
 <body class="doc specs" id="top">
   <header class="bar">
@@ -39,6 +46,24 @@
   </header>
 
   <main>
+    <!-- 海報：四張目錄卡的數字是下方各段表格的列數 -->
+    <section class="poster" aria-label="Hornet 250 保養整備">
+      <div class="shot"><img src="photos/service-hero-1600.webp" srcset="photos/service-hero-900.webp 900w, photos/service-hero-1600.webp 1600w" sizes="100vw" width="1600" height="1066" alt="黃色車身、金色輪框的 Hornet 250，停在夕陽下的海邊" fetchpriority="high"></div>
+      <div class="poster-in">
+        <div class="title">
+          <p class="eyebrow">HONDA　SERVICE MANUAL</p>
+          <h2><span class="run">SERVICE <em>DATA</em></span><span class="badge">MC31</span></h2>
+          <p class="say">鎖緊扭力・定期檢查・整備規格　<span lang="ja">サービスマニュアル</span></p>
+        </div>
+        <ul class="tiles">
+          <li><a href="#replace"><span class="k">定期更換</span><span class="v"><b>6</b> 項</span><span class="at">到期就換的零件</span></a></li>
+          <li><a href="#schedule"><span class="k">定期檢查</span><span class="v"><b>50</b> 項</span><span class="at">日常與定期的檢查項目</span></a></li>
+          <li><a href="#torque"><span class="k">鎖緊扭力</span><span class="v"><b>104</b> 項</span><span class="at">N·m 與 kgf·m</span></a></li>
+          <li><a href="#spec"><span class="k">整備規格</span><span class="v"><b>178</b> 項</span><span class="at">標準值與使用限度</span></a></li>
+        </ul>
+      </div>
+    </section>
+
     <div class="intro">
       <p>這一頁的數字出自 Honda 原廠維修手冊（サービスマニュアル，ホーネット CB250F（T〜3），本田技研工業 平成 15 年 4 月）。鎖緊扭力與整備規格出自追補版（3），適用車架號碼 MC31-1300001 起；定期更換與定期檢查出自追補版（Y），原因寫在「定期更換零件」那一段。數字照手冊抄，沒有換算；中文品名是本站翻譯，原文列在每一列下面。</p>
       <p>扭力和規格關係到行車安全。動手之前請對照原廠手冊正本，沒有把握就交給技師。</p>
@@ -158,7 +183,7 @@
     <div class="sheet">
       <p class="also" id="also" data-page="service" aria-live="polite" hidden></p>
       <!-- gen: 標記之間的表格由 tests/build_service.py 產生，不要手改 -->
-      <div class="part" id="replace">
+      <div class="part" id="replace" data-en="REPLACE">
         <h2>定期更換零件</h2>
         <p>定期更換、定期檢查這兩張表出自同一本手冊的追補版（Y）（適用 MC31-1200001 起）。追補版（3）沒有重印這兩張表；手冊說明追補版只記載有變更的地方，所以這裡沿用（Y）的內容。</p>
         <!-- gen:replace -->
@@ -180,7 +205,7 @@
         <!-- /gen:replace -->
       </div>
 
-      <div class="part" id="schedule">
+      <div class="part" id="schedule" data-en="INSPECTION">
         <h2>定期檢查</h2>
         <p>● 是法定檢查項目，○ 是廠商指定的項目。「日常」「6 個月」「12 個月」是日本的檢查制度，在台灣請當作保養時機的參考。手冊上標示不適用這台車的項目（鼓式煞車、傳動軸等）沒有列出。</p>
         <!-- gen:schedule -->
@@ -327,7 +352,7 @@
         <!-- /gen:schedule -->
       </div>
 
-      <div class="part" id="torque">
+      <div class="part" id="torque" data-en="TORQUE">
         <h2>鎖緊扭力</h2>
         <p>兩個單位都照手冊印的抄，沒有換算。手冊的 N·m 只印到整數，小扭力請一併看 kgf·m。</p>
         <!-- gen:torque -->
@@ -618,7 +643,7 @@
         <!-- /gen:torque -->
       </div>
 
-      <div class="part" id="spec">
+      <div class="part" id="spec" data-en="SERVICE DATA">
         <h2>整備規格</h2>
         <p>標準值是新品或正常狀態的數值。使用限度是量到的數值超出這個界線（磨耗、變形或間隙變大）就要修理或更換。「—」表示手冊沒有訂。</p>
         <!-- gen:spec -->
@@ -960,9 +985,11 @@
     <div class="totop"><a href="#top" aria-label="回到頂端" title="回到頂端"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 15l7-7 7 7"/></svg></a></div>
   </main>
 
-  <footer class="foot">保養整備數據依 Honda 原廠維修手冊整理，動手之前請對照手冊正本。訂料前請以原廠資料為準。</footer>
+  <footer class="foot">保養整備數據依 Honda 原廠維修手冊整理，動手之前請對照手冊正本。訂料前請以原廠資料為準。動畫靈感來源：<a href="https://motion.kittenjam.com/" target="_blank" rel="noopener noreferrer">Motion Library 動態收藏</a>（kittenjam）。效果依提示詞以 GSAP 3.13 自行實作。</footer>
 
-  <script src="service.js?v=170ae150d1"></script>
+  <!-- GSAP 固定 3.13.0，這一頁只用核心；換版本時 integrity 要一起換 -->
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js" integrity="sha384-HOvlOYPIs/zjoIkWUGXkVmXsjr8GuZLV+Q+rcPwmJOVZVpvTSXQChiN4t9Euv9Vc" crossorigin="anonymous"></script>
+  <script src="service.js?v=9e63c8139b"></script>
   <script src="site.js?v=c27658ef9d"></script>
 </body>
 </html>
