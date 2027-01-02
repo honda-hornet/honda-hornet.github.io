@@ -83,6 +83,11 @@
   font-size: 0.75rem;
 }
 
+/* 筆數是三位數，搜尋框讓一點，寬 320 時才排得進同一列（搜尋列變高會蓋住跳過去的標題） */
+.find {
+  flex-basis: 9rem;
+}
+
 /* ---------- 大段與分組 ---------- */
 .sheet .part {
   margin-bottom: 2.5rem;
@@ -130,21 +135,23 @@
 .part .spec tbody th {
   overflow-wrap: anywhere;
 }
-.t-schedule th:nth-child(n + 2):nth-child(-n + 4) {
-  width: 5rem;
-}
-.t-schedule th:last-child,
-.t-torque th:last-child {
-  width: 36%;
-}
-.t-torque th:nth-child(n + 2):nth-child(-n + 5) {
-  width: 5.2rem;
-}
-.part .t-torque th:nth-child(3) {
-  width: 6.6rem;
-}
-.t-spec th:nth-child(3) {
-  width: 24%;
+@media (min-width: 821px) {
+  .t-schedule th:nth-child(n + 2) {
+    width: 5rem;
+  }
+  .t-torque th:nth-child(n + 2) {
+    width: 5.2rem;
+  }
+  .t-torque th:nth-child(3) {
+    width: 6.6rem;
+  }
+  .t-spec th:nth-child(3) {
+    width: 24%;
+  }
+  .t-schedule th:last-child,
+  .t-torque th:last-child {
+    width: 36%;
+  }
 }
 /* 提醒：虛線框，和一般備註分開 */
 .warn {
@@ -180,6 +187,7 @@
     border-bottom: 1px solid var(--line);
   }
   .part .spec th,
+  .part .spec thead th,
   .part .spec td {
     width: auto;
     padding: 0;
@@ -212,6 +220,7 @@
     display: none;
   }
   .more > :first-child {
+    display: block;
     margin-top: 0.35rem;
   }
 }
@@ -236,7 +245,7 @@
     background: none;
     color: var(--on-marker);
   }
-  body > :not(main),
+  .specs > :not(main),
   main > :not(.card),
   .card button {
     display: none;
